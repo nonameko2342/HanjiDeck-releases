@@ -1,36 +1,69 @@
-# HanjiDeck
+<p align="center"><img src="logo.svg" width="72" alt="HanjiDeck"></p>
 
-남는 안드로이드 폰을 PC 옆 책상 패널로. — Turn a spare Android phone into a desk panel for your PC.
+<h1 align="center">HanjiDeck</h1>
 
-이 저장소에는 **설치 파일과 설치 스크립트만** 있어요. 소스 코드는 없어요.
-This repository holds **installers and install scripts only**. There is no source code here.
+<p align="center">남는 안드로이드 폰을 PC 옆 책상 패널로<br>Turn a spare Android phone into a desk panel for your PC</p>
 
-- 소개 · Overview: https://nonameko2342.github.io/HanjiDeck-releases/
-- 받기 · Download: [최신 릴리스 · Latest release](https://github.com/nonameko2342/HanjiDeck-releases/releases/latest)
-- 설명서 · Manual: [manual/README.md](manual/README.md) (한국어 · Korean; English later)
+<h3 align="center"><a href="https://nonameko2342.github.io/HanjiDeck-releases/#install">→ 설치 안내 · How to install</a></h3>
 
-## 설치 · Install
+<p align="center">
+  <a href="https://github.com/nonameko2342/HanjiDeck-releases/releases/latest">최신 판 · Latest release</a> ·
+  <a href="manual/README.md">설명서 · Manual</a> ·
+  <a href="https://github.com/nonameko2342/HanjiDeck-reports/issues/new/choose">오류·건의 · Report</a>
+</p>
 
-폰에서 개발자 옵션 › USB 디버깅을 켜고 USB 케이블로 PC에 꽂은 뒤 실행하세요.
-Turn on Developer options › USB debugging on the phone, plug it into the PC, then run:
+---
 
-Windows (PowerShell, 관리자 권한 없이 · not as administrator)
+## 한국어
+
+**[설치 안내 페이지](https://nonameko2342.github.io/HanjiDeck-releases/#install)에서 그림을 따라 하면 돼요.** 폰에서 USB 디버깅 켜기 → PC에서 명령 한 줄 → 폰에서 허용, 세 단계예요. 설치 명령이 PC 프로그램과 폰 앱을 함께 깔아 줘서 파일을 따로 받을 필요는 없어요.
+
+<details>
+<summary>명령만 필요하면</summary>
+
+Windows — PowerShell (관리자 권한 없이)
 
 ```powershell
 irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.ps1 | iex
 ```
 
-Linux · macOS
+Mac · Linux — 터미널
 
 ```sh
 curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.sh | bash
 ```
 
-설치 스크립트는 받은 파일이 운영자 서명·체크섬과 맞을 때만 설치해요.
-The install script installs a download only when it matches the operator's signature and checksums.
+받은 파일은 서명과 체크섬이 맞을 때만 설치돼요. 파일을 직접 받으려면 [설명서 2장](manual/02-install.md#파일을-직접-받을-때)을 봐 주세요.
 
-## 사용 조건 · Terms of use
+</details>
 
-HanjiDeck은 **개인 용도로만** 무료로 쓸 수 있어요. 회사 업무나 영업에 쓰거나, 복제·배포·판매하거나, 수정해서 다른 프로그램으로 만들거나 역설계하려면 먼저 허락을 받아야 해요. 설치할 때 동의를 물어요. 전문은 [`LICENSE`](LICENSE), 함께 쓰는 오픈 소스는 [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt)에 있어요.
+**사용 조건**: 개인 용도로만 무료로 쓸 수 있어요. 회사 업무·영업에 쓰거나 복제·배포·판매·수정·역설계하려면 먼저 허락을 받아야 해요. 전문은 [`LICENSE`](LICENSE), 함께 쓰는 오픈 소스는 [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt)에 있어요.
 
-HanjiDeck is free for **personal use only**. Using it for work or business, copying, distributing, selling, changing it into another program or reverse engineering it needs permission first. Setup asks you to accept the terms. Full text: [`LICENSE`](LICENSE); open-source components: [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt).
+이 저장소에는 설치 파일·설치 스크립트·설명서만 있어요. 소스 코드는 없어요.
+
+## English
+
+**Follow the pictures on the [install page](https://nonameko2342.github.io/HanjiDeck-releases/#install).** Three steps: turn on USB debugging on the phone → run one command on the PC → allow it on the phone. The command installs both the PC program and the phone app, so there is nothing else to download.
+
+<details>
+<summary>Just the commands</summary>
+
+Windows — PowerShell (not as administrator)
+
+```powershell
+irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.ps1 | iex
+```
+
+Mac · Linux — Terminal
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.sh | bash
+```
+
+Downloads install only when their signature and checksums match.
+
+</details>
+
+**Terms of use**: free for personal use only. Using it for work or business, copying, distributing, selling, modifying or reverse engineering it needs permission first. Full text: [`LICENSE`](LICENSE); open-source components: [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt).
+
+This repository holds installers, install scripts and the manual only. There is no source code here.
