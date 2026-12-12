@@ -1,0 +1,98 @@
+HanjiDeck
+Copyright (c) 2026 nonameko2342. All rights reserved.
+
+Some of HanjiDeck's code was adapted from PhoneBox (https://github.com/ersinkoc/phonebox),
+version 0.10.12, which is licensed under the MIT License reproduced in full below.
+
+- Portions that come from PhoneBox remain available under that MIT License. Its
+  copyright notice and permission notice are kept with every copy of HanjiDeck.
+- All other parts of HanjiDeck (code, documents, images and other material written or
+  changed for HanjiDeck) are proprietary. No permission is granted to copy, modify,
+  merge, publish, distribute, sublicense or sell them without prior written
+  permission from the copyright holder.
+
+Third-party components bundled with HanjiDeck are listed with their own licenses in
+THIRD-PARTY-NOTICES.txt, which comes with every copy of HanjiDeck.
+
+================================================================================
+HanjiDeck 사용 조건 (2026-12-12)
+
+HanjiDeck은 한 사람이 만드는 개인 프로젝트입니다. HanjiDeck의 이름·로고·아이콘과,
+HanjiDeck을 위해 새로 쓰거나 바꾼 모든 부분(이하 "HanjiDeck 고유 부분")은
+저작권자의 것이며, 아래 조건은 그 부분에 적용됩니다.
+
+1. 사용 허락: 공식 배포처(https://github.com/nonameko2342/HanjiDeck-releases)에서
+   받은 HanjiDeck을 개인이 개인 용도로만 설치해 무료로 사용할 수 있습니다.
+2. 금지: 법이 허용하는 경우를 빼고, 저작권자의 허락 없이 다음을 할 수 없습니다.
+   가. 복제해서 다른 사람에게 주거나, 배포·게시·판매·대여·재허락하는 것
+   나. 수정하거나, 이를 바탕으로 다른 프로그램을 만드는 것
+   다. 역설계·디컴파일·디스어셈블하거나 코드를 뽑아내는 것
+   라. HanjiDeck의 이름·로고·아이콘을 다른 프로그램이나 서비스에 쓰는 것
+   마. 저작권·라이선스 표시를 지우거나 가리는 것
+   바. 회사·단체의 업무나 영업 등 상업적 목적으로 쓰는 것
+3. 허락 받기: 수정해서 다른 프로그램으로 바꾸는 것처럼 위의 일을 하려면, 먼저
+   저작권자에게 연락해 허락을 받아야 합니다. 연락은
+   https://github.com/nonameko2342/HanjiDeck-reports 의 '건의·요청'으로 해 주세요.
+4. PhoneBox에서 온 부분은 아래 MIT 라이선스를 따르며, 이 조건이 그 권리를
+   줄이지 않습니다.
+5. 보증 없음: HanjiDeck은 "있는 그대로" 제공되며 어떤 보증도 하지 않습니다.
+   법이 허용하는 최대 범위에서, 저작권자는 HanjiDeck을 쓰거나 쓰지 못해서 생긴
+   손해에 책임지지 않습니다.
+6. 위 조건을 어기면 사용 허락은 끝납니다.
+7. 조건이 바뀌면, 바뀐 조건은 그 뒤에 나온 판부터 적용됩니다. 한국어와 영어의
+   내용이 다르면 한국어가 우선합니다.
+
+HanjiDeck Terms of Use (2026-12-12)
+
+HanjiDeck is a personal project made by one person. Its name, logo and icons, and
+every part written or changed for HanjiDeck ("HanjiDeck's own parts"), belong to the
+copyright holder, and these terms apply to them.
+
+1. Permission to use: you may install and use HanjiDeck, as downloaded from its
+   official release page (https://github.com/nonameko2342/HanjiDeck-releases), free
+   of charge, as an individual and for personal use only.
+2. Not allowed: except where the law permits, you may not do any of the following
+   without the copyright holder's permission:
+   a. copy it to give to others, or distribute, publish, sell, rent or sublicense it;
+   b. modify it, or make another program based on it;
+   c. reverse engineer, decompile or disassemble it, or extract its code;
+   d. use the HanjiDeck name, logo or icons for another program or service;
+   e. remove or hide copyright or licence notices;
+   f. use it for work or business, or for any other commercial purpose, of a company
+      or organisation.
+3. Asking for permission: to do any of the above, such as changing it into another
+   program, contact the copyright holder first and get permission, through
+   "Suggestion or request" at https://github.com/nonameko2342/HanjiDeck-reports.
+4. Parts that come from PhoneBox are under the MIT License below; these terms do not
+   reduce the rights it gives.
+5. No warranty: HanjiDeck is provided "as is", without warranty of any kind. To the
+   extent the law allows, the copyright holder is not liable for any damage arising
+   from using, or being unable to use, HanjiDeck.
+6. Breaking these terms ends the permission to use.
+7. Changed terms apply from the version released after the change. If the Korean and
+   English texts differ, the Korean text prevails.
+
+================================================================================
+PhoneBox
+
+MIT License
+
+Copyright (c) 2026 Ersin KOÇ
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

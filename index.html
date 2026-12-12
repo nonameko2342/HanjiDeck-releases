@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HanjiDeck</title>
+<meta name="description" content="남는 안드로이드 폰을 PC 옆 책상 패널로. Turn a spare Android phone into a desk panel for your PC.">
+<link rel="icon" href="favicon.ico">
+<link rel="stylesheet" href="fonts/gowun-batang/fonts.css">
+<style>
+:root {
+  --bg: #efece6; --panel: #f8f6f1; --panel-2: #e8e3da; --line: #d6cfc2; --text: #1f1c18; --muted: #696157;
+  --accent: #a3302a; --accent-ink: #fff8f0;
+  --font-display: 'Gowun Batang', 'Batang', '바탕', serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #17150f; --panel: #1f1c16; --panel-2: #29241d; --line: #3a342a; --text: #ede7dc; --muted: #a69d8f;
+    --accent: #e0675a; --accent-ink: #17150f; color-scheme: dark; }
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 15px/1.65 "Segoe UI", "Malgun Gothic", system-ui, -apple-system, sans-serif; min-height: 100vh; }
+a { color: var(--accent); }
+.wrap { max-width: 980px; margin: 0 auto; padding: 28px 18px 56px; }
+header { display: flex; align-items: center; gap: 12px; }
+header img { width: 40px; height: 40px; border-radius: 9px; }
+header h1 { font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+.ver { color: var(--muted); font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; }
+.langs { margin-left: auto; display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.langs button { font: inherit; font-size: 13px; color: var(--muted); background: var(--panel); border: 0; padding: 6px 12px; cursor: pointer; }
+.langs button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); }
+html[data-lang="ko"] [lang="en"], html[data-lang="en"] [lang="ko"] { display: none !important; }
+
+.hero { margin: 34px 0 30px; }
+.hero h2 { font-family: var(--font-display); font-size: clamp(26px, 4.4vw, 38px); line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
+.hero h2 em { font-style: normal; color: var(--accent); }
+.hero p { color: var(--muted); font-size: 16px; max-width: 640px; margin-top: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 22px; }
+.btn { display: inline-flex; align-items: center; gap: 7px; font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 11px; padding: 10px 16px; border: 1px solid var(--line); color: var(--text); background: var(--panel); }
+.btn.primary { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
+.btn:hover { border-color: var(--accent); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.card h3 { font-size: 16px; margin-bottom: 4px; }
+.card p { color: var(--muted); font-size: 14px; }
+section { margin-top: 40px; }
+section > h2 { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin-bottom: 12px; }
+.cmd { display: flex; align-items: center; gap: 8px; margin: 8px 0 10px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 8px 8px 8px 12px; }
+.cmd code { flex: 1; min-width: 0; overflow-wrap: anywhere; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+.cmd.prompt { align-items: flex-start; }
+.cmd.prompt code { white-space: pre-wrap; font-size: 12.5px; }
+.cmd button { flex: none; font: inherit; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 5px 10px; cursor: pointer; }
+.note { color: var(--muted); font-size: 14px; }
+.terms, .notice { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; padding: 14px 16px; margin-bottom: 12px; }
+.terms p, .notice p { font-size: 14px; margin: 0; color: var(--text); }
+.notice { margin: 20px 0 0; max-width: 640px; }
+.agree { display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-weight: 600; cursor: pointer; }
+.agree input { width: 18px; height: 18px; accent-color: var(--accent); }
+.terms.flash { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+footer p + p { margin-top: 6px; }
+
+.lead { font-size: 15px; margin: 4px 0 6px; }
+.lead b { color: var(--accent); }
+.part { margin-top: 30px; padding-top: 22px; border-top: 1px solid var(--line); }
+.part > h3 { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+.num { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 14px/1 "Segoe UI", system-ui, sans-serif; }
+.part > p { margin-top: 6px; color: var(--muted); font-size: 14.5px; }
+.tabs { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: 14px 0 4px; }
+.tabs button { font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); background: var(--panel); border: 0; padding: 7px 16px; cursor: pointer; }
+.tabs button + button { border-left: 1px solid var(--line); }
+.tabs button[aria-selected="true"] { color: var(--accent-ink); background: var(--accent); }
+.here { margin-left: 6px; font-size: 11.5px; font-weight: 600; border: 1px solid currentColor; border-radius: 999px; padding: 0 6px; }
+.tabs button:not(.mine) .here { display: none; }
+.step { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px 28px; align-items: center; padding: 18px 0; }
+.step + .step { border-top: 1px dashed var(--line); }
+.step.solo { grid-template-columns: 1fr; }
+.step h4 { font-size: 16.5px; margin-bottom: 6px; }
+.step h4 .n { color: var(--accent); margin-right: 6px; }
+.step p, .step li { font-size: 14.5px; }
+.step p + p, .step p + ul, .step ul + p { margin-top: 8px; }
+.step ul { padding-left: 18px; }
+.step li + li { margin-top: 4px; }
+.step .shot { justify-self: center; }
+.warn { color: var(--accent); font-weight: 600; }
+kbd { font: 600 12px/1.4 ui-monospace, Consolas, monospace; background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 5px; white-space: nowrap; }
+.film { display: flex; gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 16px 2px 10px; }
+.film figure { flex: none; width: 196px; scroll-snap-align: start; }
+.film figcaption { font-size: 13.5px; margin-top: 10px; }
+.film figcaption span > b:first-child { color: var(--accent); margin-right: 2px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; margin-top: 14px; }
+.box h4 { font-size: 16px; margin-bottom: 4px; }
+.box > p { font-size: 14.5px; }
+details.more { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; margin-top: 14px; }
+details.more > summary { cursor: pointer; padding: 14px 18px; font-weight: 700; font-size: 15.5px; }
+details.more[open] > summary { border-bottom: 1px dashed var(--line); }
+details.more > .inner { padding: 4px 18px 10px; }
+@media (max-width: 760px) {
+  .step { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) { .wrap { padding-top: 20px; } header h1 { font-size: 22px; } .ver { display: none; } }
+#afterAgree > p.note { margin-top: 16px; }
+</style>
+<style>
+.shot { --hl: var(--accent); user-select: none; }
+.shot .hl { box-shadow: 0 0 0 2px var(--hl); border-radius: 10px; position: relative; }
+.shot .x { color: #b3261e; font-weight: 700; }
+.mark { position: absolute; right: -6px; top: -9px; z-index: 2; background: var(--hl); color: #fff; font: 700 9.5px/1.5 "Segoe UI", "Malgun Gothic", sans-serif; border-radius: 999px; padding: 0 6px; white-space: nowrap; }
+
+.phone { position: relative; width: 190px; height: 384px; border-radius: 30px; background: #141414; padding: 7px; box-shadow: 0 10px 26px rgba(0, 0, 0, .18); margin: 0 auto; }
+.phone::before { content: ''; position: absolute; top: 14px; left: 50%; width: 9px; height: 9px; margin-left: -4.5px; border-radius: 50%; background: #000; z-index: 3; }
+.scr { position: relative; height: 100%; border-radius: 24px; overflow: hidden; background: #f3f3f5; color: #141414; font: 11px/1.35 "Malgun Gothic", "Segoe UI", system-ui, sans-serif; }
+.sb { display: flex; justify-content: space-between; padding: 7px 16px 0; font-size: 9px; color: #444; }
+.ou-big { font-size: 19px; font-weight: 600; padding: 30px 16px 14px; }
+.ou-path { font-size: 9.5px; color: #777; padding: 0 16px 8px; }
+.ou-grp { background: #fff; border-radius: 16px; margin: 0 8px 8px; padding: 1px 0; }
+.ou-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 8px 12px; }
+.ou-row + .ou-row { border-top: 1px solid #eeeef0; }
+.ou-row small { display: block; color: #7a7a80; font-size: 9px; }
+.ou-row.hl { box-shadow: 0 0 0 2px var(--hl); border-radius: 12px; }
+.sw { position: relative; flex: none; width: 27px; height: 15px; border-radius: 99px; background: #c9c9cf; }
+.sw::after { content: ''; position: absolute; top: 2px; left: 2px; width: 11px; height: 11px; border-radius: 50%; background: #fff; }
+.sw.on { background: #3e7bfa; }
+.sw.on::after { left: 14px; }
+.toast { position: absolute; left: 50%; bottom: 26px; transform: translateX(-50%); background: rgba(38, 38, 40, .92); color: #fff; border-radius: 99px; padding: 6px 11px; font-size: 9.5px; white-space: nowrap; }
+.dim { position: absolute; inset: 0; background: rgba(0, 0, 0, .38); }
+.sheet { position: absolute; left: 8px; right: 8px; bottom: 10px; background: #fff; border-radius: 22px; padding: 16px 14px 10px; }
+.sheet .t { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.sheet .d { font-size: 9.5px; color: #555; }
+.sheet .fp { font: 8.5px/1.4 Consolas, monospace; color: #555; margin-top: 4px; word-break: break-all; }
+.sheet .chk { display: flex; align-items: center; gap: 6px; margin-top: 9px; font-size: 10px; padding: 4px 5px; }
+.sheet .chk i { flex: none; width: 13px; height: 13px; border-radius: 4px; background: #3e7bfa; color: #fff; font: 700 9px/13px sans-serif; text-align: center; font-style: normal; }
+.sheet .btns { display: flex; justify-content: space-around; margin-top: 10px; font-size: 11.5px; font-weight: 700; color: #3e7bfa; }
+.sheet .btns span { padding: 4px 14px; }
+.card-row { display: flex; align-items: center; gap: 8px; }
+.appicon { flex: none; width: 34px; height: 34px; border-radius: 10px; background: #f2e9d8 center / 26px no-repeat url(logo.svg); box-shadow: 0 0 0 1px #e2d8c4; }
+
+.iphone { width: 190px; height: 384px; border-radius: 34px; background: #141414; padding: 7px; box-shadow: 0 10px 26px rgba(0, 0, 0, .18); margin: 0 auto; position: relative; }
+.iphone::before { content: ''; position: absolute; top: 14px; left: 50%; width: 56px; height: 15px; margin-left: -28px; border-radius: 99px; background: #000; z-index: 3; }
+.iphone .scr { border-radius: 28px; background: #fff; display: grid; place-content: center; justify-items: center; gap: 10px; padding: 0 18px; text-align: center; }
+.iphone .appicon { width: 52px; height: 52px; border-radius: 14px; background-size: 38px; opacity: .55; }
+.iphone .t { font-size: 13px; font-weight: 700; }
+.iphone .d { font-size: 10.5px; color: #666; }
+
+.phone.land { width: 300px; height: 150px; border-radius: 24px; }
+.phone.land::before { top: 50%; left: 12px; margin: -4.5px 0 0; }
+.phone.land .scr { border-radius: 18px; background: #ece5d6; display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 6px; padding: 10px 10px 10px 18px; }
+.tile { background: #f7f2e8; border-radius: 10px; padding: 7px 8px; color: #2b2620; font-size: 9px; display: flex; flex-direction: column; justify-content: space-between; }
+.tile b { font: 700 24px/1 "Gowun Batang", serif; }
+.bar { height: 5px; border-radius: 9px; background: #e2d8c4; overflow: hidden; }
+.bar i { display: block; height: 100%; width: 38%; background: #b23a2f; }
+
+.win { width: 320px; border-radius: 9px; overflow: hidden; background: #fff; box-shadow: 0 10px 26px rgba(0, 0, 0, .18); border: 1px solid #c9c9c9; font: 11px/1.4 "Segoe UI", "Malgun Gothic", sans-serif; color: #1b1b1b; }
+.win .bar { display: flex; align-items: center; gap: 7px; height: 26px; padding: 0 0 0 10px; background: #f0f0f0; font-size: 10.5px; color: #333; }
+.win .bar .ctl { margin-left: auto; display: flex; height: 100%; }
+.win .bar .ctl span { display: grid; place-items: center; width: 30px; font-size: 10px; color: #555; }
+.term { background: #0c0c0c; color: #cccccc; font: 10.2px/1.5 Consolas, "D2Coding", "Malgun Gothic", monospace; padding: 8px 10px 10px; white-space: pre-wrap; word-break: break-all; min-height: 120px; }
+.term .c { color: #3fc5ff; } .term .g { color: #4ed07b; } .term .y { color: #f2c94c; } .term .m { color: #8f8f8f; }
+.term .u { color: #fff; font-weight: 700; background: color-mix(in srgb, var(--hl) 45%, transparent); border-radius: 3px; padding: 0 2px; }
+.term .cur { display: inline-block; width: 6px; height: 11px; background: #ccc; vertical-align: -1px; }
+.ps-ico { width: 13px; height: 13px; border-radius: 3px; background: #2671be; color: #fff; font: 700 8px/13px Consolas, monospace; text-align: center; }
+
+.wstart { width: 320px; border-radius: 10px; background: #f3f3f3; box-shadow: 0 10px 26px rgba(0, 0, 0, .18); border: 1px solid #d0d0d0; padding: 10px; font: 11px/1.35 "Segoe UI", "Malgun Gothic", sans-serif; color: #1b1b1b; }
+.wsearch { background: #fff; border-radius: 99px; border: 1px solid #c9c9c9; border-bottom: 2px solid #0067c0; padding: 5px 12px; font-size: 11.5px; }
+.wbody { display: grid; grid-template-columns: 1fr 1.1fr; gap: 8px; margin-top: 10px; }
+.wbody .lab { font-size: 9.5px; color: #555; margin-bottom: 4px; }
+.wbest { background: #e6e6e6; border-radius: 6px; padding: 8px; display: flex; gap: 7px; align-items: center; }
+.wbest small, .wapp small { display: block; color: #666; font-size: 9px; }
+.wapp { background: #fff; border-radius: 6px; padding: 10px 8px 6px; text-align: center; }
+.wapp .ps-ico { width: 26px; height: 26px; font-size: 13px; line-height: 26px; margin: 0 auto 4px; }
+.wact { text-align: left; margin-top: 8px; border-top: 1px solid #e5e5e5; padding-top: 4px; }
+.wact div { padding: 5px 6px; font-size: 10.5px; }
+
+.spot { width: 300px; border-radius: 14px; background: rgba(246, 246, 246, .97); box-shadow: 0 10px 26px rgba(0, 0, 0, .2); border: 1px solid #d4d4d4; font: 12px/1.4 -apple-system, "Apple SD Gothic Neo", "Malgun Gothic", sans-serif; color: #1d1d1f; overflow: hidden; }
+.spot .q { display: flex; align-items: center; gap: 8px; padding: 10px 12px; font-size: 15px; }
+.spot .q::before { content: ''; width: 11px; height: 11px; border: 2px solid #888; border-radius: 50%; flex: none; }
+.spot .r { margin: 0 6px 6px; padding: 7px 8px; border-radius: 8px; display: flex; gap: 8px; align-items: center; background: #2f6fe0; color: #fff; }
+.spot .r small { display: block; opacity: .85; font-size: 10px; }
+.tico { flex: none; width: 24px; height: 24px; border-radius: 6px; background: #2b2b2b; color: #e6e6e6; font: 700 10px/24px Menlo, monospace; text-align: center; }
+.mac .bar { background: #ececec; justify-content: center; position: relative; padding: 0; }
+.mac .bar .dots { position: absolute; left: 10px; display: flex; gap: 6px; }
+.mac .bar .dots i { width: 10px; height: 10px; border-radius: 50%; background: #ff5f57; }
+.mac .bar .dots i + i { background: #febc2e; } .mac .bar .dots i + i + i { background: #28c840; }
+.mac .term { background: #fff; color: #1d1d1f; font-family: Menlo, Monaco, "D2Coding", monospace; }
+.mac .term .c { color: #0b6bcb; } .mac .term .g { color: #1d8a3b; } .mac .term .y { color: #a35f00; } .mac .term .m { color: #8a8a8a; }
+.mac .term .u { color: #000; }
+.gnome .bar { background: #2b2b2b; color: #eee; justify-content: center; padding: 0; position: relative; }
+.gnome .bar .ctl { position: absolute; right: 0; }
+.gnome .bar .ctl span { color: #ccc; }
+.gnome .term { background: #300a24; color: #eee; }
+
+.browser .bar { background: #e9e5de; }
+.url { flex: 1; margin-right: 8px; background: #fff; border-radius: 99px; padding: 1px 10px; font-size: 9.5px; color: #555; }
+.page { position: relative; background: #efece6; height: 170px; padding: 10px 12px; color: #1f1c18; font-size: 10px; }
+.page .hd { display: flex; align-items: center; gap: 6px; font: 700 13px/1 "Gowun Batang", serif; }
+.page .hd i { width: 16px; height: 16px; border-radius: 4px; background: #f2e9d8 center / 12px no-repeat url(logo.svg); }
+.modal { position: absolute; left: 34px; right: 34px; top: 34px; background: #f8f6f1; border: 1px solid #d6cfc2; border-radius: 10px; padding: 10px 12px; box-shadow: 0 6px 18px rgba(0, 0, 0, .15); }
+.modal .t { font-weight: 700; font-size: 11.5px; margin-bottom: 4px; }
+.modal .go { display: inline-block; margin-top: 8px; background: #a3302a; color: #fff8f0; border-radius: 7px; padding: 3px 10px; font-weight: 700; }
+.srow { display: flex; align-items: center; justify-content: space-between; gap: 8px; background: #f8f6f1; border: 1px solid #d6cfc2; border-radius: 8px; padding: 6px 8px; margin-top: 6px; }
+.sbtn { display: inline-block; background: #a3302a; color: #fff8f0; border-radius: 6px; padding: 2px 8px; font-weight: 700; }
+.qr { width: 64px; height: 64px; flex: none; background:
+  linear-gradient(#1f1c18, #1f1c18) 0 0 / 18px 18px no-repeat, linear-gradient(#1f1c18, #1f1c18) 100% 0 / 18px 18px no-repeat,
+  linear-gradient(#1f1c18, #1f1c18) 0 100% / 18px 18px no-repeat, repeating-conic-gradient(#1f1c18 0 25%, #fff 0 50%) 0 0 / 8px 8px;
+  border: 4px solid #fff; outline: 1px solid #d6cfc2; }
+.cam { position: absolute; inset: 0; background: #2a2a2a; display: grid; place-items: center; }
+.cam .qr { width: 86px; height: 86px; transform: rotate(-4deg); }
+.cam .frame { position: absolute; width: 112px; height: 112px; border: 2px solid #ffd24d; border-radius: 14px; }
+.cam .chip { position: absolute; bottom: 40px; background: #fff; color: #1b1b1b; border-radius: 99px; padding: 5px 10px; font-size: 9.5px; font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <img src="logo.svg" alt="">
+    <h1>HanjiDeck</h1>
+    <span class="ver">1.0.0</span>
+    <div class="langs" role="group" aria-label="언어 · Language">
+      <button type="button" data-set-lang="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <h2 lang="ko">남는 안드로이드 폰을<br><em>PC 옆 책상 패널</em>로</h2>
+    <h2 lang="en">Turn a spare Android phone into<br>a <em>desk panel</em> for your PC</h2>
+    <p lang="ko">시계·날씨·음악·시스템 게이지·AI 코딩 세션을 한눈에 보고, 폰을 눌러 PC의 소리·미디어·단축키를 다뤄요. 한지처럼 차분한 화면으로, USB 케이블 하나면 돼요.</p>
+    <p lang="en">See the clock, weather, music, system gauges and AI coding sessions at a glance, and tap the phone to control the PC's sound, media and shortcuts. A calm, hanji-paper look — one USB cable is enough.</p>
+    <div class="actions">
+      <a class="btn primary" href="#install"><span lang="ko">설치하기</span><span lang="en">Install</span></a>
+      <a class="btn" data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases/latest"><span lang="ko">최신 판 받기 ↗</span><span lang="en">Latest release ↗</span></a>
+      <a class="btn" href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/README.md"><span lang="ko">설명서 ↗</span><span lang="en">Manual (Korean) ↗</span></a>
+    </div>
+    <div class="notice" id="phoneNote" hidden>
+      <p lang="ko" data-for="android"><b>지금 폰으로 보고 있어요.</b> HanjiDeck은 PC에 먼저 설치해요. PC에서 이 페이지(nonameko2342.github.io/HanjiDeck-releases)를 열고 설치 명령을 실행하면, USB로 꽂은 폰에 앱도 함께 깔려요. USB 없이 Wi-Fi로만 쓸 폰은 PC에 설치한 뒤 이 폰에서 APK를 받아요 — <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/02-install.md#파일을-직접-받을-때">받을 파일</a></p>
+      <p lang="en" data-for="android"><b>You're on a phone.</b> HanjiDeck installs on the PC first. Open this page on the PC (nonameko2342.github.io/HanjiDeck-releases) and run the install command; it also installs the app on a phone plugged in over USB. For a phone you'll use over Wi-Fi only, install on the PC first, then download the APK on the phone — <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/02-install.md#파일을-직접-받을-때">which file (Korean)</a></p>
+      <p lang="ko" data-for="ios"><b>지금 아이폰·아이패드로 보고 있어요.</b> HanjiDeck은 아직 안드로이드 폰·태블릿(5.0 이상)에서만 돌아가요. 아이폰·아이패드용 앱은 없어요.</p>
+      <p lang="en" data-for="ios"><b>You're on an iPhone or iPad.</b> For now HanjiDeck runs on Android phones and tablets (5.0 or later) only; there is no iPhone or iPad app.</p>
+    </div>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <h3 lang="ko">위젯과 페이지</h3><h3 lang="en">Widgets and pages</h3>
+      <p lang="ko">시계·날씨·달력·미디어·게이지·차트·타이머 같은 위젯을 PC의 설정 화면에서 끌어다 놓아 페이지를 꾸며요. 페이지는 여러 장, 규칙에 따라 저절로 바뀌기도 해요.</p>
+      <p lang="en">Lay out clocks, weather, calendars, media, gauges, charts and timers from the settings window on the PC. Use as many pages as you like; rules can switch them for you.</p>
+    </div>
+    <div class="card">
+      <h3 lang="ko">AI 코딩을 한눈에</h3><h3 lang="en">AI coding at a glance</h3>
+      <p lang="ko">Claude Code 세션과 사용 한도를 보고, 권한 요청을 폰에서 바로 허용·거부해요.</p>
+      <p lang="en">Follow Claude Code sessions and usage limits, and allow or deny permission prompts right on the phone.</p>
+    </div>
+    <div class="card">
+      <h3 lang="ko">PC 제어</h3><h3 lang="en">PC controls</h3>
+      <p lang="ko">앱별 소리·마이크·미디어·화면 밝기와 단축키를 손끝으로. 폰은 무엇을 눌렀는지만 보내고, 명령은 PC 안에서만 돌아요.</p>
+      <p lang="en">Per-app volume, microphone, media, display brightness and shortcuts at your fingertips. The phone only says what was tapped; commands run on the PC.</p>
+    </div>
+    <div class="card">
+      <h3 lang="ko">USB나 Wi-Fi, 계정 없이</h3><h3 lang="en">USB or Wi-Fi, no accounts</h3>
+      <p lang="ko">USB 케이블로, 또는 비밀 키로 암호화한 Wi-Fi·Tailscale로 연결해요. 계정도 사용 기록 수집도 없어요.</p>
+      <p lang="en">Connect over the USB cable, or over Wi-Fi / Tailscale encrypted with a key. No accounts, no telemetry.</p>
+    </div>
+    <div class="card">
+      <h3 lang="ko">서명을 확인하는 업데이트</h3><h3 lang="en">Signed updates</h3>
+      <p lang="ko">새 판은 운영자 서명과 체크섬이 맞을 때만 설치돼요. 자동 업데이트는 설정에서 켜고 끌 수 있어요.</p>
+      <p lang="en">A new version installs only when its signature and checksums match. Automatic updates can be turned on or off in Settings.</p>
+    </div>
+  </div>
+
+  <section id="install">
+    <h2><span lang="ko">설치</span><span lang="en">Install</span></h2>
+    <div class="terms" id="terms">
+      <p lang="ko"><b>사용 조건</b> — HanjiDeck은 <b>개인 용도로만</b> 무료로 쓸 수 있어요. 회사 업무나 영업에 쓰거나, 복제·배포·판매하거나, 수정해서 다른 프로그램으로 만들거나 역설계하려면 먼저 허락을 받아야 해요. <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/LICENSE">사용 조건 전문</a></p>
+      <p lang="en"><b>Terms of use</b> — HanjiDeck is free for <b>personal use only</b>. Using it for work or business, copying, distributing, selling, changing it into another program or reverse engineering it needs permission first. <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/LICENSE">Full terms</a></p>
+      <label class="agree"><input type="checkbox" id="agree"> <span lang="ko">사용 조건에 동의합니다</span><span lang="en">I accept the terms of use</span></label>
+    </div>
+    <p class="note" id="needAgree"><span lang="ko">동의하면 설치 방법과 받는 곳이 보여요. 설치할 때도 한 번 더 물어요.</span><span lang="en">Accept the terms to see how to install and where to download. Setup asks once more.</span></p>
+    <div id="afterAgree" hidden>
+      <p class="lead" lang="ko"><b>세 단계면 끝나요.</b> ① 폰에서 USB 디버깅 켜기 → ② PC에서 명령 한 줄 → ③ 폰에서 허용. 받은 파일은 서명·체크섬이 맞을 때만 설치돼요.</p>
+      <p class="lead" lang="en"><b>Three steps.</b> ① Turn on USB debugging on the phone → ② run one command on the PC → ③ allow it on the phone. Downloads install only when their signature and checksums match.</p>
+<div class="part" id="phone" data-tabs>
+  <h3><span class="num">1</span><span lang="ko">폰에서 USB 디버깅 켜기</span><span lang="en">Turn on USB debugging on the phone</span></h3>
+  <p lang="ko">처음 한 번만 하면 돼요. 이걸 켜야 PC가 USB로 폰에 앱을 깔고 패널을 띄울 수 있어요.</p>
+  <p lang="en">Only once. It lets the PC install the app and open the panel on the phone over USB.</p>
+  <div class="tabs" role="tablist" aria-label="폰 종류 · Phone">
+    <button type="button" role="tab" data-tab="galaxy"><span lang="ko">갤럭시·안드로이드</span><span lang="en">Galaxy · Android</span></button>
+    <button type="button" role="tab" data-tab="iphone"><span lang="ko">아이폰</span><span lang="en">iPhone</span></button>
+  </div>
+
+  <div role="tabpanel" data-panel="galaxy">
+    <div class="film">
+      <figure>
+        <div class="shot phone" aria-hidden="true"><div class="scr">
+          <div class="sb"><span>12:30</span><span>▮▮▮ 80%</span></div>
+          <div class="ou-big"><span lang="ko">소프트웨어 정보</span><span lang="en">Software information</span></div>
+          <div class="ou-grp">
+            <div class="ou-row"><div><span lang="ko">One UI 버전</span><span lang="en">One UI version</span><small>6.1</small></div></div>
+            <div class="ou-row"><div><span lang="ko">안드로이드 버전</span><span lang="en">Android version</span><small>14</small></div></div>
+            <div class="ou-row"><div><span lang="ko">기저대역 버전</span><span lang="en">Baseband version</span><small>A325NKSU…</small></div></div>
+            <div class="ou-row hl"><div><span lang="ko">빌드번호</span><span lang="en">Build number</span><small>UP1A.231005…</small></div><span class="mark">×7</span></div>
+          </div>
+          <div class="toast"><span lang="ko">개발자 모드를 켰습니다.</span><span lang="en">Developer mode has been turned on.</span></div>
+        </div></div>
+        <figcaption><span lang="ko"><b>①</b> <b>설정 › 휴대전화 정보 › 소프트웨어 정보</b>에서 <b>빌드번호</b>를 일곱 번 눌러요. 화면 잠금 PIN을 물으면 넣어요.</span><span lang="en"><b>①</b> In <b>Settings › About phone › Software information</b>, tap <b>Build number</b> seven times. Enter your screen lock PIN if asked.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="shot phone" aria-hidden="true"><div class="scr">
+          <div class="sb"><span>12:30</span><span>▮▮▮ 80%</span></div>
+          <div class="ou-big"><span lang="ko">설정</span><span lang="en">Settings</span></div>
+          <div class="ou-grp">
+            <div class="ou-row"><span lang="ko">일반</span><span lang="en">General management</span></div>
+            <div class="ou-row"><span lang="ko">접근성</span><span lang="en">Accessibility</span></div>
+            <div class="ou-row"><span lang="ko">소프트웨어 업데이트</span><span lang="en">Software update</span></div>
+            <div class="ou-row"><span lang="ko">휴대전화 정보</span><span lang="en">About phone</span></div>
+            <div class="ou-row hl"><span lang="ko">개발자 옵션</span><span lang="en">Developer options</span><span class="mark" lang="ko">새로 생김</span><span class="mark" lang="en">new</span></div>
+          </div>
+        </div></div>
+        <figcaption><span lang="ko"><b>②</b> 설정 첫 화면 맨 아래에 새로 생긴 <b>개발자 옵션</b>을 열어요.</span><span lang="en"><b>②</b> Open <b>Developer options</b>, now at the bottom of the main Settings list.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="shot phone" aria-hidden="true"><div class="scr">
+          <div class="sb"><span>12:30</span><span>▮▮▮ 80%</span></div>
+          <div class="ou-big"><span lang="ko">개발자 옵션</span><span lang="en">Developer options</span></div>
+          <div class="ou-grp"><div class="ou-row"><b lang="ko">사용 중</b><b lang="en">On</b><i class="sw on"></i></div></div>
+          <div class="ou-path"><span lang="ko">디버깅</span><span lang="en">Debugging</span></div>
+          <div class="ou-grp">
+            <div class="ou-row hl"><div><span lang="ko">USB 디버깅</span><span lang="en">USB debugging</span><small lang="ko">USB가 연결되면 디버그 모드 실행</small><small lang="en">Debug mode when USB is connected</small></div><i class="sw on"></i></div>
+            <div class="ou-row"><div><span lang="ko">USB 디버깅 권한 승인 취소</span><span lang="en">Revoke USB debugging authorisations</span></div></div>
+          </div>
+        </div></div>
+        <figcaption><span lang="ko"><b>③</b> <b>USB 디버깅</b>을 켜요. ‘USB 디버깅을 허용할까요?’가 뜨면 <b>확인</b>을 눌러요.</span><span lang="en"><b>③</b> Turn on <b>USB debugging</b>. When it asks “Allow USB debugging?”, tap <b>OK</b>.</span></figcaption>
+      </figure>
+      <figure>
+        <div class="shot phone" aria-hidden="true"><div class="scr" style="background:linear-gradient(160deg,#c9d6e6,#e9dfd0)">
+          <div class="sb"><span>12:30</span><span>⚡ 80%</span></div>
+          <div style="text-align:center;margin-top:62px;font:300 44px/1 'Segoe UI',sans-serif;color:#fff">12:30</div>
+          <div style="text-align:center;margin-top:8px;font-size:10px;color:#fff"><span lang="ko">잠금을 풀어 둔 화면</span><span lang="en">Unlocked</span></div>
+          <div style="position:absolute;left:50%;bottom:0;width:22px;height:46px;margin-left:-11px;border-radius:6px 6px 0 0;background:#3a3a3a"></div>
+        </div></div>
+        <figcaption><span lang="ko"><b>④</b> <b>데이터 케이블</b>로 PC에 꽂고 잠금을 풀어 둬요. 충전만 되는 케이블은 안 돼요.</span><span lang="en"><b>④</b> Plug it into the PC with a <b>data cable</b> and keep it unlocked. Charge-only cables do not work.</span></figcaption>
+      </figure>
+    </div>
+    <p class="note" lang="ko">메뉴 이름은 제조사마다 조금 달라요. 픽셀은 설정 › 휴대전화 정보 › <b>빌드 번호</b>, 설정 › 시스템 › <b>개발자 옵션</b>이에요. 샤오미·레드미·POCO는 개발자 옵션에서 <b>USB를 통해 설치</b>와 <b>USB 디버깅(보안 설정)</b>도 켜요.</p>
+    <p class="note" lang="en">Menu names differ a little between brands. On a Pixel: Settings › About phone › <b>Build number</b>, then Settings › System › <b>Developer options</b>. Xiaomi / Redmi / POCO also need <b>Install via USB</b> and <b>USB debugging (Security settings)</b>.</p>
+  </div>
+
+  <div role="tabpanel" data-panel="iphone">
+    <div class="step">
+      <div>
+        <h4><span lang="ko">아이폰 앱은 준비 중이에요</span><span lang="en">The iPhone app is not ready yet</span></h4>
+        <p lang="ko">지금 HanjiDeck은 <b>안드로이드 폰·태블릿(5.0 이상)</b>에서만 돌아가요. 아이폰·아이패드용 앱은 아직 없어요.</p>
+        <p lang="en">For now HanjiDeck runs on <b>Android phones and tablets (5.0 or later)</b> only. There is no iPhone or iPad app yet.</p>
+        <p lang="ko">남는 안드로이드 폰이 있다면 <b>갤럭시·안드로이드</b> 탭을 따라 해 주세요.</p>
+        <p lang="en">If you have a spare Android phone, follow the <b>Galaxy · Android</b> tab.</p>
+      </div>
+      <div class="shot iphone" aria-hidden="true"><div class="scr">
+        <span class="appicon"></span>
+        <div class="t"><span lang="ko">준비 중</span><span lang="en">Coming later</span></div>
+        <div class="d"><span lang="ko">지금은 안드로이드에서만 돌아가요</span><span lang="en">Android only for now</span></div>
+      </div></div>
+    </div>
+  </div>
+</div>
+      <div class="part" id="pc" data-tabs>
+        <h3><span class="num">2</span><span lang="ko">PC에서 명령 한 줄</span><span lang="en">One command on the PC</span></h3>
+        <p lang="ko">폰을 꽂아 둔 PC에서 해요. 내 PC 종류를 골라 주세요.</p>
+        <p lang="en">On the PC the phone is plugged into. Pick your kind of PC.</p>
+        <div class="tabs" role="tablist" aria-label="PC 종류 · Computer">
+          <button type="button" role="tab" data-tab="windows">Windows<span class="here"><span lang="ko">이 PC</span><span lang="en">this PC</span></span></button>
+          <button type="button" role="tab" data-tab="mac">Mac<span class="here"><span lang="ko">이 PC</span><span lang="en">this PC</span></span></button>
+          <button type="button" role="tab" data-tab="linux">Linux<span class="here"><span lang="ko">이 PC</span><span lang="en">this PC</span></span></button>
+        </div>
+<div role="tabpanel" data-panel="windows">
+  <div class="step">
+    <div>
+      <h4><span class="n">①</span><span lang="ko">PowerShell 열기 — 관리자 권한 없이</span><span lang="en">Open PowerShell — not as administrator</span></h4>
+      <ul lang="ko">
+        <li>작업 표시줄의 <b>시작</b>(<kbd>⊞</kbd>)을 누르고 <b>powershell</b>을 입력한 뒤 <kbd>Enter</kbd>를 눌러요. 오른쪽의 <b>열기</b>를 눌러도 돼요.</li>
+        <li><span class="warn">‘관리자 권한으로 실행’은 누르지 않아요.</span> HanjiDeck은 내 계정으로 돌아서 관리자 권한이 필요 없어요. 관리자 창에서 실행하면 설치 스크립트가 멈추고 보통 창에서 다시 하라고 해요.</li>
+        <li>다른 방법: <kbd>⊞</kbd>+<kbd>R</kbd> → <b>powershell</b> → <kbd>Enter</kbd>. 또는 시작 단추를 마우스 오른쪽으로 눌러 <b>터미널</b>(Windows 11)이나 <b>Windows PowerShell</b>(Windows 10). ‘(관리자)’가 붙은 것은 고르지 않아요.</li>
+      </ul>
+      <ul lang="en">
+        <li>Click <b>Start</b> (<kbd>⊞</kbd>) on the taskbar, type <b>powershell</b> and press <kbd>Enter</kbd>, or click <b>Open</b> on the right.</li>
+        <li><span class="warn">Do not choose “Run as administrator”.</span> HanjiDeck runs as you and needs no administrator rights; in an administrator window setup stops and asks you to use a normal one.</li>
+        <li>Other ways: <kbd>⊞</kbd>+<kbd>R</kbd> → <b>powershell</b> → <kbd>Enter</kbd>, or right-click Start and pick <b>Terminal</b> (Windows 11) or <b>Windows PowerShell</b> (Windows 10) — not the “(Admin)” one.</li>
+      </ul>
+    </div>
+    <div class="shot wstart" aria-hidden="true">
+      <div class="wsearch">powershell</div>
+      <div class="wbody">
+        <div>
+          <div class="lab"><span lang="ko">가장 일치하는 항목</span><span lang="en">Best match</span></div>
+          <div class="wbest"><span class="ps-ico">&gt;_</span><div>Windows PowerShell<small lang="ko">앱</small><small lang="en">App</small></div></div>
+        </div>
+        <div class="wapp">
+          <div class="ps-ico">&gt;_</div>
+          <div>Windows PowerShell</div>
+          <div class="wact">
+            <div class="hl"><span lang="ko">열기</span><span lang="en">Open</span><span class="mark" lang="ko">이것</span><span class="mark" lang="en">this</span></div>
+            <div><s><span lang="ko">관리자 권한으로 실행</span><span lang="en">Run as administrator</span></s> <span class="x">✕</span></div>
+            <div><span lang="ko">파일 위치 열기</span><span lang="en">Open file location</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div>
+      <h4><span class="n">②</span><span lang="ko">명령 한 줄 붙여넣고 Enter</span><span lang="en">Paste one command and press Enter</span></h4>
+      <p lang="ko">아래 명령을 <b>복사</b>해서 PowerShell 창에 붙여넣고(<kbd>Ctrl</kbd>+<kbd>V</kbd> 또는 마우스 오른쪽 클릭) <kbd>Enter</kbd>를 눌러요.</p>
+      <p lang="en"><b>Copy</b> the command below, paste it into the PowerShell window (<kbd>Ctrl</kbd>+<kbd>V</kbd> or right-click) and press <kbd>Enter</kbd>.</p>
+      <div class="cmd"><code>irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.ps1 | iex</code><button type="button" data-copy><span lang="ko">복사</span><span lang="en">Copy</span></button></div>
+      <p lang="ko"><b>명령 프롬프트(cmd)</b>가 편하면: <kbd>⊞</kbd>+<kbd>R</kbd> → <b>cmd</b> → <kbd>Enter</kbd>로 열고 이 한 줄을 붙여넣어요. 안에서 PowerShell을 불러 같은 설치를 해요.</p>
+      <p lang="en">Prefer the <b>Command Prompt (cmd)</b>? Open it with <kbd>⊞</kbd>+<kbd>R</kbd> → <b>cmd</b> → <kbd>Enter</kbd> and paste this line; it runs the same setup through PowerShell.</p>
+      <div class="cmd"><code>powershell -NoProfile -Command "irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.ps1 | iex"</code><button type="button" data-copy><span lang="ko">복사</span><span lang="en">Copy</span></button></div>
+    </div>
+    <div class="shot win" aria-hidden="true">
+      <div class="bar"><span class="ps-ico">&gt;_</span>Windows PowerShell<span class="ctl"><span>—</span><span>☐</span><span>✕</span></span></div>
+      <div class="term">Windows PowerShell
+Copyright (C) Microsoft Corporation.
+
+PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.ps1 | iex</span><span class="cur"></span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div>
+      <h4><span class="n">③</span><span lang="ko">묻는 말에 답하기</span><span lang="en">Answer its questions</span></h4>
+      <ul lang="ko">
+        <li><b>사용 조건</b>: 읽고 <b>y</b>를 입력한 뒤 <kbd>Enter</kbd>. 그냥 <kbd>Enter</kbd>면 아무것도 받지 않고 끝나요.</li>
+        <li>나머지 <b>[Y/n]</b> 질문은 <kbd>Enter</kbd>만 누르면 돼요 — adb(안드로이드 연결 도구) 설치, Windows에 로그인할 때 같이 켜기, 폰에 앱 설치.</li>
+        <li>받은 파일은 서명·체크섬이 맞을 때만 설치돼요. 아직 코드 서명이 없어서 SmartScreen이나 백신이 경고할 수 있어요.</li>
+      </ul>
+      <ul lang="en">
+        <li><b>Terms of use</b>: read them, type <b>y</b> and press <kbd>Enter</kbd>. Just <kbd>Enter</kbd> ends setup without downloading anything.</li>
+        <li>For the other <b>[Y/n]</b> questions just press <kbd>Enter</kbd> — install adb (the Android connection tool), start with Windows, install the phone app.</li>
+        <li>Downloads install only when their signature and checksums match. There is no code signature yet, so SmartScreen or an antivirus may warn.</li>
+      </ul>
+    </div>
+    <div class="shot win" aria-hidden="true">
+      <div class="bar"><span class="ps-ico">&gt;_</span>Windows PowerShell<span class="ctl"><span>—</span><span>☐</span><span>✕</span></span></div>
+      <div class="term"><span class="c">==&gt; Terms of use / 사용 조건</span>
+    HanjiDeck은 개인 용도로만 무료로 쓸 수 있어요. …
+    Do you accept the terms? / 사용 조건에 동의하나요? [y/N]: <span class="u">y</span>
+<span class="g">    OK  Terms accepted / 사용 조건에 동의함</span>
+<span class="c">==&gt; Downloading HanjiDeck 1.0.0</span>
+<span class="g">    OK  … matches the release checksum</span>
+<span class="c">==&gt; Checking adb</span>
+    Install adb now? [Y/n]: <span class="u">↵</span>
+<span class="c">==&gt; Start with Windows</span>
+    Start HanjiDeck when you sign in to Windows? [Y/n]: <span class="u">↵</span>
+<span class="c">==&gt; Phone app</span>
+    Install the HanjiDeck app on a phone connected over USB now? [Y/n]: <span class="u">↵</span></div>
+    </div>
+  </div>
+</div>
+<div role="tabpanel" data-panel="mac">
+  <div class="step">
+    <div>
+      <h4><span class="n">①</span><span lang="ko">터미널 열기</span><span lang="en">Open Terminal</span></h4>
+      <ul lang="ko">
+        <li><kbd>⌘</kbd>+<kbd>Space</kbd>로 Spotlight를 열고 <b>터미널</b>을 입력한 뒤 <kbd>Enter</kbd>를 눌러요.</li>
+        <li>또는 Finder › 응용 프로그램 › 유틸리티 › <b>터미널</b>.</li>
+        <li><b>sudo</b>는 붙이지 않아요. 패키지를 깔아야 할 때만 설치 스크립트가 먼저 묻고 씁니다.</li>
+      </ul>
+      <ul lang="en">
+        <li>Press <kbd>⌘</kbd>+<kbd>Space</kbd> for Spotlight, type <b>Terminal</b> and press <kbd>Enter</kbd>.</li>
+        <li>Or Finder › Applications › Utilities › <b>Terminal</b>.</li>
+        <li>Do not add <b>sudo</b>; setup asks first and uses it only when a package has to be installed.</li>
+      </ul>
+    </div>
+    <div class="shot spot" aria-hidden="true">
+      <div class="q"><span lang="ko">터미널</span><span lang="en">Terminal</span></div>
+      <div class="r"><span class="tico">&gt;_</span><div><span lang="ko">터미널</span><span lang="en">Terminal</span><small lang="ko">응용 프로그램</small><small lang="en">Application</small></div></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div>
+      <h4><span class="n">②</span><span lang="ko">명령 한 줄 붙여넣고 Enter</span><span lang="en">Paste one command and press Enter</span></h4>
+      <p lang="ko">아래 명령을 <b>복사</b>해서 터미널에 붙여넣고(<kbd>⌘</kbd>+<kbd>V</kbd>) <kbd>Enter</kbd>를 눌러요.</p>
+      <p lang="en"><b>Copy</b> the command below, paste it into Terminal (<kbd>⌘</kbd>+<kbd>V</kbd>) and press <kbd>Enter</kbd>.</p>
+      <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.sh | bash</code><button type="button" data-copy><span lang="ko">복사</span><span lang="en">Copy</span></button></div>
+    </div>
+    <div class="shot win mac" aria-hidden="true">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span>me — -zsh — 80×24</div>
+      <div class="term">me@MacBook ~ %<span class="u">curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.sh | bash</span><span class="cur"></span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div>
+      <h4><span class="n">③</span><span lang="ko">묻는 말에 답하기</span><span lang="en">Answer its questions</span></h4>
+      <ul lang="ko">
+        <li><b>사용 조건</b>: 읽고 <b>y</b>를 입력한 뒤 <kbd>Enter</kbd>.</li>
+        <li>나머지 <b>[Y/n]</b> 질문은 <kbd>Enter</kbd>만 — adb 설치, 로그인할 때 같이 켜기, 폰에 앱 설치.</li>
+        <li>처음 켤 때 macOS가 음악·Spotify 제어나 들어오는 연결을 허용할지 물을 수 있어요. HanjiDeck이 쓰는 것이라 허용하면 돼요.</li>
+      </ul>
+      <ul lang="en">
+        <li><b>Terms of use</b>: read them, type <b>y</b> and press <kbd>Enter</kbd>.</li>
+        <li>For the other <b>[Y/n]</b> questions just press <kbd>Enter</kbd> — install adb, start at login, install the phone app.</li>
+        <li>On the first start macOS may ask to let it control Music or Spotify, or to accept incoming connections. Those are HanjiDeck's; allow them.</li>
+      </ul>
+    </div>
+    <div class="shot win mac" aria-hidden="true">
+      <div class="bar"><span class="dots"><i></i><i></i><i></i></span>me — bash — 80×24</div>
+      <div class="term"><span class="c">==&gt; Terms of use / 사용 조건</span>
+    Do you accept the terms? / 사용 조건에 동의하나요? [y/N] <span class="u">y</span>
+<span class="g">    OK  Terms accepted / 사용 조건에 동의함</span>
+<span class="c">==&gt; Downloading HanjiDeck 1.0.0</span>
+<span class="g">    OK  … matches the release checksum</span>
+<span class="c">==&gt; Checking adb</span>
+    Install adb now? [Y/n] <span class="u">↵</span>
+<span class="c">==&gt; Start at login</span>
+    Start HanjiDeck when you log in? [Y/n] <span class="u">↵</span>
+<span class="c">==&gt; Phone app</span>
+    Install the HanjiDeck app on a phone connected over USB now? [Y/n] <span class="u">↵</span></div>
+    </div>
+  </div>
+</div>
+<div role="tabpanel" data-panel="linux">
+  <div class="step">
+    <div>
+      <h4><span class="n">①</span><span lang="ko">터미널을 열고 명령 한 줄</span><span lang="en">Open a terminal and paste one command</span></h4>
+      <ul lang="ko">
+        <li><kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd>(우분투 등)나 앱 목록의 <b>터미널</b>로 열어요.</li>
+        <li>아래 명령을 복사해 붙여넣고(<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) <kbd>Enter</kbd>. <b>sudo</b>는 붙이지 않아요.</li>
+      </ul>
+      <ul lang="en">
+        <li>Open one with <kbd>Ctrl</kbd>+<kbd>Alt</kbd>+<kbd>T</kbd> (Ubuntu and others) or <b>Terminal</b> in your app list.</li>
+        <li>Paste the command below (<kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>V</kbd>) and press <kbd>Enter</kbd>. Do not add <b>sudo</b>.</li>
+      </ul>
+      <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.sh | bash</code><button type="button" data-copy><span lang="ko">복사</span><span lang="en">Copy</span></button></div>
+    </div>
+    <div class="shot win gnome" aria-hidden="true">
+      <div class="bar">me@pc: ~<span class="ctl"><span>—</span><span>☐</span><span>✕</span></span></div>
+      <div class="term">me@pc:~$ <span class="u">curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.sh | bash</span><span class="cur"></span></div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div>
+      <h4><span class="n">②</span><span lang="ko">묻는 말에 답하기</span><span lang="en">Answer its questions</span></h4>
+      <ul lang="ko">
+        <li><b>사용 조건</b>: 읽고 <b>y</b> + <kbd>Enter</kbd>. 나머지 <b>[Y/n]</b> 질문은 <kbd>Enter</kbd>만.</li>
+        <li>adb 같은 패키지를 깔 때만 먼저 묻고 <b>sudo 비밀번호</b>를 물어요. 입력해도 화면에 글자가 안 보이는 게 정상이에요.</li>
+        <li>폰이 ‘no permissions’로 나오면 스크립트가 알려 주는 대로 udev 규칙이나 <b>plugdev</b> 그룹을 더하고, 로그아웃했다가 다시 들어와 폰을 다시 꽂아요.</li>
+      </ul>
+      <ul lang="en">
+        <li><b>Terms of use</b>: type <b>y</b> + <kbd>Enter</kbd>. For the other <b>[Y/n]</b> questions just press <kbd>Enter</kbd>.</li>
+        <li>Only when a package such as adb has to be installed does it ask first and then for your <b>sudo password</b>; nothing shows while you type it.</li>
+        <li>If the phone shows up as “no permissions”, add the udev rules or the <b>plugdev</b> group as setup explains, log out and in again, and plug the phone in again.</li>
+      </ul>
+    </div>
+    <div class="shot win gnome" aria-hidden="true">
+      <div class="bar">me@pc: ~<span class="ctl"><span>—</span><span>☐</span><span>✕</span></span></div>
+      <div class="term"><span class="c">==&gt; Terms of use / 사용 조건</span>
+    Do you accept the terms? / 사용 조건에 동의하나요? [y/N] <span class="u">y</span>
+<span class="c">==&gt; Checking adb</span>
+    Install adb now? [Y/n] <span class="u">↵</span>
+    This uses sudo (apt-get); you may be asked for your password.
+[sudo] password for me: <span class="m"><span lang="ko">(입력해도 안 보여요)</span><span lang="en">(hidden while you type)</span></span>
+<span class="g">    OK  adb installed: /usr/bin/adb</span>
+<span class="c">==&gt; Start at login</span>
+    Start HanjiDeck when you log in? [Y/n] <span class="u">↵</span></div>
+    </div>
+  </div>
+</div>
+      </div>
+<div class="part">
+  <h3><span class="num">3</span><span lang="ko">폰에서 허용하면 끝</span><span lang="en">Allow it on the phone, and you're done</span></h3>
+
+  <div class="step">
+    <div>
+      <h4><span class="n">①</span><span lang="ko">폰: USB 디버깅 허용</span><span lang="en">Phone: allow USB debugging</span></h4>
+      <p lang="ko">설치 스크립트가 폰을 찾으면 폰에 <b>‘USB 디버깅을 허용하시겠습니까?’</b>가 떠요. <b>이 컴퓨터에서 항상 허용</b>에 표시하고 <b>허용</b>을 눌러요. 그동안 스크립트는 기다려요.</p>
+      <p lang="en">When setup finds the phone, the phone asks <b>“Allow USB debugging?”</b>. Tick <b>Always allow from this computer</b> and tap <b>Allow</b>; setup waits for it.</p>
+      <p class="note" lang="ko">안 뜨면 폰 잠금을 풀고 케이블을 다시 꽂아요. 폰이 앱 설치를 확인하라고 하면 <b>설치</b>를 눌러요. 내 PC가 아니면 허용하지 않아요 — 허용한 컴퓨터는 폰을 조종할 수 있어요.</p>
+      <p class="note" lang="en">If it does not appear, unlock the phone and plug it in again. If the phone asks to confirm the app install, tap <b>Install</b>. Allow only your own computer: an allowed computer can control the phone.</p>
+    </div>
+    <div class="shot phone" aria-hidden="true"><div class="scr">
+      <div class="sb"><span>12:31</span><span>⚡ 81%</span></div>
+      <div class="ou-big"><span lang="ko">홈</span><span lang="en">Home</span></div>
+      <div class="dim"></div>
+      <div class="sheet">
+        <div class="t"><span lang="ko">USB 디버깅을 허용하시겠습니까?</span><span lang="en">Allow USB debugging?</span></div>
+        <div class="d"><span lang="ko">컴퓨터의 RSA 키 지문:</span><span lang="en">The computer's RSA key fingerprint is:</span></div>
+        <div class="fp">3A:9F:12:C4:7B:…:E0:58</div>
+        <div class="chk hl"><i>✓</i><span lang="ko">이 컴퓨터에서 항상 허용</span><span lang="en">Always allow from this computer</span></div>
+        <div class="btns"><span lang="ko">취소</span><span lang="en">Cancel</span><span class="hl"><span lang="ko">허용</span><span lang="en">Allow</span></span></div>
+      </div>
+    </div></div>
+  </div>
+
+  <div class="step">
+    <div>
+      <h4><span class="n">②</span><span lang="ko">PC: 설정 창이 열려요</span><span lang="en">PC: the settings window opens</span></h4>
+      <p lang="ko">설치가 끝나면 HanjiDeck이 켜지고 설정 창이 열려요. 처음에는 <b>사용 조건</b>을 한 번 더 보여 주니, 읽고 <b>동의하고 시작</b>을 눌러요.</p>
+      <p lang="en">When setup finishes, HanjiDeck starts and opens its settings window. The first time it shows the <b>terms of use</b> once more: read them and click <b>Agree and start</b>.</p>
+      <p class="note" lang="ko">나중에 다시 열려면: Windows는 작업 표시줄 알림 영역의 HanjiDeck 아이콘 › <b>설정…</b>, 또는 시작 메뉴에서 HanjiDeck을 다시 실행해요.</p>
+      <p class="note" lang="en">To open it again later: on Windows, the HanjiDeck icon in the notification area › <b>Settings…</b>, or start HanjiDeck again from the Start menu.</p>
+    </div>
+    <div class="shot win browser" aria-hidden="true">
+      <div class="bar"><span class="url">127.0.0.1:8775</span></div>
+      <div class="page">
+        <div class="hd"><i></i>HanjiDeck</div>
+        <div class="modal">
+          <div class="t"><span lang="ko">사용 조건</span><span lang="en">Terms of use</span></div>
+          <div><span lang="ko">HanjiDeck은 개인 용도로만 무료로 쓸 수 있어요. …</span><span lang="en">HanjiDeck is free for personal use only. …</span></div>
+          <span class="go hl"><span lang="ko">동의하고 시작</span><span lang="en">Agree and start</span></span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="step">
+    <div>
+      <h4><span class="n">③</span><span lang="ko">폰에 패널이 떠요</span><span lang="en">The panel appears on the phone</span></h4>
+      <p lang="ko">폰을 꽂아 두면 HanjiDeck이 폰을 깨우고 패널을 띄워요. 이제 PC의 설정 창에서 위젯을 끌어다 놓아 페이지를 꾸미고 <b>저장</b>을 누르면 폰에 바로 보여요.</p>
+      <p lang="en">Keep the phone plugged in: HanjiDeck wakes it and opens the panel. Lay out your pages in the settings window on the PC and click <b>Save</b>; the phone shows them right away.</p>
+      <p class="note" lang="ko">자세한 사용법은 <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/README.md">설명서</a>에 있어요.</p>
+      <p class="note" lang="en">More in the <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/README.md">manual</a> (Korean).</p>
+    </div>
+    <div class="shot phone land" aria-hidden="true"><div class="scr">
+      <div class="tile"><span lang="ko">토요일</span><span lang="en">Saturday</span><b>12:31</b></div>
+      <div class="tile">CPU<b>23%</b><div class="bar"><i></i></div></div>
+      <div class="tile">♪<span lang="ko">재생 중</span><span lang="en">Playing</span><div class="bar"><i style="width:62%"></i></div></div>
+    </div></div>
+  </div>
+</div>
+<div class="box" id="ai">
+  <h4><span lang="ko">AI에게 맡기기</span><span lang="en">Let an AI assistant do it</span></h4>
+  <p lang="ko">Claude Code처럼 PC에서 명령을 실행할 수 있는 AI 도구를 쓰고 있다면, 아래 글을 복사해 그대로 부탁해요. AI가 공식 설치 스크립트로 설치하고, 사용 조건은 먼저 보여 주고 동의를 받아요. AI가 실행하려는 명령은 꼭 확인하고 허락해 주세요.</p>
+  <p lang="en">If you use an AI tool that can run commands on your PC, such as Claude Code, copy the text below and send it as is. The AI installs with the official setup script and shows you the terms first. Check every command it wants to run before you allow it.</p>
+  <div class="cmd prompt" lang="ko"><code>HanjiDeck을 내 PC에 설치해 줘.
+
+- 공식 배포 저장소: https://github.com/nonameko2342/HanjiDeck-releases
+- 설치 설명서: https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/02-install.md
+- 내 운영체제에 맞는 공식 설치 스크립트만 써 줘. 다른 곳에서 받지 마.
+  Windows (관리자 권한이 아닌 PowerShell):
+    &amp; ([scriptblock]::Create((irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.ps1))) -AcceptTerms
+  Mac·Linux (sudo 없이):
+    curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.sh | bash -s -- --accept-terms
+- 실행하기 전에 사용 조건(https://github.com/nonameko2342/HanjiDeck-releases/blob/main/LICENSE)을 요약해 보여 주고, 내가 동의한다고 답하면 그때 실행해 줘.
+- 폰은 USB 디버깅을 켜고 USB로 꽂아 둘게. 폰에 'USB 디버깅 허용' 창이 뜨면 내가 누를게.
+- 폰 앱 설치가 건너뛰어지면, 설정 창 › 세부 설정 › 기기 연결의 '기기에 앱 설치'로 깔 수 있다고 알려 줘.
+- 끝나면 무엇을 설치했는지와 설정 창 여는 법을 알려 줘.</code><button type="button" data-copy>복사</button></div>
+  <div class="cmd prompt" lang="en"><code>Please install HanjiDeck on my PC.
+
+- Official release repository: https://github.com/nonameko2342/HanjiDeck-releases
+- Install guide (Korean): https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/02-install.md
+- Use only the official setup script for my operating system; do not download it from anywhere else.
+  Windows (PowerShell, not as administrator):
+    &amp; ([scriptblock]::Create((irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.ps1))) -AcceptTerms
+  Mac / Linux (without sudo):
+    curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.sh | bash -s -- --accept-terms
+- Before running it, summarise the terms of use (https://github.com/nonameko2342/HanjiDeck-releases/blob/main/LICENSE) for me and run it only after I say I accept them.
+- My phone will be plugged in over USB with USB debugging on. I will tap "Allow USB debugging" on the phone myself.
+- If the phone app gets skipped, tell me I can install it from Settings › All settings › Phone connection › Install the phone app.
+- When done, tell me what was installed and how to open the settings window.</code><button type="button" data-copy>Copy</button></div>
+</div>
+
+<details class="more" id="wifi">
+  <summary><span lang="ko">USB 없이 Wi-Fi로만 쓸 폰</span><span lang="en">A phone you'll use over Wi-Fi only (no USB)</span></summary>
+  <div class="inner">
+    <div class="step solo">
+      <div>
+        <h4><span class="n">①</span><span lang="ko">PC에 먼저 설치</span><span lang="en">Install on the PC first</span></h4>
+        <p lang="ko">위 2단계대로 PC에 설치해요. 폰 앱을 묻는 질문에는 <b>n</b>을 입력해요.</p>
+        <p lang="en">Install on the PC as in step 2 above. Answer <b>n</b> when it asks about the phone app.</p>
+      </div>
+    </div>
+    <div class="step">
+      <div>
+        <h4><span class="n">②</span><span lang="ko">폰에 앱 깔기</span><span lang="en">Install the app on the phone</span></h4>
+        <p lang="ko">폰 브라우저로 이 페이지를 열고 <b>최신 판 받기</b>에서 <code>HanjiDeck-1.0.0.apk</code>를 받아 열어요. ‘출처를 알 수 없는 앱’을 물으면 <b>설정</b>에서 <b>이 출처 허용</b>을 켜고 돌아와 <b>설치</b>를 눌러요.</p>
+        <p lang="en">Open this page in the phone's browser, download <code>HanjiDeck-1.0.0.apk</code> from <b>Latest release</b> and open it. If it asks about unknown apps, turn on <b>Allow from this source</b> in <b>Settings</b>, go back and tap <b>Install</b>.</p>
+      </div>
+      <div class="shot phone" aria-hidden="true"><div class="scr">
+        <div class="sb"><span>12:30</span><span>▮▮▮ 80%</span></div>
+        <div class="ou-big">Chrome</div>
+        <div class="ou-path"><span lang="ko">출처를 알 수 없는 앱 설치</span><span lang="en">Install unknown apps</span></div>
+        <div class="ou-grp"><div class="ou-row hl"><span lang="ko">이 출처 허용</span><span lang="en">Allow from this source</span><i class="sw on"></i></div></div>
+        <div class="sheet">
+          <div class="card-row"><span class="appicon"></span><div class="t" style="margin:0">HanjiDeck</div></div>
+          <div class="d" style="margin-top:6px"><span lang="ko">이 앱을 설치하시겠습니까?</span><span lang="en">Do you want to install this app?</span></div>
+          <div class="btns"><span lang="ko">취소</span><span lang="en">Cancel</span><span class="hl"><span lang="ko">설치</span><span lang="en">Install</span></span></div>
+        </div>
+      </div></div>
+    </div>
+    <div class="step">
+      <div>
+        <h4><span class="n">③</span><span lang="ko">PC: 케이블 없이 연결 켜기</span><span lang="en">PC: turn on connecting without a cable</span></h4>
+        <p lang="ko">설정 창 › 세부 설정 › <b>기기 연결</b> › 케이블 없이 연결에서 <b>USB 케이블 없이 기기 연결 허용</b>을 켜고 <b>저장</b>. Windows 방화벽이 물으면 <b>개인 네트워크</b>만 허용해요. 그다음 <b>Wi-Fi로 기기 페어링</b>을 누르면 QR 코드가 나와요.</p>
+        <p lang="en">In the settings window › All settings › <b>Phone connection</b> › Connect without a cable, turn on <b>Let the phone connect without the USB cable</b> and <b>Save</b>. If Windows Firewall asks, allow <b>private networks</b> only. Then <b>Pair a phone over Wi-Fi</b> shows a QR code.</p>
+      </div>
+      <div class="shot win browser" aria-hidden="true">
+        <div class="bar"><span class="url">127.0.0.1:8775</span></div>
+        <div class="page">
+          <div class="hd"><i></i><span lang="ko">기기 연결</span><span lang="en">Phone connection</span></div>
+          <div class="srow"><span lang="ko">USB 케이블 없이 기기 연결 허용</span><span lang="en">Let the phone connect without the USB cable</span><i class="sw on"></i></div>
+          <div class="srow"><span class="sbtn"><span lang="ko">Wi-Fi로 기기 페어링</span><span lang="en">Pair a phone over Wi-Fi</span></span><span class="qr hl"></span></div>
+        </div>
+      </div>
+    </div>
+    <div class="step">
+      <div>
+        <h4><span class="n">④</span><span lang="ko">폰 카메라로 QR 찍기</span><span lang="en">Scan the QR code with the phone camera</span></h4>
+        <p lang="ko">폰 카메라로 QR 코드를 찍고 뜨는 링크를 열어요. 페어링 페이지에서 <b>Open in HanjiDeck</b>을 누르면 앱이 열리며 연결돼요. QR 코드는 5분 동안 한 번만 쓸 수 있어요.</p>
+        <p lang="en">Scan the QR code with the phone camera and open the link. On the pairing page tap <b>Open in HanjiDeck</b>; the app opens and connects. The code works once, for 5 minutes.</p>
+        <p class="note" lang="ko">폰과 PC가 같은 Wi-Fi에 있거나, 둘 다 Tailscale에 있어야 해요. Linux에서 방화벽을 쓰면 TCP 8776 포트를 열어 줘요.</p>
+        <p class="note" lang="en">The phone and the PC need the same Wi-Fi network, or Tailscale on both. On Linux with a firewall, open TCP port 8776.</p>
+      </div>
+      <div class="shot phone" aria-hidden="true"><div class="scr">
+        <div class="cam"><span class="qr"></span><span class="frame"></span><span class="chip hl">nonameko2342.github.io <span lang="ko">열기</span><span lang="en">open</span></span></div>
+      </div></div>
+    </div>
+  </div>
+</details>
+      <p class="note" lang="ko">명령 대신 <a href="https://github.com/nonameko2342/HanjiDeck-releases/releases/latest">릴리스</a>에서 파일을 직접 받아도 돼요. 어느 파일을 받을지는 <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/02-install.md#파일을-직접-받을-때">설명서</a>에 있어요. 처음 실행할 때 사용 조건에 동의해야 해요. 안드로이드 5.0 이상에서 돌아가요.</p>
+      <p class="note" lang="en">You can also download the files from the <a href="https://github.com/nonameko2342/HanjiDeck-releases/releases/latest">release</a> instead; the <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/02-install.md#파일을-직접-받을-때">manual</a> (Korean) lists which file to pick. The first start asks you to accept the terms of use. Runs on Android 5.0 or later.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2><span lang="ko">개인정보</span><span lang="en">Privacy</span></h2>
+    <p class="note" lang="ko">HanjiDeck은 계정이 없고 사용 기록을 보내지 않아요. 폰과 PC는 서로만 이야기해요. 바깥으로 나가는 연결은 업데이트 확인(GitHub)과, 날씨처럼 바깥 정보가 필요한 위젯이나 직접 연결한 서비스(Discord·Spotify 등), AI 사용 한도(Anthropic)·가사·GitHub처럼 켜 둔 기능을 쓸 때뿐이에요. 어디와 무엇을 주고받는지는 <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/11-privacy.md">설명서의 개인정보 장</a>에 모두 적었어요.</p>
+    <p class="note" lang="en">HanjiDeck has no accounts and sends no usage data. The phone and the PC talk only to each other. The only outside connections are the update check (GitHub) and widgets or services that need outside data while you use them, such as weather, or Discord and Spotify once you connect them, and features you turn on such as AI usage limits (Anthropic), lyrics and GitHub. Every connection, with what it sends, is listed in the <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/11-privacy.md">privacy chapter of the manual</a> (Korean).</p>
+  </section>
+
+  <footer>
+    <p lang="ko">HanjiDeck 1.0.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">릴리스와 바뀐 내용</a> · 라이선스와 제3자 고지는 릴리스 파일(LICENSE, THIRD-PARTY-NOTICES.txt)에 함께 있어요.</p>
+    <p lang="en">HanjiDeck 1.0.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">Releases and changes</a> · The license and third-party notices ship with every release (LICENSE, THIRD-PARTY-NOTICES.txt).</p>
+  </footer>
+</div>
+
+<script>
+const root = document.documentElement;
+function setLang(lang) {
+  root.dataset.lang = lang;
+  root.lang = lang;
+  for (const b of document.querySelectorAll('[data-set-lang]')) b.setAttribute('aria-pressed', String(b.dataset.setLang === lang));
+}
+let saved = null;
+try { saved = localStorage.getItem('hanjideck-site-lang'); } catch (_) {}
+setLang(saved === 'ko' || saved === 'en' ? saved : (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en');
+for (const b of document.querySelectorAll('[data-set-lang]')) {
+  b.addEventListener('click', () => { setLang(b.dataset.setLang); try { localStorage.setItem('hanjideck-site-lang', b.dataset.setLang); } catch (_) {} });
+}
+
+const agree = document.getElementById('agree');
+function showInstall() { document.getElementById('afterAgree').hidden = !agree.checked; document.getElementById('needAgree').hidden = agree.checked; }
+agree.addEventListener('change', showInstall);
+showInstall();
+for (const a of document.querySelectorAll('[data-terms]')) {
+  a.addEventListener('click', (e) => {
+    if (agree.checked) return;
+    e.preventDefault();
+    const box = document.getElementById('terms');
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    box.classList.add('flash'); setTimeout(() => box.classList.remove('flash'), 1600);
+    agree.focus({ preventScroll: true });
+  });
+}
+
+function selectTab(group, name) {
+  for (const b of group.querySelectorAll('[role="tab"]')) {
+    const on = b.dataset.tab === name;
+    b.setAttribute('aria-selected', String(on));
+    b.tabIndex = on ? 0 : -1;
+  }
+  for (const p of group.querySelectorAll('[role="tabpanel"]')) p.hidden = p.dataset.panel !== name;
+}
+for (const group of document.querySelectorAll('[data-tabs]')) {
+  const tabs = [...group.querySelectorAll('[role="tab"]')];
+  group.addEventListener('click', (e) => { const b = e.target.closest('[role="tab"]'); if (b && tabs.includes(b)) selectTab(group, b.dataset.tab); });
+  group.addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    selectTab(group, next.dataset.tab); next.focus(); e.preventDefault();
+  });
+  selectTab(group, tabs[0].dataset.tab);
+}
+
+function detectOs() {
+  const ua = navigator.userAgent || '';
+  if (/Android/i.test(ua)) return 'android';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/Windows/.test(ua)) return 'windows';
+  if (/Macintosh|Mac OS X/.test(ua)) return 'mac';
+  if (/CrOS/.test(ua)) return '';
+  if (/Linux|X11/.test(ua)) return 'linux';
+  return '';
+}
+const os = detectOs();
+if (os) root.dataset.os = os;
+const pcTab = os && document.querySelector(`#pc [role="tab"][data-tab="${os}"]`);
+if (pcTab) { pcTab.classList.add('mine'); selectTab(document.getElementById('pc'), os); }
+if (os === 'ios') selectTab(document.getElementById('phone'), 'iphone');
+if (os === 'android' || os === 'ios') {
+  for (const p of document.querySelectorAll('#phoneNote [data-for]')) p.hidden = p.dataset.for !== os;
+  document.getElementById('phoneNote').hidden = false;
+}
+
+for (const b of document.querySelectorAll('[data-copy]')) {
+  b.addEventListener('click', async () => {
+    const text = b.parentElement.querySelector('code').textContent;
+    try { await navigator.clipboard.writeText(text); } catch (_) { getSelection().selectAllChildren(b.parentElement.querySelector('code')); return; }
+    const was = b.innerHTML;
+    b.textContent = root.dataset.lang === 'ko' ? '복사됨' : 'Copied';
+    setTimeout(() => { b.innerHTML = was; }, 1400);
+  });
+}
+</script>
+</body>
+</html>
