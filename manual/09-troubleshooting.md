@@ -68,6 +68,10 @@ Windows 11의 **스마트 앱 컨트롤**은 Microsoft가 아는 앱이나, 믿�
 
 밤 화면이나 어두워진 화면은 손을 가까이 대면(**손을 가까이 대면 깨우기**) 잠깐 돌아와요.
 
+## 업데이트한 뒤 HanjiDeck이 꺼져 있어요
+
+1.1.0까지의 판은 업데이트한 뒤 스스로 다시 켜지지 못하고 꺼진 채로 남을 때가 있어요(그 판의 버그). 시작 메뉴에서 **HanjiDeck**을 켜 주세요. 다음 Windows 로그인 때도 저절로 켜져요. 새 판부터는 업데이트 뒤 스스로 다시 켜져요.
+
 ## CPU 온도·전력이 ‘MSI Afterburner 필요’로 나와요
 
 Windows에서는 CPU 온도·전력을 MSI Afterburner에서 받아요. Afterburner를 켜 두고 세부 설정 › CPU·GPU 센서 › **MSI Afterburner에서 읽기**를 켜 주세요. 준비하는 법은 [6장](06-settings.md#msi-afterburner-준비하기)에 있어요. GPU 핫스팟은 Afterburner에서 받지 않아서 ‘핫스팟 데이터 없음’으로 나와요.
