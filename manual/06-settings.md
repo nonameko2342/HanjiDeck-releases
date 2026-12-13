@@ -27,11 +27,22 @@
 - **시계 및 날씨**: 시간 형식, 초 표시, 한 주의 시작 요일, 날씨 지역(도시 검색·위도·경도)·온도 단위·예보 모델.
 - **캘린더**: 일정 위젯과 캘린더 규칙에 쓸 ICS 주소. Google·Outlook·iCloud 등 ICS 주소가 있는 캘린더면 돼요.
 - **Ping**: Ping 위젯과 ‘네트워크가 느릴 때’ 규칙에 쓸 주소, 네트워크 속도에 셀 어댑터.
-- **CPU·GPU 센서**: MSI Afterburner에서 읽기, 또는 nvidia-smi로 NVIDIA 그래픽 카드 읽기 (둘 중 하나만).
+- **CPU·GPU 센서** (Windows): CPU 온도·전력과 GPU 값을 MSI Afterburner에서 읽어요. NVIDIA 그래픽 카드는 nvidia-smi로도 읽을 수 있지만 GPU 값만 나오고, Afterburner와 둘 중 하나만 켤 수 있어요. 준비하는 법은 아래 [MSI Afterburner 준비하기](#msi-afterburner-준비하기)를 보세요.
 - **PC 제어**: PC 제어 위젯의 동작(소리·미디어 등)과 Spotify 연결. **오디오 장치·모니터 ID 보기**로 장치 ID를 복사할 수 있어요.
 - **주변기기 배터리**: 블루투스 기기와 Razer 기기는 따로 켜지 않아도 보여요. Corsair 기기는 여기서 켜요.
 - **Discord**: 이 PC의 Discord에 연결해서 음성 채널·음소거 같은 것을 연결 기기에서 다뤄요. 디스코드 개발자 사이트에서 만든 내 애플리케이션의 클라이언트 ID가 필요해요.
 - **AI 사용 한도**: ‘AI 사용 한도’ 위젯이 보여 줄 Claude 구독 사용 한도. 이 PC의 Claude Code에 로그인되어 있어야 해요.
+
+### MSI Afterburner 준비하기
+
+Windows에서 CPU 온도·전력과 GPU 값을 보려면 MSI Afterburner를 켜 두어야 해요. HanjiDeck은 Afterburner가 이 PC 메모리에 내놓는 값(공유 메모리)을 읽기만 하고, 바깥으로 연결하지 않아요.
+
+1. MSI 공식 페이지 <https://www.msi.com/Landing/afterburner/graphics-cards>에서 MSI Afterburner를 받아요(무료). 다른 사이트의 파일은 가짜일 수 있어요. 세부 설정의 CPU·GPU 센서 칸에도 이 페이지를 여는 단추가 있어요.
+2. 받은 zip 안의 설치 파일을 실행해 설치해요. 함께 나오는 RivaTuner Statistics Server는 설치하지 않아도 돼요.
+3. Afterburner 설정 › **General**에서 **Start with Windows**를 켜 두면 PC를 켤 때마다 저절로 켜져요. **Start minimized**도 켜면 창 없이 트레이에서 돌아요.
+4. 세부 설정 › 위젯 데이터 › CPU·GPU 센서에서 **MSI Afterburner에서 읽기**를 켜요. 옆에 ‘읽는 중’이 보이면 돼요.
+
+Afterburner가 꺼져 있으면 ‘Afterburner가 꺼져 있음’이 보이고, 그동안 CPU 온도·전력은 비어 있어요. GPU 핫스팟·메모리 온도는 Afterburner에서 받지 않아요.
 
 ## 기기
 
