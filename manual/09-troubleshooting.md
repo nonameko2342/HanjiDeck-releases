@@ -77,6 +77,17 @@ Windows 11의 **스마트 앱 컨트롤**은 Microsoft가 아는 앱이나, 믿�
 
 Windows에서는 CPU 온도·전력을 MSI Afterburner에서 받아요. Afterburner를 켜 두고 세부 설정 › CPU·GPU 센서 › **MSI Afterburner에서 읽기**를 켜 주세요. 준비하는 법은 [6장](06-settings.md#msi-afterburner-준비하기)에 있어요. GPU 핫스팟은 Afterburner에서 받지 않아서 ‘핫스팟 데이터 없음’으로 나와요.
 
+## AI 사용 한도가 안 나와요
+
+‘AI 사용 한도’ 위젯은 이 PC의 **Claude Code(명령줄)** 로그인으로 Claude 구독 사용량을 읽어요. Claude 데스크톱 앱(Code 탭 포함)의 로그인은 앱 밖으로 나오지 않아서 읽을 수 없어요.
+
+- 위젯에 ‘이 컴퓨터에 Claude Code 로그인이 없어요’가 나오면 Claude Code를 설치하고 로그인해 주세요.
+  1. Windows는 PowerShell에서 `irm https://claude.ai/install.ps1 | iex`, macOS·Linux는 터미널에서 `curl -fsSL https://claude.ai/install.sh | bash`로 설치해요.
+  2. 새 터미널에서 `claude`를 실행하고, 로그인 방법으로 **Claude 계정(구독)**을 골라 브라우저에서 로그인해요. API 키로 로그인하면 구독 사용 한도가 없어서 나오지 않아요.
+  3. 1~2분 안에 위젯에 5시간·주간 사용량이 나와요.
+- ‘로그인 토큰이 만료됐어요’가 나오면 터미널에서 `claude`를 한 번 실행했다가 닫아 주세요. HanjiDeck은 로그인을 읽기만 하고 갱신하지 않아요. 갱신하다가 Claude Code 로그인을 깨뜨릴 수 있어서예요. 데스크톱 앱만 쓰면 가끔 이렇게 해 주어야 해요.
+- ‘사용 한도를 볼 서비스가 꺼져 있어요’가 나오면 세부 설정 › 위젯 데이터 › AI 사용 한도에서 **Claude**를 켜 주세요.
+
 ## 와이파이로 다시 페어링하기
 
 1. 세부 설정 › 기기 연결 › 케이블 없이 연결에서 **Wi-Fi로 기기 페어링**을 눌러요.
