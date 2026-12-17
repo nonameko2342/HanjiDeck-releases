@@ -1,6 +1,6 @@
 # 5. 페이지와 위젯 꾸미기
 
-[목차](README.md) · 이전: [연결 방법 세 가지](04-connections.md) · 다음: [세부 설정 둘러보기](06-settings.md)
+[목차](README.md) · 이전: [연결 방법](04-connections.md) · 다음: [세부 설정 둘러보기](06-settings.md)
 
 패널은 여러 **페이지**로 되어 있고, 페이지마다 **위젯**을 놓아요. 연결 기기에서는 밀어서 페이지를 넘겨요.
 
@@ -35,4 +35,4 @@
 
 ---
 
-[목차](README.md) · 이전: [연결 방법 세 가지](04-connections.md) · 다음: [세부 설정 둘러보기](06-settings.md)
+[목차](README.md) · 이전: [연결 방법](04-connections.md) · 다음: [세부 설정 둘러보기](06-settings.md)

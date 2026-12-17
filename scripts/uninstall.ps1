@@ -10,7 +10,7 @@ Write-Host 'Agent removed.'
 if ($Purge) {
     Remove-Item (Join-Path $env:APPDATA 'HanjiDeck') -Recurse -Force -ErrorAction SilentlyContinue
     $keys = Join-Path $env:USERPROFILE '.hanjideck-keys'
-    foreach ($k in 'local-key', 'hook-key', 'wifi-key', 'webhook-key') { Remove-Item (Join-Path $keys $k) -Force -ErrorAction SilentlyContinue }
+    foreach ($k in 'local-key', 'hook-key', 'wifi-key', 'webhook-key', 'webapp-ca.pfx', 'webapp-cert.pfx') { Remove-Item (Join-Path $keys $k) -Force -ErrorAction SilentlyContinue }
     if ((Test-Path $keys) -and -not (Get-ChildItem $keys -Force)) { Remove-Item $keys -Force }
     Write-Host 'Settings and keys removed.'
 }

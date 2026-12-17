@@ -4,6 +4,8 @@
 
 설치하기 전에 연결 기기에서 **USB 디버깅**을 켜고 USB 케이블로 PC에 꽂아 두면, 설치 스크립트가 앱까지 한 번에 깔아 줘요. 켜는 방법은 [처음 연결](03-first-connection.md)에 있어요.
 
+**아이폰**은 아이폰에 깔 것이 없어요. 아래 명령으로 PC에만 설치하고, [연결 방법 › 아이폰](04-connections.md#아이폰-사파리-웹-앱)을 따라 해요.
+
 ## Windows
 
 PowerShell을 **관리자 권한 없이** 열고 실행해요.
@@ -43,7 +45,7 @@ HanjiDeck 폴더 밖의 일을 하기 전에는 먼저 물어봐요.
 
 | Windows | Linux · macOS | 하는 일 |
 |---|---|---|
-| `-NoPhone` | `--no-phone` | 연결 기기에 앱을 깔지 않아요 (Wi-Fi로만 쓸 기기) |
+| `-NoPhone` | `--no-phone` | 연결 기기에 앱을 깔지 않아요 (Wi-Fi로만 쓸 기기, 아이폰만 쓸 때) |
 | `-Serial <id>` | `--serial <id>` | 기기가 여러 대일 때 쓸 기기 (`adb devices`에 나오는 이름) |
 | `-NoAutostart` | `--no-autostart` | PC를 켤 때 같이 켜지 않아요 |
 | `-NoStart` | `--no-start` | 설치만 하고 켜지 않아요 |
@@ -73,6 +75,7 @@ PC에는 **설치 스크립트를 권해요.** 내 PC에 맞는 판을 알아서
 | Linux PC (대부분) | `HanjiDeck-<판>-linux-x64.zip` |
 | Linux PC — ARM 64비트 | `HanjiDeck-<판>-linux-arm64.zip` |
 | 연결 기기 (안드로이드 5.0 이상) | `HanjiDeck-<판>.apk` |
+| 아이폰 | 받을 파일 없음 — 사파리로 써요 ([연결 방법 › 아이폰](04-connections.md#아이폰-사파리-웹-앱)) |
 
 **내 PC 종류 알아보기**
 

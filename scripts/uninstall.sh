@@ -33,7 +33,8 @@ pkill -x HanjiDeck 2>/dev/null || true
 rm -rf "$base/app" "$base/updates"
 if [ "$purge" = 1 ]; then
   rm -rf "$base" "$conf"
-  rm -f "$HOME/.hanjideck-keys/local-key" "$HOME/.hanjideck-keys/hook-key" "$HOME/.hanjideck-keys/wifi-key" "$HOME/.hanjideck-keys/webhook-key"
+  rm -f "$HOME/.hanjideck-keys/local-key" "$HOME/.hanjideck-keys/hook-key" "$HOME/.hanjideck-keys/wifi-key" "$HOME/.hanjideck-keys/webhook-key" \
+    "$HOME/.hanjideck-keys/webapp-ca.pfx" "$HOME/.hanjideck-keys/webapp-cert.pfx"
   rmdir "$HOME/.hanjideck-keys" 2>/dev/null || true
 fi
 if [ "$apk" = 1 ] && command -v adb >/dev/null; then adb uninstall com.hanjideck.panel || true; fi

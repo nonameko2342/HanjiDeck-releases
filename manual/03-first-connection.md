@@ -1,6 +1,8 @@
 # 3. 처음 연결
 
-[목차](README.md) · 이전: [설치](02-install.md) · 다음: [연결 방법 세 가지](04-connections.md)
+[목차](README.md) · 이전: [설치](02-install.md) · 다음: [연결 방법](04-connections.md)
+
+이 장은 안드로이드 기기를 USB로 처음 연결하는 순서예요. **아이폰**이면 이 장은 건너뛰고 [연결 방법 › 아이폰](04-connections.md#아이폰-사파리-웹-앱)을 보세요.
 
 ## 연결 기기에서 USB 디버깅 켜기
 
@@ -29,4 +31,4 @@
 
 ---
 
-[목차](README.md) · 이전: [설치](02-install.md) · 다음: [연결 방법 세 가지](04-connections.md)
+[목차](README.md) · 이전: [설치](02-install.md) · 다음: [연결 방법](04-connections.md)
