@@ -219,7 +219,7 @@ details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
   <header>
     <img src="logo.svg" alt="">
     <h1>HanjiDeck</h1>
-    <span class="ver">1.7.0</span>
+    <span class="ver">1.8.0</span>
     <div class="langs" role="group" aria-label="언어 · Language">
       <button type="button" data-set-lang="ko" aria-pressed="true">한국어</button>
       <button type="button" data-set-lang="en" aria-pressed="false">English</button>
@@ -262,8 +262,8 @@ details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
     </div>
     <div class="card">
       <h3 lang="ko">USB나 Wi-Fi, 계정 없이</h3><h3 lang="en">USB or Wi-Fi, no accounts</h3>
-      <p lang="ko">USB 케이블로, 또는 비밀 키로 암호화한 Wi-Fi·Tailscale로 연결해요. 계정도 사용 기록 수집도 없어요.</p>
-      <p lang="en">Connect over the USB cable, or over Wi-Fi / Tailscale encrypted with a key. No accounts, no telemetry.</p>
+      <p lang="ko">USB 케이블로, 또는 비밀 키로 암호화한 집 안 Wi-Fi로 연결해요. 계정도 사용 기록 수집도 없어요.</p>
+      <p lang="en">Connect over the USB cable, or over your home Wi-Fi, encrypted with a key. No accounts, no telemetry.</p>
     </div>
     <div class="card">
       <h3 lang="ko">서명을 확인하는 업데이트</h3><h3 lang="en">Signed updates</h3>
@@ -361,8 +361,8 @@ details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
     <div class="step">
       <div>
         <h4><span lang="ko">아이폰은 앱 없이 사파리로</span><span lang="en">An iPhone uses Safari, no app</span></h4>
-        <p lang="ko">아이폰은 이 단계가 없어요. 아래 <b>2</b>대로 PC에 설치한 뒤(USB 케이블은 필요 없어요), PC의 설정 창에서 아이폰을 연결해요. <b>PC와 같은 Wi-Fi</b>에서만 돼요.</p>
-        <p lang="en">There is no step here for an iPhone. Install on the PC as in <b>2</b> below (no USB cable needed), then connect the iPhone from the settings window on the PC. It works on <b>the same Wi-Fi as the PC</b> only.</p>
+        <p lang="ko">아이폰은 이 단계가 없어요. 아래 <b>2</b>대로 PC에 설치한 뒤(USB 케이블은 필요 없어요), PC의 설정 창에서 아이폰을 연결해요. PC와 아이폰이 <b>같은 공유기</b>에 연결돼 있어야 해요(PC는 랜선이어도 돼요).</p>
+        <p lang="en">There is no step here for an iPhone. Install on the PC as in <b>2</b> below (no USB cable needed), then connect the iPhone from the settings window on the PC. The PC and the iPhone must be on <b>the same router</b> (the PC may use a cable).</p>
         <ol lang="ko">
           <li>PC 설정 창의 <b>세부 설정 › 기기 › 아이폰 웹 앱</b>에서 켜고 저장한 뒤, <b>다시 시작해서 적용</b>을 눌러요.</li>
           <li><b>아이폰 연결</b>을 누르고 아이폰 카메라로 QR을 찍어 사파리로 열어요.</li>
@@ -377,6 +377,8 @@ details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
           <li>Tap Share › <b>Add to Home Screen</b>, open HanjiDeck from the Home Screen and enter the <b>8-digit number</b> from the settings window.</li>
           <li>Click <b>Allow</b> in the PC's settings window, and the panel opens.</li>
         </ol>
+        <p class="note" lang="ko"><b>공유기가 없으면</b> PC의 <b>모바일 핫스팟</b>을 켜고 아이폰을 그 Wi-Fi에 연결해요. 랜선은 모뎀에 그대로 둬요. PC에 Wi-Fi가 없으면 USB 무선 랜카드가 필요해요 — <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/04-connections.md#공유기가-없을-때--pc의-모바일-핫스팟">순서 보기</a>.</p>
+        <p class="note" lang="en"><b>No router?</b> Turn on the PC's <b>mobile hotspot</b> and connect the iPhone to that Wi-Fi; the cable can stay in the modem. A PC without Wi-Fi needs a USB Wi-Fi adapter — <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/04-connections.md#공유기가-없을-때--pc의-모바일-핫스팟">steps</a> (Korean).</p>
         <p class="note" lang="ko">화면을 켜 두려면 iOS 18.4 이상이 좋아요. USB·화면 밝기·알림 전달 같은 일부 기능은 안드로이드에서만 돼요. 패널 전용 아이폰(공기계)을 권해요. 아이패드는 아직 확인하지 않았어요. 자세한 순서는 <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/04-connections.md#아이폰-사파리-웹-앱">설명서 4장 › 아이폰</a>에 있어요.</p>
         <p class="note" lang="en">iOS 18.4 or later keeps the screen on. Some features (USB, screen brightness, notification forwarding) are Android only. A spare iPhone used only as the panel is recommended. iPad has not been tried yet. Step by step: <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/04-connections.md#아이폰-사파리-웹-앱">manual chapter 4 › iPhone</a> (Korean).</p>
       </div>
@@ -478,8 +480,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
     Do you accept the terms? [y/N]: <span class="u">y</span>
 <span class="g">    OK  사용 조건에 동의함</span>
 <span class="m">        Terms accepted</span>
-<span class="c">==&gt; HanjiDeck 1.7.0 받기</span>
-<span class="m">    Downloading HanjiDeck 1.7.0</span>
+<span class="c">==&gt; HanjiDeck 1.8.0 받기</span>
+<span class="m">    Downloading HanjiDeck 1.8.0</span>
 <span class="g">    OK  릴리스 체크섬과 같아요: …</span>
 <span class="c">==&gt; adb 확인 (폰과 USB로 연결할 때 필요해요)</span>
     adb를 지금 설치할까요?
@@ -546,7 +548,7 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
       <div class="term"><span class="c">==&gt; Terms of use / 사용 조건</span>
     Do you accept the terms? / 사용 조건에 동의하나요? [y/N] <span class="u">y</span>
 <span class="g">    OK  Terms accepted / 사용 조건에 동의함</span>
-<span class="c">==&gt; Downloading HanjiDeck 1.7.0</span>
+<span class="c">==&gt; Downloading HanjiDeck 1.8.0</span>
 <span class="g">    OK  … matches the release checksum</span>
 <span class="c">==&gt; Checking adb</span>
     Install adb now? [Y/n] <span class="u">↵</span>
@@ -714,8 +716,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
     <div class="step">
       <div>
         <h4><span class="n">②</span><span lang="ko">폰에 앱 깔기</span><span lang="en">Install the app on the phone</span></h4>
-        <p lang="ko">폰 브라우저로 이 페이지를 열고 <b>최신 판 받기</b>에서 <code>HanjiDeck-1.7.0.apk</code>를 받아 열어요. ‘출처를 알 수 없는 앱’을 물으면 <b>설정</b>에서 <b>이 출처 허용</b>을 켜고 돌아와 <b>설치</b>를 눌러요.</p>
-        <p lang="en">Open this page in the phone's browser, download <code>HanjiDeck-1.7.0.apk</code> from <b>Latest release</b> and open it. If it asks about unknown apps, turn on <b>Allow from this source</b> in <b>Settings</b>, go back and tap <b>Install</b>.</p>
+        <p lang="ko">폰 브라우저로 이 페이지를 열고 <b>최신 판 받기</b>에서 <code>HanjiDeck-1.8.0.apk</code>를 받아 열어요. ‘출처를 알 수 없는 앱’을 물으면 <b>설정</b>에서 <b>이 출처 허용</b>을 켜고 돌아와 <b>설치</b>를 눌러요.</p>
+        <p lang="en">Open this page in the phone's browser, download <code>HanjiDeck-1.8.0.apk</code> from <b>Latest release</b> and open it. If it asks about unknown apps, turn on <b>Allow from this source</b> in <b>Settings</b>, go back and tap <b>Install</b>.</p>
       </div>
       <div class="shot phone" aria-hidden="true"><div class="scr">
         <div class="sb"><span>12:30</span><span>▮▮▮ 80%</span></div>
@@ -749,8 +751,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
         <h4><span class="n">④</span><span lang="ko">폰 카메라로 QR 찍기</span><span lang="en">Scan the QR code with the phone camera</span></h4>
         <p lang="ko">폰 카메라로 QR 코드를 찍고 뜨는 링크를 열어요. 페어링 페이지에서 <b>Open in HanjiDeck</b>을 누르면 앱이 열리며 연결돼요. QR 코드는 5분 동안 한 번만 쓸 수 있어요.</p>
         <p lang="en">Scan the QR code with the phone camera and open the link. On the pairing page tap <b>Open in HanjiDeck</b>; the app opens and connects. The code works once, for 5 minutes.</p>
-        <p class="note" lang="ko">폰과 PC가 같은 Wi-Fi에 있거나, 둘 다 Tailscale에 있어야 해요. Linux에서 방화벽을 쓰면 TCP 8776 포트를 열어 줘요.</p>
-        <p class="note" lang="en">The phone and the PC need the same Wi-Fi network, or Tailscale on both. On Linux with a firewall, open TCP port 8776.</p>
+        <p class="note" lang="ko">폰과 PC가 같은 공유기에 연결돼 있어야 해요(PC는 랜선이어도 돼요). Linux에서 방화벽을 쓰면 TCP 8776 포트를 열어 줘요.</p>
+        <p class="note" lang="en">The phone and the PC must be on the same router (the PC may use a cable). On Linux with a firewall, open TCP port 8776.</p>
       </div>
       <div class="shot phone" aria-hidden="true"><div class="scr">
         <div class="cam"><span class="qr"></span><span class="frame"></span><span class="chip hl">nonameko2342.github.io <span lang="ko">열기</span><span lang="en">open</span></span></div>
@@ -869,8 +871,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
   </section>
 
   <footer>
-    <p lang="ko">HanjiDeck 1.7.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">릴리스와 바뀐 내용</a> · 라이선스와 제3자 고지는 릴리스 파일(LICENSE, THIRD-PARTY-NOTICES.txt)에 함께 있어요.</p>
-    <p lang="en">HanjiDeck 1.7.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">Releases and changes</a> · The license and third-party notices ship with every release (LICENSE, THIRD-PARTY-NOTICES.txt).</p>
+    <p lang="ko">HanjiDeck 1.8.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">릴리스와 바뀐 내용</a> · 라이선스와 제3자 고지는 릴리스 파일(LICENSE, THIRD-PARTY-NOTICES.txt)에 함께 있어요.</p>
+    <p lang="en">HanjiDeck 1.8.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">Releases and changes</a> · The license and third-party notices ship with every release (LICENSE, THIRD-PARTY-NOTICES.txt).</p>
   </footer>
 </div>
 
