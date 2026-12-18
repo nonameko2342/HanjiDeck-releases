@@ -6,7 +6,7 @@ reports_repo="nonameko2342/HanjiDeck-reports"
 package="com.hanjideck.panel"
 settings_url="http://127.0.0.1:8775"
 
-yes=0; terms=0; phone=1; serial=""; autostart=1; start=1; extras=1; version=""; dry=0
+yes=0; terms=0; kind=""; phone=1; serial=""; autostart=1; start=1; extras=1; version=""; dry=0
 tmp=""
 
 if [ -t 1 ]; then c_step=$'\033[36m'; c_ok=$'\033[32m'; c_warn=$'\033[33m'; c_err=$'\033[31m'; c_off=$'\033[0m'
@@ -306,7 +306,7 @@ write_autostart() {
     mkdir -p "$(dirname "$unit")"
     cat > "$unit" <<EOF
 [Unit]
-Description=HanjiDeck agent (desk panel for an Android phone)
+Description=HanjiDeck agent (desk panel on a spare phone)
 After=graphical-session.target
 
 [Service]
@@ -473,11 +473,37 @@ confirm_terms() {
   done
 }
 
+choose_phone() {
+  local answer
+  if [ -n "$kind" ]; then return 0; fi
+  if [ "$phone" = 0 ] || [ -n "$serial" ]; then kind=android; return 0; fi
+  step 'Which phone will you use? / 어떤 폰을 쓰세요?'
+  if [ "$yes" = 1 ] || [ "$tty_ok" = 0 ]; then
+    info 'Setting up for Android (default). For an iPhone add --phone iphone. / 안드로이드로 설치해요 (기본값). 아이폰이면 --phone iphone을 붙여 주세요.'
+    kind=android; return 0
+  fi
+  info '[1] Android phone or tablet / 안드로이드 폰·태블릿 (갤럭시 등)'
+  info '[2] iPhone (in Safari, no app) / 아이폰 (앱 없이 사파리로 써요)'
+  info '[3] Both / 둘 다'
+  while [ -z "$kind" ]; do
+    printf '    %s ' 'Type the number (Enter alone is 1) / 번호를 입력해 주세요 (그냥 Enter는 1):' >/dev/tty
+    IFS= read -r answer </dev/tty || answer=""
+    case "$answer" in
+      ""|1) kind=android ;;
+      2) kind=iphone ;;
+      3) kind=both ;;
+    esac
+  done
+}
+
 main() {
   while [ $# -gt 0 ]; do
     case "$1" in
       --yes|-y) yes=1 ;;
       --accept-terms) terms=1 ;;
+      --phone)
+        case "${2:-}" in android|iphone|both) kind="$2" ;; *) die "--phone takes android, iphone or both" ;; esac
+        shift ;;
       --no-phone) phone=0 ;;
       --serial) [[ $# -ge 2 && -n $2 && $2 != -* ]] || die "--serial needs a value"; serial="$2"; shift ;;
       --no-autostart) autostart=0 ;;
@@ -485,7 +511,7 @@ main() {
       --no-extras) extras=0 ;;
       --version) [[ $# -ge 2 && -n $2 && $2 != -* ]] || die "--version needs a value"; version="$2"; shift ;;
       --dry-run) dry=1 ;;
-      -h|--help) sed -n '2,20p' "$0" 2>/dev/null || echo "See https://github.com/$repo/blob/main/manual/02-install.md"; exit 0 ;;
+      -h|--help) sed -n '2,21p' "$0" 2>/dev/null || echo "See https://github.com/$repo/blob/main/manual/02-install.md"; exit 0 ;;
       *) die "unknown option: $1 (see --help)" ;;
     esac
     shift
@@ -520,6 +546,9 @@ main() {
   rid="$os-$arch"
   detect_pm
   ok "$( [ "$os" = osx ] && echo "macOS $(sw_vers -productVersion 2>/dev/null)" || echo "Linux $(uname -r)"), $arch${pm:+, package manager: $pm}"
+
+  choose_phone
+  if [ "$kind" = iphone ]; then phone=0; fi
 
   step 'Finding the release'
   local tag ver base
@@ -571,17 +600,20 @@ main() {
     fi
   fi
 
-  step 'Checking adb (needed for the USB connection to the phone)'
-  adb="$(find_adb)"
-  if [ -n "$adb" ]; then ok "$adb"
-  else
-    caution 'adb is not installed. Without it HanjiDeck still works over Wi-Fi, but cannot reach the phone over USB'
-    caution '(wake it on plug-in, install and update the phone app, fall back to USB when Wi-Fi drops).'
-    if [ "$dry" = 1 ]; then info 'Would offer to install it.'
-    elif ask 'Install adb now?' y; then
-      install_adb
-      adb="$(find_adb)"
-      if [ -n "$adb" ]; then ok "adb installed: $adb"; else caution 'adb could not be installed; HanjiDeck will work over Wi-Fi only until it is.'; fi
+  adb=""
+  if [ "$kind" != iphone ]; then
+    step 'Checking adb (needed for the USB connection to the phone)'
+    adb="$(find_adb)"
+    if [ -n "$adb" ]; then ok "$adb"
+    else
+      caution 'adb is not installed. Without it HanjiDeck still works over Wi-Fi, but cannot reach the phone over USB'
+      caution '(wake it on plug-in, install and update the phone app, fall back to USB when Wi-Fi drops).'
+      if [ "$dry" = 1 ]; then info 'Would offer to install it.'
+      elif ask 'Install adb now?' y; then
+        install_adb
+        adb="$(find_adb)"
+        if [ -n "$adb" ]; then ok "adb installed: $adb"; else caution 'adb could not be installed; HanjiDeck will work over Wi-Fi only until it is.'; fi
+      fi
     fi
   fi
 
@@ -666,9 +698,17 @@ main() {
   step 'Good to know'
   if [ "$phone_done" = 1 ]; then info 'Keep the phone plugged in: HanjiDeck wakes it and opens the panel.'
   elif [ "$phone" = 1 ]; then info 'Phone app later: plug the phone in and use Settings > Phone connection > Install the phone app, or run setup again.'; fi
-  info 'Wi-Fi only: install the app from the release page on the phone, then on the computer open'
-  info 'Settings > Phone connection > Connect without a cable > Pair a phone over Wi-Fi and scan the QR code.'
-  if [ "$os" = linux ]; then info 'With a firewall (ufw, firewalld), Wi-Fi also needs TCP port 8776 open on your local network.'; fi
+  if [ "$kind" != iphone ]; then
+    info 'Wi-Fi only: install the app from the release page on the phone, then on the computer open'
+    info 'Settings > Phone connection > Connect without a cable > Pair a phone over Wi-Fi and scan the QR code.'
+    if [ "$os" = linux ]; then info 'With a firewall (ufw, firewalld), Wi-Fi also needs TCP port 8776 open on your local network.'; fi
+  fi
+  if [ "$kind" != android ]; then
+    info 'iPhone: in the settings window open Settings > Device > iPhone web app, turn on "Use it in Safari on an iPhone", save and restart.'
+    info 'Then click "Connect an iPhone" and scan the QR code with the iPhone camera. The computer and the iPhone must be on the same router.'
+    if [ "$os" = linux ]; then info 'With a firewall (ufw, firewalld), the iPhone also needs TCP port 8777 open on your local network.'; fi
+    info "Connecting an iPhone, step by step (Korean): https://github.com/$repo/blob/main/manual/04-connections.md"
+  fi
   info "Until Wi-Fi is on, HanjiDeck only listens on this computer. Every connection it makes: https://github.com/$repo/blob/main/manual/11-privacy.md"
   info 'Updates: HanjiDeck updates itself from Settings. Run setup again any time to repair it.'
   info "Uninstall: curl -fsSL https://raw.githubusercontent.com/$repo/main/scripts/uninstall.sh | bash -s -- [--purge] [--apk]"

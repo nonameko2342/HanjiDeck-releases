@@ -1,6 +1,7 @@
 param(
     [switch]$Yes,
     [switch]$AcceptTerms,
+    [string]$Phone,
     [switch]$NoPhone,
     [string]$Serial,
     [switch]$NoAutostart,
@@ -79,6 +80,31 @@ function Confirm-Terms {
         if ($answer -eq 'y' -or $answer -eq 'yes') { Write-Ok (Ko '7IKs7JqpIOyhsOqxtOyXkCDrj5nsnZjtlag=') 'Terms accepted'; return }
         if ($answer -eq '' -or $answer -eq 'n' -or $answer -eq 'no') {
             Stop-Setup (Ko '7IKs7JqpIOyhsOqxtOyXkCDrj5nsnZjtlZjsp4Ag7JWK7JWEIOyVhOustOqyg+uPhCDrsJvqsbDrgpgg7ISk7LmY7ZWY7KeAIOyViuyVmOyWtOyalC4=') 'You did not accept the terms of use, so nothing was downloaded or installed.'
+        }
+    }
+}
+
+function Read-PhoneKind {
+    if ($Phone) {
+        $kind = $Phone.Trim().ToLowerInvariant()
+        if ('android', 'iphone', 'both' -notcontains $kind) { Stop-Setup (Ko 'LVBob25l7JeQ64qUIGFuZHJvaWQsIGlwaG9uZSwgYm90aCDspJEg7ZWY64KY66W8IOyNqCDso7zshLjsmpQgKOyngOq4iDogezB9KS4=' $Phone) "-Phone takes android, iphone or both (not '$Phone')." }
+        return $kind
+    }
+    if ($NoPhone -or $Serial) { return 'android' }
+    Write-Step (Ko '7Ja065akIO2PsOydhCDsk7DshLjsmpQ/') 'Which phone will you use?'
+    if (-not (Test-Interactive)) {
+        Write-Info (Ko '7JWI65Oc66Gc7J2065Oc66GcIOyEpOy5mO2VtOyalCAo6riw67O46rCSKS4g7JWE7J207Y+w7J2066m0IC1QaG9uZSBpcGhvbmXsnYQg67aZ7JesIOyjvOyEuOyalC4=') 'Setting up for Android (default). For an iPhone add -Phone iphone.'
+        return 'android'
+    }
+    Write-Host "    [1] $(Ko '7JWI65Oc66Gc7J2065OcIO2PsMK37YOc67iU66a/ICjqsKTrn63si5wg65OxKQ==')  Android phone or tablet"
+    Write-Host "    [2] $(Ko '7JWE7J207Y+wICjslbEg7JeG7J20IOyCrO2MjOumrOuhnCDsjajsmpQp')  iPhone (in Safari, no app)"
+    Write-Host "    [3] $(Ko '65GYIOuLpA==')  Both"
+    Write-Host "    $(Ko '67KI7Zi466W8IOyeheugpe2VtCDso7zshLjsmpQuIOq3uOuDpSBFbnRlcuulvCDriITrpbTrqbQgMeydtOyXkOyalC4=')"
+    while ($true) {
+        switch ("$(Read-Host '    Type the number (Enter alone is 1)')".Trim().ToLowerInvariant()) {
+            { $_ -in '', '1', 'android' } { return 'android' }
+            { $_ -in '2', 'iphone' } { return 'iphone' }
+            { $_ -in '3', 'both' } { return 'both' }
         }
     }
 }
@@ -427,6 +453,8 @@ function Install-HanjiDeck {
     else { Write-Ok (Ko 'V2luZG93cyDruYzrk5wgezB9LCB7MX0=' $build $rid) "Windows build $build, $rid" }
     $smartAppControl = Get-SmartAppControl
     if (-not (Confirm-SmartAppControl $smartAppControl)) { return }
+    $kind = Read-PhoneKind
+    $android = $kind -ne 'iphone'
 
     Write-Step (Ko '66a066as7IqkIOywvuq4sA==') 'Finding the release'
     $tag = if ($Version) { $Version } else { Get-LatestVersion }
@@ -475,22 +503,25 @@ function Install-HanjiDeck {
                 "HanjiDeck.exe is missing from the download: an antivirus probably removed it. Restore it from quarantine, or add an exclusion, then run setup again. Help: $($Site)#faq-antivirus"
         }
 
-        Write-Step (Ko 'YWRiIO2ZleyduCAo7Y+w6rO8IFVTQuuhnCDsl7DqsrDtlaAg65WMIO2VhOyalO2VtOyalCk=') 'Checking adb (needed for the USB connection to the phone)'
-        $adb = Find-Adb
-        if ($adb) { Write-Ok $adb }
-        else {
-            Write-Caution @(
-                (Ko 'YWRi6rCAIOyEpOy5mOuPvCDsnojsp4Ag7JWK7JWE7JqULiDsl4bslrTrj4QgSGFuamlEZWNr7J2AIFdpLUZp66GcIOuPmeyeke2VmOyngOunjCwgVVNC66GcIO2PsOyXkCDri7/snYQg7IiYIOyXhuyWtOyalA==')
-                (Ko 'KOq9guycvOuptCDquajsmrDquLAsIO2PsCDslbEg7ISk7LmYwrfsl4XrjbDsnbTtirgsIFdpLUZp6rCAIOuBiuq4uCDrlYwgVVNC66GcIOydtOyWtCDqsIDquLApLg==')
-            ) @(
-                'adb is not installed. Without it HanjiDeck still works over Wi-Fi, but cannot reach the phone over USB'
-                '(wake it on plug-in, install and update the phone app, fall back to USB when Wi-Fi drops).'
-            )
-            if ($DryRun) { Write-Info (Ko '7ISk7LmY7ZWg7KeAIOusvOydhCDqsbDsmIjsmpQu') 'Would offer to install it.' }
-            elseif (Read-YesNo (Ko 'YWRi66W8IOyngOq4iCDshKTsuZjtlaDquYzsmpQ/') 'Install adb now?') {
-                $adb = Install-Adb $temp
-                if ($adb) { Write-Ok (Ko 'YWRiIOyEpOy5mO2VqDogezB9' $adb) "adb installed: $adb" }
-                else { Write-Caution (Ko 'YWRi66W8IOyEpOy5mO2VmOyngCDrqrvtlojslrTsmpQuIOyEpOy5mOuQoCDrlYzquYzsp4AgSGFuamlEZWNr7J2AIFdpLUZp66Gc66eMIOuPmeyeke2VtOyalC4=') 'adb could not be installed; HanjiDeck will work over Wi-Fi only until it is.' }
+        $adb = $null
+        if ($android) {
+            Write-Step (Ko 'YWRiIO2ZleyduCAo7Y+w6rO8IFVTQuuhnCDsl7DqsrDtlaAg65WMIO2VhOyalO2VtOyalCk=') 'Checking adb (needed for the USB connection to the phone)'
+            $adb = Find-Adb
+            if ($adb) { Write-Ok $adb }
+            else {
+                Write-Caution @(
+                    (Ko 'YWRi6rCAIOyEpOy5mOuPvCDsnojsp4Ag7JWK7JWE7JqULiDsl4bslrTrj4QgSGFuamlEZWNr7J2AIFdpLUZp66GcIOuPmeyeke2VmOyngOunjCwgVVNC66GcIO2PsOyXkCDri7/snYQg7IiYIOyXhuyWtOyalA==')
+                    (Ko 'KOq9guycvOuptCDquajsmrDquLAsIO2PsCDslbEg7ISk7LmYwrfsl4XrjbDsnbTtirgsIFdpLUZp6rCAIOuBiuq4uCDrlYwgVVNC66GcIOydtOyWtCDqsIDquLApLg==')
+                ) @(
+                    'adb is not installed. Without it HanjiDeck still works over Wi-Fi, but cannot reach the phone over USB'
+                    '(wake it on plug-in, install and update the phone app, fall back to USB when Wi-Fi drops).'
+                )
+                if ($DryRun) { Write-Info (Ko '7ISk7LmY7ZWg7KeAIOusvOydhCDqsbDsmIjsmpQu') 'Would offer to install it.' }
+                elseif (Read-YesNo (Ko 'YWRi66W8IOyngOq4iCDshKTsuZjtlaDquYzsmpQ/') 'Install adb now?') {
+                    $adb = Install-Adb $temp
+                    if ($adb) { Write-Ok (Ko 'YWRiIOyEpOy5mO2VqDogezB9' $adb) "adb installed: $adb" }
+                    else { Write-Caution (Ko 'YWRi66W8IOyEpOy5mO2VmOyngCDrqrvtlojslrTsmpQuIOyEpOy5mOuQoCDrlYzquYzsp4AgSGFuamlEZWNr7J2AIFdpLUZp66Gc66eMIOuPmeyeke2VtOyalC4=') 'adb could not be installed; HanjiDeck will work over Wi-Fi only until it is.' }
+                }
             }
         }
 
@@ -504,7 +535,7 @@ function Install-HanjiDeck {
             Write-Info (Ko 'SGFuamlEZWNrIHswfTog7Iuk7ZaJIOykkeyduCDsl5DsnbTsoITtirjrpbwg66mI7LaU6rOgIHsxfeyXkCDshKTsuZjtlaAg6rGw7JiI7JqUICjshKTsoJXsnbQg65OgIHsyfeuKlCDqt7jrjIDroZwpLg==' $ver $app "$env:APPDATA\HanjiDeck") "Would stop the running agent and install HanjiDeck $ver to $app (settings in $env:APPDATA\HanjiDeck stay)."
             Write-Info (Ko '7Iuc7J6RIOuplOuJtOyXkCBIYW5qaURlY2sg67CU66GcIOqwgOq4sOulvCDrhKPsnYQg6rGw7JiI7JqULg==') 'Would add a HanjiDeck shortcut to the Start Menu.'
             if (-not $NoAutostart) { Write-Info (Ko 'V2luZG93c+yZgCDtlajqu5gg7Iuc7J6R7ZWg7KeAIOusvOydhCDqsbDsmIjsmpQu') 'Would ask to start HanjiDeck with Windows.' }
-            if (-not $NoPhone) { Write-Info (Ko 'VVNC66GcIOyXsOqysO2VnCDtj7Dsl5Ag7JWx7J2EIOyEpOy5mO2VoOyngCDrrLzsnYQg6rGw7JiI7JqULg==') 'Would offer to install the app on a phone connected over USB.' }
+            if ($android -and -not $NoPhone) { Write-Info (Ko 'VVNC66GcIOyXsOqysO2VnCDtj7Dsl5Ag7JWx7J2EIOyEpOy5mO2VoOyngCDrrLzsnYQg6rGw7JiI7JqULg==') 'Would offer to install the app on a phone connected over USB.' }
             Write-Info (Ko '7JWE66y06rKD64+EIOuwlOq+uOyngCDslYrslZjslrTsmpQu') 'Nothing was changed.'
             return
         }
@@ -571,7 +602,7 @@ function Install-HanjiDeck {
         }
 
         $phoneDone = $false
-        if (-not $NoPhone) {
+        if ($android -and -not $NoPhone) {
             Write-Step (Ko '7Y+wIOyVsQ==') 'Phone app'
             if (-not $adb) {
                 Write-Caution (Ko 'YWRi6rCAIOyXhuyWtOyEnCDqsbTrhIjrm7DslrTsmpQu') 'Skipped: adb is not installed.'
@@ -668,20 +699,36 @@ function Install-HanjiDeck {
         Write-Step (Ko '7JWM7JWEIOuRkOuptCDsoovsnYAg6rKD') 'Good to know'
         if ($phoneDone -and $blocked) { Write-Info (Ko '7Y+wIOyVseydgCDshKTsuZjtlbQg65GQ7JeI7Ja07JqULiDsl5DsnbTsoITtirjqsIAg7J20IFBD7JeQ7IScIOyLpO2WieuQmOuptCDtjKjrhJDsnbQg65ag7JqULg==') 'The phone app is installed; the panel appears once the agent can run on this PC.' }
         elseif ($phoneDone) { Write-Info (Ko '7Y+w7J2EIOq9guyVhCDrkZDrqbQgSGFuamlEZWNr7J20IO2PsOydhCDquajsmrDqs6Ag7Yyo64SQ7J2EIOudhOybjOyalC4=') 'Keep the phone plugged in: HanjiDeck wakes it and opens the panel.' }
-        elseif (-not $NoPhone) {
+        elseif ($android -and -not $NoPhone) {
             Write-Info (Ko '7Y+wIOyVseydgCDrgpjspJHsl5A6IO2PsOydhCDqvYLqs6Ag7ISk7KCVIOKAuiDshLjrtoAg7ISk7KCVIOKAuiDquLDquLAg7Jew6rKwIOKAuiDquLDquLDsl5Ag7JWxIOyEpOy5mOulvCDriITrpbTqsbDrgpgsIOyEpOy5mCDsiqTtgazrpr3tirjrpbwg64uk7IucIOyLpO2Wie2VtOyalC4=') 'Phone app later: plug the phone in and use Settings > Phone connection > Install the phone app, or run setup again.'
         }
+        if ($android) {
+            Write-Info @(
+                (Ko 'V2ktRmnroZzrp4wg7JO4IO2PsDog7Y+w7JeQ7IScIOumtOumrOyKpCDtjpjsnbTsp4DsnZgg7JWx7J2EIOyEpOy5mO2VnCDrkqQsIFBD7JeQ7ISc')
+                (Ko '7ISk7KCVIOKAuiDquLDquLAg7Jew6rKwIOKAuiDsvIDsnbTruJQg7JeG7J20IOyXsOqysCDigLogV2ktRmnroZwg6riw6riwIO2OmOyWtOungeydhCDsl7Tqs6AgUVIg7L2U65Oc66W8IOywjeyWtOyalC4=')
+            ) @(
+                'Wi-Fi only: install the app from the release page on the phone, then on the computer open'
+                'Settings > Phone connection > Connect without a cable > Pair a phone over Wi-Fi and scan the QR code.'
+            )
+        }
+        if ($kind -ne 'android') {
+            Write-Info @(
+                (Ko '7JWE7J207Y+wOiDshKTsoJUg7LC9IOKAuiDshLjrtoAg7ISk7KCVIOKAuiDquLDquLAg4oC6IOyVhOydtO2PsCDsm7kg7JWx7JeQ7IScICfslYTsnbTtj7Dsl5DshJwg7IKs7YyM66as66GcIOyTsOq4sCfrpbwg7Lyc6rOgIOyggOyepe2VnCDrkqQg64uk7IucIOyLnOyeke2VtOyalC4=')
+                (Ko '6re464uk7J2MICfslYTsnbTtj7Ag7Jew6rKwJ+ydhCDriITrpbTqs6Ag7JWE7J207Y+wIOy5tOuplOudvOuhnCBRUiDsvZTrk5zrpbwg7LCN7Ja07JqULiBQQ+yZgCDslYTsnbTtj7DsnYAg6rCZ7J2AIOqzteycoOq4sOyXkCDsl7DqsrDrj7wg7J6I7Ja07JW8IO2VtOyalC4=')
+                (Ko '7JWE7J207Y+wIOyXsOqysCDsiJzshJw6IHswfQ==' "https://github.com/$Repo/blob/main/manual/04-connections.md")
+            ) @(
+                'iPhone: in the settings window open Settings > Device > iPhone web app, turn on "Use it in Safari on an iPhone", save and restart.'
+                'Then click "Connect an iPhone" and scan the QR code with the iPhone camera. The PC and the iPhone must be on the same router.'
+                "Connecting an iPhone, step by step (Korean): https://github.com/$Repo/blob/main/manual/04-connections.md"
+            )
+        }
         Write-Info @(
-            (Ko 'V2ktRmnroZzrp4wg7JO4IO2PsDog7Y+w7JeQ7IScIOumtOumrOyKpCDtjpjsnbTsp4DsnZgg7JWx7J2EIOyEpOy5mO2VnCDrkqQsIFBD7JeQ7ISc')
-            (Ko '7ISk7KCVIOKAuiDquLDquLAg7Jew6rKwIOKAuiDsvIDsnbTruJQg7JeG7J20IOyXsOqysCDigLogV2ktRmnroZwg6riw6riwIO2OmOyWtOungeydhCDsl7Tqs6AgUVIg7L2U65Oc66W8IOywjeyWtOyalC4=')
-            (Ko 'V2ktRmkg7Jew6rKw7J2EIOy8nOuptCBXaW5kb3dz6rCAIOuwqe2ZlOuyvSDtl4jsmqnsnYQg66y87Ja07JqULiDqsJzsnbgg64Sk7Yq47JuM7YGs66eMIO2XiOyaqe2VtCDso7zshLjsmpQu')
+            (Ko 'V2ktRmkg7Jew6rKw7J2064KYIOyVhOydtO2PsCDsm7kg7JWx7J2EIOy8nOuptCBXaW5kb3dz6rCAIOuwqe2ZlOuyvSDtl4jsmqnsnYQg66y87Ja07JqULiDqsJzsnbgg64Sk7Yq47JuM7YGs66eMIO2XiOyaqe2VtCDso7zshLjsmpQu')
             (Ko '6re4IOyghOyXkOuKlCBIYW5qaURlY2vsnbQg7J20IFBDIOyViOyXkOyEnOunjCDsl7DqsrDsnYQg67Cb7JWE7JqULiDrsJTquaXqs7wg7KO86rOg67Cb64qUIOuqqOuToCDsl7DqsrA6IHswfQ==' "https://github.com/$Repo/blob/main/manual/11-privacy.md")
             (Ko '7JeF642w7J207Yq4OiBIYW5qaURlY2vsnYAg7ISk7KCV7JeQ7IScIOyKpOyKpOuhnCDsl4XrjbDsnbTtirjtlbTsmpQuIOyEpOy5mOulvCDqs6DsuZjroKTrqbQg7Ja47KCc65OgIOyEpOy5mCDsiqTtgazrpr3tirjrpbwg64uk7IucIOyLpO2Wie2VtOyalC4=')
             (Ko '66y47KCc6rCAIOyDneq4sOuptDogezB9' "$($Site)#faq")
         ) @(
-            'Wi-Fi only: install the app from the release page on the phone, then on the computer open'
-            'Settings > Phone connection > Connect without a cable > Pair a phone over Wi-Fi and scan the QR code.'
-            'When you turn Wi-Fi on, Windows asks to let HanjiDeck through the firewall: allow Private networks only.'
+            'When you turn Wi-Fi or the iPhone web app on, Windows asks to let HanjiDeck through the firewall: allow Private networks only.'
             "Until then HanjiDeck only listens on this computer. Every connection it makes: https://github.com/$Repo/blob/main/manual/11-privacy.md"
             'Updates: HanjiDeck updates itself from Settings. Run setup again any time to repair it.'
             "If something goes wrong: $($Site)#faq"

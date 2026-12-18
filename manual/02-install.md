@@ -2,9 +2,11 @@
 
 [목차](README.md) · 이전: [시작하기](01-start.md) · 다음: [처음 연결](03-first-connection.md)
 
-설치하기 전에 연결 기기에서 **USB 디버깅**을 켜고 USB 케이블로 PC에 꽂아 두면, 설치 스크립트가 앱까지 한 번에 깔아 줘요. 켜는 방법은 [처음 연결](03-first-connection.md)에 있어요.
+설치 명령은 안드로이드와 아이폰이 같아요. 설치를 시작하면 **어떤 폰을 쓰는지** 물어요.
 
-**아이폰**은 아이폰에 깔 것이 없어요. 아래 명령으로 PC에만 설치하고, [연결 방법 › 아이폰](04-connections.md#아이폰-사파리-웹-앱)을 따라 해요.
+- **안드로이드** (그냥 Enter): 설치하기 전에 폰에서 **USB 디버깅**을 켜고 USB 케이블로 PC에 꽂아 두면, 앱까지 한 번에 깔아 줘요. 켜는 방법은 [처음 연결](03-first-connection.md)에 있어요.
+- **아이폰** (2): 아이폰에 깔 것이 없어서 PC에만 설치해요. adb와 폰 앱은 묻지도, 깔지도 않아요. 설치한 뒤 [연결 방법 › 아이폰](04-connections.md#아이폰-사파리-웹-앱)을 따라 해요.
+- **둘 다** (3): 안드로이드처럼 설치하고, 끝에 아이폰 연결 방법도 알려 줘요.
 
 ## Windows
 
@@ -26,13 +28,13 @@ curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/mai
 
 HanjiDeck 폴더 밖의 일을 하기 전에는 먼저 물어봐요.
 
-1. 이 PC를 확인하고 최신 HanjiDeck 판을 찾아요.
+1. 이 PC를 확인하고, 어떤 폰을 쓰는지 물은 뒤 최신 HanjiDeck 판을 찾아요.
 2. 에이전트를 내려받고, **운영자 서명과 체크섬**이 맞는지 확인해요. 맞지 않으면 아무것도 설치하지 않아요.
-3. adb(구글의 안드로이드 연결 도구)가 없으면 깔아요. Windows에서는 winget으로, 안 되면 구글에서 받아요.
+3. 안드로이드를 쓰면 adb(구글의 안드로이드 연결 도구)가 없을 때 깔아요. Windows에서는 winget으로, 안 되면 구글에서 받아요.
 4. 에이전트를 설치해요. Windows에서는 `%LOCALAPPDATA%\HanjiDeck\app`에 들어가고, 설정(`%APPDATA%\HanjiDeck`)은 그대로 둬요.
-5. 시작 메뉴에 HanjiDeck을 넣고, PC를 켤 때 같이 켤지 물어요. USB로 연결된 기기가 있으면 앱을 깔고, 에이전트를 켠 뒤 설정 창을 열어요.
+5. 시작 메뉴에 HanjiDeck을 넣고, PC를 켤 때 같이 켤지 물어요. 안드로이드를 쓰면 USB로 연결된 기기에 앱을 깔아요. 그다음 에이전트를 켠 뒤 설정 창을 열어요.
 
-설치 스크립트는 다시 실행해도 돼요. 새 판으로 바꾸거나 설치를 고쳐 줘요.
+설치 스크립트는 다시 실행해도 돼요. 새 판으로 바꾸거나 설치를 고쳐 줘요. 아이폰만 쓰다가 안드로이드도 쓰게 되면, 다시 실행해서 안드로이드나 둘 다를 골라요.
 
 **사용 조건**: HanjiDeck은 개인 용도로만 무료로 쓸 수 있어요. 설치 스크립트는 무엇을 내려받기 전에 사용 조건을 보여 주고 동의(`y`)를 물어요. 그냥 Enter를 누르거나 `n`이면 아무것도 받지 않고 끝나요. 처음 실행할 때도 설정 창에서 한 번 더 동의를 받아요. 사용 조건 전문은 설정 창의 ‘안내’와 릴리스의 `LICENSE` 파일에 있어요.
 
@@ -45,19 +47,20 @@ HanjiDeck 폴더 밖의 일을 하기 전에는 먼저 물어봐요.
 
 | Windows | Linux · macOS | 하는 일 |
 |---|---|---|
-| `-NoPhone` | `--no-phone` | 연결 기기에 앱을 깔지 않아요 (Wi-Fi로만 쓸 기기, 아이폰만 쓸 때) |
+| `-Phone <종류>` | `--phone <종류>` | 어떤 폰을 쓰는지 묻지 않고 정해요: `android`, `iphone`(adb와 폰 앱을 건너뜀), `both` |
+| `-NoPhone` | `--no-phone` | 안드로이드 기기에 앱을 깔지 않아요 (Wi-Fi로만 쓸 기기) |
 | `-Serial <id>` | `--serial <id>` | 기기가 여러 대일 때 쓸 기기 (`adb devices`에 나오는 이름) |
 | `-NoAutostart` | `--no-autostart` | PC를 켤 때 같이 켜지 않아요 |
 | `-NoStart` | `--no-start` | 설치만 하고 켜지 않아요 |
 | `-Version <x.y.z>` | `--version <x.y.z>` | 최신 대신 이 판을 설치해요 |
 | `-DryRun` | `--dry-run` | 내려받고 확인만 하고, 아무것도 바꾸지 않아요 |
 | `-AcceptTerms` | `--accept-terms` | 사용 조건에 동의한 것으로 하고 묻지 않아요 (무인 설치용 — 먼저 사용 조건을 읽어 주세요) |
-| `-Yes` | `--yes` | 모든 질문에 기본 답을 써요 (무인 설치용). 사용 조건은 `-AcceptTerms`가 따로 있어야 해요 |
+| `-Yes` | `--yes` | 모든 질문에 기본 답을 써요 (무인 설치용). 폰 종류는 안드로이드가 기본이에요. 사용 조건은 `-AcceptTerms`가 따로 있어야 해요 |
 
 Windows에서 옵션을 붙이려면 이렇게 실행해요.
 
 ```powershell
-& ([scriptblock]::Create((irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.ps1))) -NoPhone
+& ([scriptblock]::Create((irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.ps1))) -Phone iphone
 ```
 
 ## 파일을 직접 받을 때

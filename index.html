@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>HanjiDeck</title>
-<meta name="description" content="남는 안드로이드 폰을 PC 옆 책상 패널로. Turn a spare Android phone into a desk panel for your PC.">
+<meta name="description" content="남는 폰을 PC 옆 책상 패널로 — 안드로이드·아이폰. Turn a spare phone into a desk panel for your PC — Android or iPhone.">
 <link rel="icon" href="favicon.ico">
 <link rel="stylesheet" href="fonts/gowun-batang/fonts.css">
 <style>
@@ -219,7 +219,7 @@ details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
   <header>
     <img src="logo.svg" alt="">
     <h1>HanjiDeck</h1>
-    <span class="ver">1.9.0</span>
+    <span class="ver">1.10.0</span>
     <div class="langs" role="group" aria-label="언어 · Language">
       <button type="button" data-set-lang="ko" aria-pressed="true">한국어</button>
       <button type="button" data-set-lang="en" aria-pressed="false">English</button>
@@ -227,10 +227,10 @@ details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
   </header>
 
   <div class="hero">
-    <h2 lang="ko">남는 안드로이드 폰을<br><em>PC 옆 책상 패널</em>로</h2>
-    <h2 lang="en">Turn a spare Android phone into<br>a <em>desk panel</em> for your PC</h2>
-    <p lang="ko">시계·날씨·음악·시스템 게이지·AI 코딩 세션을 한눈에 보고, 폰을 눌러 PC의 소리·미디어·단축키를 다뤄요. 한지처럼 차분한 화면으로, USB 케이블 하나면 돼요.</p>
-    <p lang="en">See the clock, weather, music, system gauges and AI coding sessions at a glance, and tap the phone to control the PC's sound, media and shortcuts. A calm, hanji-paper look — one USB cable is enough.</p>
+    <h2 lang="ko">남는 폰을<br><em>PC 옆 책상 패널</em>로</h2>
+    <h2 lang="en">Turn a spare phone into<br>a <em>desk panel</em> for your PC</h2>
+    <p lang="ko">시계·날씨·음악·시스템 게이지·AI 코딩 세션을 한눈에 보고, 폰을 눌러 PC의 소리·미디어·단축키를 다뤄요. 한지처럼 차분한 화면으로, <b>안드로이드</b>는 USB 케이블 하나로, <b>아이폰</b>은 앱 없이 사파리로 써요.</p>
+    <p lang="en">See the clock, weather, music, system gauges and AI coding sessions at a glance, and tap the phone to control the PC's sound, media and shortcuts. A calm, hanji-paper look. An <b>Android</b> phone needs one USB cable; an <b>iPhone</b> uses Safari, with no app.</p>
     <div class="actions">
       <a class="btn primary" href="#install"><span lang="ko">설치하기</span><span lang="en">Install</span></a>
       <a class="btn" data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases/latest"><span lang="ko">최신 판 받기 ↗</span><span lang="en">Latest release ↗</span></a>
@@ -262,8 +262,8 @@ details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
     </div>
     <div class="card">
       <h3 lang="ko">USB나 Wi-Fi, 계정 없이</h3><h3 lang="en">USB or Wi-Fi, no accounts</h3>
-      <p lang="ko">USB 케이블로, 또는 비밀 키로 암호화한 집 안 Wi-Fi로 연결해요. 계정도 사용 기록 수집도 없어요.</p>
-      <p lang="en">Connect over the USB cable, or over your home Wi-Fi, encrypted with a key. No accounts, no telemetry.</p>
+      <p lang="ko">안드로이드는 USB 케이블이나 집 안 Wi-Fi로, 아이폰은 집 안 Wi-Fi로 연결해요. Wi-Fi는 암호화해요. 계정도 사용 기록 수집도 없어요.</p>
+      <p lang="en">Connect an Android phone over the USB cable or your home Wi-Fi, an iPhone over your home Wi-Fi. Wi-Fi is encrypted. No accounts, no telemetry.</p>
     </div>
     <div class="card">
       <h3 lang="ko">서명을 확인하는 업데이트</h3><h3 lang="en">Signed updates</h3>
@@ -287,14 +287,16 @@ details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
       </div>
     </noscript>
     <div id="afterAgree" hidden>
-      <p class="lead" lang="ko"><b>세 단계면 끝나요.</b> ① 폰에서 USB 디버깅 켜기 → ② PC에서 명령 한 줄 → ③ 폰에서 허용. 받은 파일은 서명·체크섬이 맞을 때만 설치돼요.</p>
-      <p class="lead" lang="en"><b>Three steps.</b> ① Turn on USB debugging on the phone → ② run one command on the PC → ③ allow it on the phone. Downloads install only when their signature and checksums match.</p>
-      <p class="note" lang="ko"><b>아이폰</b>은 ①이 없고, ③ 대신 PC의 설정 창에서 연결해요 — 1의 <b>아이폰</b> 탭을 보세요.</p>
-      <p class="note" lang="en">For an <b>iPhone</b> there is no ①, and instead of ③ you connect it from the settings window on the PC — see the <b>iPhone</b> tab in 1.</p>
+      <p class="lead" lang="ko"><b>안드로이드는 세 단계예요.</b> ① 폰에서 USB 디버깅 켜기 → ② PC에서 명령 한 줄 → ③ 폰에서 허용.</p>
+      <p class="lead" lang="ko"><b>아이폰은 두 단계예요.</b> PC에서 같은 명령 한 줄(폰 종류를 물으면 <b>2</b>) → PC의 설정 창에서 아이폰 연결. 폰에 깔 앱도, USB 케이블도 없어요. 순서는 1의 <b>아이폰</b> 탭에 있어요.</p>
+      <p class="note" lang="ko">받은 파일은 서명·체크섬이 맞을 때만 설치돼요.</p>
+      <p class="lead" lang="en"><b>Android takes three steps.</b> ① Turn on USB debugging on the phone → ② run one command on the PC → ③ allow it on the phone.</p>
+      <p class="lead" lang="en"><b>An iPhone takes two.</b> Run the same command on the PC (answer <b>2</b> when it asks which phone) → connect the iPhone from the settings window on the PC. No app to install, no USB cable. The steps are in the <b>iPhone</b> tab of 1.</p>
+      <p class="note" lang="en">Downloads install only when their signature and checksums match.</p>
 <div class="part" id="phone" data-tabs>
-  <h3><span class="num">1</span><span lang="ko">폰에서 USB 디버깅 켜기</span><span lang="en">Turn on USB debugging on the phone</span></h3>
-  <p lang="ko">처음 한 번만 하면 돼요. 이걸 켜야 PC가 USB로 폰에 앱을 깔고 패널을 띄울 수 있어요.</p>
-  <p lang="en">Only once. It lets the PC install the app and open the panel on the phone over USB.</p>
+  <h3><span class="num">1</span><span lang="ko">폰 준비 — 안드로이드는 USB 디버깅 켜기</span><span lang="en">Get the phone ready — USB debugging on Android</span></h3>
+  <p lang="ko">안드로이드는 처음 한 번만 하면 돼요. 이걸 켜야 PC가 USB로 폰에 앱을 깔고 패널을 띄울 수 있어요. 아이폰은 켤 것이 없어요 — <b>아이폰</b> 탭을 보세요.</p>
+  <p lang="en">On Android, only once: it lets the PC install the app and open the panel on the phone over USB. An iPhone needs none of this — see the <b>iPhone</b> tab.</p>
   <div class="tabs" role="tablist" aria-label="폰 종류 · Phone">
     <button type="button" role="tab" data-tab="galaxy"><span lang="ko">갤럭시·안드로이드</span><span lang="en">Galaxy · Android</span></button>
     <button type="button" role="tab" data-tab="iphone"><span lang="ko">아이폰</span><span lang="en">iPhone</span></button>
@@ -361,21 +363,21 @@ details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
     <div class="step">
       <div>
         <h4><span lang="ko">아이폰은 앱 없이 사파리로</span><span lang="en">An iPhone uses Safari, no app</span></h4>
-        <p lang="ko">아이폰은 이 단계가 없어요. 아래 <b>2</b>대로 PC에 설치한 뒤(USB 케이블은 필요 없어요), PC의 설정 창에서 아이폰을 연결해요. PC와 아이폰이 <b>같은 공유기</b>에 연결돼 있어야 해요(PC는 랜선이어도 돼요).</p>
-        <p lang="en">There is no step here for an iPhone. Install on the PC as in <b>2</b> below (no USB cable needed), then connect the iPhone from the settings window on the PC. The PC and the iPhone must be on <b>the same router</b> (the PC may use a cable).</p>
+        <p lang="ko">아이폰은 이 단계가 없어요. 아래 <b>2</b>대로 PC에 설치한 뒤(USB 케이블은 필요 없어요. 폰 종류를 물으면 <b>2</b>를 골라요), PC의 설정 창에서 아이폰을 연결해요. PC와 아이폰이 <b>같은 공유기</b>에 연결돼 있어야 해요(PC는 랜선이어도 돼요).</p>
+        <p lang="en">There is no step here for an iPhone. Install on the PC as in <b>2</b> below (no USB cable needed; answer <b>2</b> when it asks which phone), then connect the iPhone from the settings window on the PC. The PC and the iPhone must be on <b>the same router</b> (the PC may use a cable).</p>
         <ol lang="ko">
           <li>PC 설정 창의 <b>세부 설정 › 기기 › 아이폰 웹 앱</b>에서 켜고 저장한 뒤, <b>다시 시작해서 적용</b>을 눌러요.</li>
           <li><b>아이폰 연결</b>을 누르고 아이폰 카메라로 QR을 찍어 사파리로 열어요.</li>
           <li>아이폰 화면의 순서대로 이 PC의 <b>도장(인증서)</b>을 받아 설치하고, <b>인증서 신뢰 설정</b>에서 켜요.</li>
           <li>공유 버튼 › <b>홈 화면에 추가</b>를 누르고, 홈 화면의 HanjiDeck에 설정 창의 <b>번호 8자리</b>를 넣어요.</li>
-          <li>PC 설정 창에서 <b>허용</b>을 누르면 패널이 열려요.</li>
+          <li>PC 설정 창과 아이폰에 나온 <b>확인 숫자 네 자리</b>가 같으면 <b>허용</b>을 눌러요. 패널이 바로 열려요. 숫자가 다르면 허용하지 마세요.</li>
         </ol>
         <ol lang="en">
           <li>In the PC's settings window, turn it on under <b>Settings › Device › iPhone web app</b>, save, then click <b>Restart to apply</b>.</li>
           <li>Click <b>Connect an iPhone</b> and scan the QR with the iPhone camera to open it in Safari.</li>
           <li>Follow the steps on the iPhone: get this PC's <b>stamp (certificate)</b>, install it, and turn it on in <b>Certificate Trust Settings</b>.</li>
           <li>Tap Share › <b>Add to Home Screen</b>, open HanjiDeck from the Home Screen and enter the <b>8-digit number</b> from the settings window.</li>
-          <li>Click <b>Allow</b> in the PC's settings window, and the panel opens.</li>
+          <li>If the PC's settings window and the iPhone show the same <b>four-digit number</b>, click <b>Allow</b> and the panel opens. If the numbers differ, don't allow it.</li>
         </ol>
         <p class="note" lang="ko"><b>공유기가 없으면</b> PC의 <b>모바일 핫스팟</b>을 켜고 아이폰을 그 Wi-Fi에 연결해요. 랜선은 모뎀에 그대로 둬요. PC에 Wi-Fi가 없으면 USB 무선 랜카드가 필요해요 — <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/04-connections.md#공유기가-없을-때--pc의-모바일-핫스팟">순서 보기</a>.</p>
         <p class="note" lang="en"><b>No router?</b> Turn on the PC's <b>mobile hotspot</b> and connect the iPhone to that Wi-Fi; the cable can stay in the modem. A PC without Wi-Fi needs a USB Wi-Fi adapter — <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/04-connections.md#공유기가-없을-때--pc의-모바일-핫스팟">steps</a> (Korean).</p>
@@ -392,8 +394,8 @@ details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
 </div>
       <div class="part" id="pc" data-tabs>
         <h3><span class="num">2</span><span lang="ko">PC에서 명령 한 줄</span><span lang="en">One command on the PC</span></h3>
-        <p lang="ko">폰을 꽂아 둔 PC에서 해요. 내 PC 종류를 골라 주세요.</p>
-        <p lang="en">On the PC the phone is plugged into. Pick your kind of PC.</p>
+        <p lang="ko">안드로이드 폰을 꽂아 둔 PC, 또는 아이폰과 같은 공유기에 연결된 PC에서 해요. 내 PC 종류를 골라 주세요.</p>
+        <p lang="en">On the PC the Android phone is plugged into, or the PC on the same router as the iPhone. Pick your kind of PC.</p>
         <div class="tabs" role="tablist" aria-label="PC 종류 · Computer">
           <button type="button" role="tab" data-tab="windows">Windows<span class="here"><span lang="ko">이 PC</span><span lang="en">this PC</span></span></button>
           <button type="button" role="tab" data-tab="mac">Mac<span class="here"><span lang="ko">이 PC</span><span lang="en">this PC</span></span></button>
@@ -458,14 +460,16 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
       <h4><span class="n">③</span><span lang="ko">묻는 말에 답하기</span><span lang="en">Answer its questions</span></h4>
       <ul lang="ko">
         <li><b>사용 조건</b>: 읽고 <b>y</b>를 입력한 뒤 <kbd>Enter</kbd>. 그냥 <kbd>Enter</kbd>면 아무것도 받지 않고 끝나요.</li>
-        <li>나머지 <b>[Y/n]</b> 질문은 <kbd>Enter</kbd>만 누르면 돼요 — adb(안드로이드 연결 도구) 설치, Windows에 로그인할 때 같이 켜기, 폰에 앱 설치.</li>
+        <li><b>어떤 폰을 쓰세요?</b>: 안드로이드는 그냥 <kbd>Enter</kbd>, 아이폰은 <b>2</b>, 둘 다 쓰면 <b>3</b>을 입력하고 <kbd>Enter</kbd>.</li>
+        <li>나머지 <b>[Y/n]</b> 질문은 <kbd>Enter</kbd>만 누르면 돼요 — Windows에 로그인할 때 같이 켜기, 안드로이드면 adb(연결 도구)와 폰 앱 설치도. 아이폰만 고르면 adb와 폰 앱은 묻지 않아요.</li>
         <li>받은 파일은 서명·체크섬이 맞을 때만 설치돼요. 코드 서명이 없어서 SmartScreen이나 백신이 경고할 수 있어요.</li>
         <li>Windows 11에서 <b>스마트 앱 컨트롤</b>이 켜져 있으면 HanjiDeck이 실행되지 않아요(코드 서명이 없어서). 설치 스크립트가 받기 전에 알려 주고 물어요. 끄지 말고 <a href="#faq-sac">문제가 생기면</a>을 봐 주세요.</li>
         <li>안내는 한국어 다음 줄에 영어로 한 번 더 나와요.</li>
       </ul>
       <ul lang="en">
         <li><b>Terms of use</b>: read them, type <b>y</b> and press <kbd>Enter</kbd>. Just <kbd>Enter</kbd> ends setup without downloading anything.</li>
-        <li>For the other <b>[Y/n]</b> questions just press <kbd>Enter</kbd> — install adb (the Android connection tool), start with Windows, install the phone app.</li>
+        <li><b>Which phone will you use?</b> For Android just press <kbd>Enter</kbd>; for an iPhone type <b>2</b>, for both <b>3</b>, then <kbd>Enter</kbd>.</li>
+        <li>For the other <b>[Y/n]</b> questions just press <kbd>Enter</kbd> — start with Windows and, for Android, install adb (the connection tool) and the phone app. With an iPhone only, it asks about neither.</li>
         <li>Downloads install only when their signature and checksums match. There is no code signature, so SmartScreen or an antivirus may warn.</li>
         <li>On Windows 11 with <b>Smart App Control</b> on, HanjiDeck cannot run (it is not code-signed). Setup tells you before downloading and asks. Keep it on, and see <a href="#faq-sac">If something goes wrong</a>.</li>
         <li>Every message is in Korean first, then in English on the next line.</li>
@@ -480,8 +484,14 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
     Do you accept the terms? [y/N]: <span class="u">y</span>
 <span class="g">    OK  사용 조건에 동의함</span>
 <span class="m">        Terms accepted</span>
-<span class="c">==&gt; HanjiDeck 1.9.0 받기</span>
-<span class="m">    Downloading HanjiDeck 1.9.0</span>
+<span class="c">==&gt; 어떤 폰을 쓰세요?</span>
+<span class="m">    Which phone will you use?</span>
+    [1] 안드로이드 폰·태블릿 (갤럭시 등)  Android …
+    [2] 아이폰 (앱 없이 사파리로 써요)  iPhone …
+    [3] 둘 다  Both
+    Type the number (Enter alone is 1): <span class="u">↵</span>
+<span class="c">==&gt; HanjiDeck 1.10.0 받기</span>
+<span class="m">    Downloading HanjiDeck 1.10.0</span>
 <span class="g">    OK  릴리스 체크섬과 같아요: …</span>
 <span class="c">==&gt; adb 확인 (폰과 USB로 연결할 때 필요해요)</span>
     adb를 지금 설치할까요?
@@ -534,12 +544,14 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
       <h4><span class="n">③</span><span lang="ko">묻는 말에 답하기</span><span lang="en">Answer its questions</span></h4>
       <ul lang="ko">
         <li><b>사용 조건</b>: 읽고 <b>y</b>를 입력한 뒤 <kbd>Enter</kbd>.</li>
-        <li>나머지 <b>[Y/n]</b> 질문은 <kbd>Enter</kbd>만 — adb 설치, 로그인할 때 같이 켜기, 폰에 앱 설치.</li>
+        <li><b>어떤 폰을 쓰세요?</b>: 안드로이드는 그냥 <kbd>Enter</kbd>, 아이폰은 <b>2</b>, 둘 다면 <b>3</b>.</li>
+        <li>나머지 <b>[Y/n]</b> 질문은 <kbd>Enter</kbd>만 — 로그인할 때 같이 켜기, 안드로이드면 adb와 폰 앱 설치도.</li>
         <li>처음 켤 때 macOS가 음악·Spotify 제어나 들어오는 연결을 허용할지 물을 수 있어요. HanjiDeck이 쓰는 것이라 허용하면 돼요.</li>
       </ul>
       <ul lang="en">
         <li><b>Terms of use</b>: read them, type <b>y</b> and press <kbd>Enter</kbd>.</li>
-        <li>For the other <b>[Y/n]</b> questions just press <kbd>Enter</kbd> — install adb, start at login, install the phone app.</li>
+        <li><b>Which phone will you use?</b> Just <kbd>Enter</kbd> for Android, <b>2</b> for an iPhone, <b>3</b> for both.</li>
+        <li>For the other <b>[Y/n]</b> questions just press <kbd>Enter</kbd> — start at login and, for Android, install adb and the phone app.</li>
         <li>On the first start macOS may ask to let it control Music or Spotify, or to accept incoming connections. Those are HanjiDeck's; allow them.</li>
       </ul>
     </div>
@@ -548,7 +560,9 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
       <div class="term"><span class="c">==&gt; Terms of use / 사용 조건</span>
     Do you accept the terms? / 사용 조건에 동의하나요? [y/N] <span class="u">y</span>
 <span class="g">    OK  Terms accepted / 사용 조건에 동의함</span>
-<span class="c">==&gt; Downloading HanjiDeck 1.9.0</span>
+<span class="c">==&gt; Which phone will you use? / 어떤 폰을 쓰세요?</span>
+    [1] Android … [2] iPhone … [3] Both <span class="u">↵</span>
+<span class="c">==&gt; Downloading HanjiDeck 1.10.0</span>
 <span class="g">    OK  … matches the release checksum</span>
 <span class="c">==&gt; Checking adb</span>
     Install adb now? [Y/n] <span class="u">↵</span>
@@ -583,13 +597,13 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
     <div>
       <h4><span class="n">②</span><span lang="ko">묻는 말에 답하기</span><span lang="en">Answer its questions</span></h4>
       <ul lang="ko">
-        <li><b>사용 조건</b>: 읽고 <b>y</b> + <kbd>Enter</kbd>. 나머지 <b>[Y/n]</b> 질문은 <kbd>Enter</kbd>만.</li>
-        <li>adb 같은 패키지를 깔 때만 먼저 묻고 <b>sudo 비밀번호</b>를 물어요. 입력해도 화면에 글자가 안 보이는 게 정상이에요.</li>
+        <li><b>사용 조건</b>: 읽고 <b>y</b> + <kbd>Enter</kbd>. <b>어떤 폰을 쓰세요?</b>에는 안드로이드면 그냥 <kbd>Enter</kbd>, 아이폰이면 <b>2</b>, 둘 다면 <b>3</b>. 나머지 <b>[Y/n]</b> 질문은 <kbd>Enter</kbd>만.</li>
+        <li>adb(안드로이드일 때만) 같은 패키지를 깔 때만 먼저 묻고 <b>sudo 비밀번호</b>를 물어요. 입력해도 화면에 글자가 안 보이는 게 정상이에요.</li>
         <li>폰이 ‘no permissions’로 나오면 스크립트가 알려 주는 대로 udev 규칙이나 <b>plugdev</b> 그룹을 더하고, 로그아웃했다가 다시 들어와 폰을 다시 꽂아요.</li>
       </ul>
       <ul lang="en">
-        <li><b>Terms of use</b>: type <b>y</b> + <kbd>Enter</kbd>. For the other <b>[Y/n]</b> questions just press <kbd>Enter</kbd>.</li>
-        <li>Only when a package such as adb has to be installed does it ask first and then for your <b>sudo password</b>; nothing shows while you type it.</li>
+        <li><b>Terms of use</b>: type <b>y</b> + <kbd>Enter</kbd>. <b>Which phone will you use?</b> Just <kbd>Enter</kbd> for Android, <b>2</b> for an iPhone, <b>3</b> for both. For the other <b>[Y/n]</b> questions just press <kbd>Enter</kbd>.</li>
+        <li>Only when a package such as adb (for Android) has to be installed does it ask first and then for your <b>sudo password</b>; nothing shows while you type it.</li>
         <li>If the phone shows up as “no permissions”, add the udev rules or the <b>plugdev</b> group as setup explains, log out and in again, and plug the phone in again.</li>
       </ul>
     </div>
@@ -597,6 +611,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
       <div class="bar">me@pc: ~<span class="ctl"><span>—</span><span>☐</span><span>✕</span></span></div>
       <div class="term"><span class="c">==&gt; Terms of use / 사용 조건</span>
     Do you accept the terms? / 사용 조건에 동의하나요? [y/N] <span class="u">y</span>
+<span class="c">==&gt; Which phone will you use? / 어떤 폰을 쓰세요?</span>
+    [1] Android … [2] iPhone … [3] Both <span class="u">↵</span>
 <span class="c">==&gt; Checking adb</span>
     Install adb now? [Y/n] <span class="u">↵</span>
     This uses sudo (apt-get); you may be asked for your password.
@@ -610,10 +626,12 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
       </div>
 <div class="part">
   <h3><span class="num">3</span><span lang="ko">폰에서 허용하면 끝</span><span lang="en">Allow it on the phone, and you're done</span></h3>
+  <p lang="ko">아이폰이면 ①은 건너뛰어요. ②에서 설정 창이 열리면 위 <b>1</b>의 <b>아이폰</b> 탭 순서대로 연결해요.</p>
+  <p lang="en">For an iPhone skip ①. When the settings window opens in ②, connect it as in the <b>iPhone</b> tab of <b>1</b> above.</p>
 
   <div class="step">
     <div>
-      <h4><span class="n">①</span><span lang="ko">폰: USB 디버깅 허용</span><span lang="en">Phone: allow USB debugging</span></h4>
+      <h4><span class="n">①</span><span lang="ko">안드로이드 폰: USB 디버깅 허용</span><span lang="en">Android phone: allow USB debugging</span></h4>
       <p lang="ko">설치 스크립트가 폰을 찾으면 폰에 <b>‘USB 디버깅을 허용하시겠습니까?’</b>가 떠요. <b>이 컴퓨터에서 항상 허용</b>에 표시하고 <b>허용</b>을 눌러요. 그동안 스크립트는 기다려요.</p>
       <p lang="en">When setup finds the phone, the phone asks <b>“Allow USB debugging?”</b>. Tick <b>Always allow from this computer</b> and tap <b>Allow</b>; setup waits for it.</p>
       <p class="note" lang="ko">안 뜨면 폰 잠금을 풀고 케이블을 다시 꽂아요. 폰이 앱 설치를 확인하라고 하면 <b>설치</b>를 눌러요. 내 PC가 아니면 허용하지 않아요 — 허용한 컴퓨터는 폰을 조종할 수 있어요.</p>
@@ -657,10 +675,10 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
   <div class="step">
     <div>
       <h4><span class="n">③</span><span lang="ko">폰에 패널이 떠요</span><span lang="en">The panel appears on the phone</span></h4>
-      <p lang="ko">폰을 꽂아 두면 HanjiDeck이 폰을 깨우고 패널을 띄워요. 이제 PC의 설정 창에서 위젯을 끌어다 놓아 페이지를 꾸미고 <b>저장</b>을 누르면 폰에 바로 보여요.</p>
-      <p lang="en">Keep the phone plugged in: HanjiDeck wakes it and opens the panel. Lay out your pages in the settings window on the PC and click <b>Save</b>; the phone shows them right away.</p>
-      <p class="note" lang="ko">아이폰이면 USB 대신 위 <b>1</b>의 <b>아이폰</b> 탭 순서대로 설정 창에서 연결해요.</p>
-      <p class="note" lang="en">For an iPhone, connect it from the settings window as in the <b>iPhone</b> tab of <b>1</b> above, instead of USB.</p>
+      <p lang="ko">안드로이드 폰을 꽂아 두면 HanjiDeck이 폰을 깨우고 패널을 띄워요. 이제 PC의 설정 창에서 위젯을 끌어다 놓아 페이지를 꾸미고 <b>저장</b>을 누르면 폰에 바로 보여요.</p>
+      <p lang="en">Keep the Android phone plugged in: HanjiDeck wakes it and opens the panel. Lay out your pages in the settings window on the PC and click <b>Save</b>; the phone shows them right away.</p>
+      <p class="note" lang="ko">아이폰은 PC에서 <b>허용</b>을 누르면 홈 화면의 HanjiDeck에 바로 떠요.</p>
+      <p class="note" lang="en">On an iPhone it appears in HanjiDeck on the Home Screen as soon as you click <b>Allow</b> on the PC.</p>
       <p class="note" lang="ko">자세한 사용법은 <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/README.md">설명서</a>에 있어요.</p>
       <p class="note" lang="en">More in the <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/README.md">manual</a> (Korean).</p>
     </div>
@@ -685,8 +703,9 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
   Mac·Linux (sudo 없이):
     curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.sh | bash -s -- --accept-terms
 - 실행하기 전에 사용 조건(https://github.com/nonameko2342/HanjiDeck-releases/blob/main/LICENSE)을 요약해 보여 주고, 내가 동의한다고 답하면 그때 실행해 줘.
-- 폰은 USB 디버깅을 켜고 USB로 꽂아 둘게. 폰에 'USB 디버깅 허용' 창이 뜨면 내가 누를게.
-- 폰 앱 설치가 건너뛰어지면, 설정 창 › 세부 설정 › 기기 연결의 '기기에 앱 설치'로 깔 수 있다고 알려 줘.
+- 실행하기 전에 내가 쓸 폰이 안드로이드인지 아이폰인지 물어봐 줘. 아이폰이면 명령 끝에 Windows는 -Phone iphone, Mac·Linux는 --phone iphone을, 둘 다면 both를 붙여 줘.
+- 안드로이드 폰이면 USB 디버깅을 켜고 USB로 꽂아 둘게. 폰에 'USB 디버깅 허용' 창이 뜨면 내가 누를게.
+- 안드로이드 폰 앱 설치가 건너뛰어지면, 설정 창 › 세부 설정 › 기기 연결의 '기기에 앱 설치'로 깔 수 있다고 알려 줘.
 - 끝나면 무엇을 설치했는지와 설정 창 여는 법을 알려 줘.</code><button type="button" data-copy>복사</button></div>
   <div class="cmd prompt" lang="en"><code>Please install HanjiDeck on my PC.
 
@@ -698,13 +717,14 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
   Mac / Linux (without sudo):
     curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.sh | bash -s -- --accept-terms
 - Before running it, summarise the terms of use (https://github.com/nonameko2342/HanjiDeck-releases/blob/main/LICENSE) for me and run it only after I say I accept them.
-- My phone will be plugged in over USB with USB debugging on. I will tap "Allow USB debugging" on the phone myself.
-- If the phone app gets skipped, tell me I can install it from Settings › All settings › Phone connection › Install the phone app.
+- Before running it, ask whether I will use an Android phone or an iPhone. For an iPhone add -Phone iphone (Windows) or --phone iphone (Mac / Linux) to the command; for both, use both.
+- An Android phone will be plugged in over USB with USB debugging on. I will tap "Allow USB debugging" on the phone myself.
+- If the Android phone app gets skipped, tell me I can install it from Settings › All settings › Phone connection › Install the phone app.
 - When done, tell me what was installed and how to open the settings window.</code><button type="button" data-copy>Copy</button></div>
 </div>
 
 <details class="more" id="wifi">
-  <summary><span lang="ko">USB 없이 Wi-Fi로만 쓸 폰</span><span lang="en">A phone you'll use over Wi-Fi only (no USB)</span></summary>
+  <summary><span lang="ko">USB 없이 Wi-Fi로만 쓸 안드로이드 폰</span><span lang="en">An Android phone you'll use over Wi-Fi only (no USB)</span></summary>
   <div class="inner">
     <div class="step solo">
       <div>
@@ -716,8 +736,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
     <div class="step">
       <div>
         <h4><span class="n">②</span><span lang="ko">폰에 앱 깔기</span><span lang="en">Install the app on the phone</span></h4>
-        <p lang="ko">폰 브라우저로 이 페이지를 열고 <b>최신 판 받기</b>에서 <code>HanjiDeck-1.9.0.apk</code>를 받아 열어요. ‘출처를 알 수 없는 앱’을 물으면 <b>설정</b>에서 <b>이 출처 허용</b>을 켜고 돌아와 <b>설치</b>를 눌러요.</p>
-        <p lang="en">Open this page in the phone's browser, download <code>HanjiDeck-1.9.0.apk</code> from <b>Latest release</b> and open it. If it asks about unknown apps, turn on <b>Allow from this source</b> in <b>Settings</b>, go back and tap <b>Install</b>.</p>
+        <p lang="ko">폰 브라우저로 이 페이지를 열고 <b>최신 판 받기</b>에서 <code>HanjiDeck-1.10.0.apk</code>를 받아 열어요. ‘출처를 알 수 없는 앱’을 물으면 <b>설정</b>에서 <b>이 출처 허용</b>을 켜고 돌아와 <b>설치</b>를 눌러요.</p>
+        <p lang="en">Open this page in the phone's browser, download <code>HanjiDeck-1.10.0.apk</code> from <b>Latest release</b> and open it. If it asks about unknown apps, turn on <b>Allow from this source</b> in <b>Settings</b>, go back and tap <b>Install</b>.</p>
       </div>
       <div class="shot phone" aria-hidden="true"><div class="scr">
         <div class="sb"><span>12:30</span><span>▮▮▮ 80%</span></div>
@@ -760,8 +780,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
     </div>
   </div>
 </details>
-      <p class="note" lang="ko">명령 대신 <a href="https://github.com/nonameko2342/HanjiDeck-releases/releases/latest">릴리스</a>에서 파일을 직접 받아도 돼요. 어느 파일을 받을지는 <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/02-install.md#파일을-직접-받을-때">설명서</a>에 있어요. 처음 실행할 때 사용 조건에 동의해야 해요. 안드로이드 5.0 이상에서 돌아가요.</p>
-      <p class="note" lang="en">You can also download the files from the <a href="https://github.com/nonameko2342/HanjiDeck-releases/releases/latest">release</a> instead; the <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/02-install.md#파일을-직접-받을-때">manual</a> (Korean) lists which file to pick. The first start asks you to accept the terms of use. Runs on Android 5.0 or later.</p>
+      <p class="note" lang="ko">명령 대신 <a href="https://github.com/nonameko2342/HanjiDeck-releases/releases/latest">릴리스</a>에서 파일을 직접 받아도 돼요. 어느 파일을 받을지는 <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/02-install.md#파일을-직접-받을-때">설명서</a>에 있어요. 처음 실행할 때 사용 조건에 동의해야 해요. 폰은 안드로이드 5.0 이상이나 아이폰(사파리, iOS 18.4 이상 권장)이면 돼요.</p>
+      <p class="note" lang="en">You can also download the files from the <a href="https://github.com/nonameko2342/HanjiDeck-releases/releases/latest">release</a> instead; the <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/02-install.md#파일을-직접-받을-때">manual</a> (Korean) lists which file to pick. The first start asks you to accept the terms of use. The phone can be Android 5.0 or later, or an iPhone (Safari, iOS 18.4 or later recommended).</p>
     </div>
 <div class="part" id="faq">
   <h3><span lang="ko">문제가 생기면</span><span lang="en">If something goes wrong</span></h3>
@@ -871,8 +891,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
   </section>
 
   <footer>
-    <p lang="ko">HanjiDeck 1.9.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">릴리스와 바뀐 내용</a> · 라이선스와 제3자 고지는 릴리스 파일(LICENSE, THIRD-PARTY-NOTICES.txt)에 함께 있어요.</p>
-    <p lang="en">HanjiDeck 1.9.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">Releases and changes</a> · The license and third-party notices ship with every release (LICENSE, THIRD-PARTY-NOTICES.txt).</p>
+    <p lang="ko">HanjiDeck 1.10.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">릴리스와 바뀐 내용</a> · 라이선스와 제3자 고지는 릴리스 파일(LICENSE, THIRD-PARTY-NOTICES.txt)에 함께 있어요.</p>
+    <p lang="en">HanjiDeck 1.10.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">Releases and changes</a> · The license and third-party notices ship with every release (LICENSE, THIRD-PARTY-NOTICES.txt).</p>
   </footer>
 </div>
 
