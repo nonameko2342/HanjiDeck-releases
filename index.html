@@ -65,6 +65,8 @@ footer p + p { margin-top: var(--space-2); }
 .lead { font-size: 15px; margin: var(--space-1) 0 var(--space-2); }
 .lead b { color: var(--accent); }
 .part { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+#uninstall .part { margin-top: var(--space-3); padding-top: 0; border-top: 0; }
+#uninstall .box ol { margin: var(--space-2) 0; padding-left: var(--space-4); font-size: 14.5px; }
 .part > h3 { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-display); font-size: 20px; font-weight: 700; }
 .num { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 14px/1 "Segoe UI", system-ui, sans-serif; }
 .part > p { margin-top: var(--space-2); color: var(--muted); font-size: 14.5px; }
@@ -219,7 +221,7 @@ details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
   <header>
     <img src="logo.svg" alt="">
     <h1>HanjiDeck</h1>
-    <span class="ver">1.10.0</span>
+    <span class="ver">1.11.0</span>
     <div class="langs" role="group" aria-label="언어 · Language">
       <button type="button" data-set-lang="ko" aria-pressed="true">한국어</button>
       <button type="button" data-set-lang="en" aria-pressed="false">English</button>
@@ -490,8 +492,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
     [2] 아이폰 (앱 없이 사파리로 써요)  iPhone …
     [3] 둘 다  Both
     Type the number (Enter alone is 1): <span class="u">↵</span>
-<span class="c">==&gt; HanjiDeck 1.10.0 받기</span>
-<span class="m">    Downloading HanjiDeck 1.10.0</span>
+<span class="c">==&gt; HanjiDeck 1.11.0 받기</span>
+<span class="m">    Downloading HanjiDeck 1.11.0</span>
 <span class="g">    OK  릴리스 체크섬과 같아요: …</span>
 <span class="c">==&gt; adb 확인 (폰과 USB로 연결할 때 필요해요)</span>
     adb를 지금 설치할까요?
@@ -562,7 +564,7 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
 <span class="g">    OK  Terms accepted / 사용 조건에 동의함</span>
 <span class="c">==&gt; Which phone will you use? / 어떤 폰을 쓰세요?</span>
     [1] Android … [2] iPhone … [3] Both <span class="u">↵</span>
-<span class="c">==&gt; Downloading HanjiDeck 1.10.0</span>
+<span class="c">==&gt; Downloading HanjiDeck 1.11.0</span>
 <span class="g">    OK  … matches the release checksum</span>
 <span class="c">==&gt; Checking adb</span>
     Install adb now? [Y/n] <span class="u">↵</span>
@@ -736,8 +738,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
     <div class="step">
       <div>
         <h4><span class="n">②</span><span lang="ko">폰에 앱 깔기</span><span lang="en">Install the app on the phone</span></h4>
-        <p lang="ko">폰 브라우저로 이 페이지를 열고 <b>최신 판 받기</b>에서 <code>HanjiDeck-1.10.0.apk</code>를 받아 열어요. ‘출처를 알 수 없는 앱’을 물으면 <b>설정</b>에서 <b>이 출처 허용</b>을 켜고 돌아와 <b>설치</b>를 눌러요.</p>
-        <p lang="en">Open this page in the phone's browser, download <code>HanjiDeck-1.10.0.apk</code> from <b>Latest release</b> and open it. If it asks about unknown apps, turn on <b>Allow from this source</b> in <b>Settings</b>, go back and tap <b>Install</b>.</p>
+        <p lang="ko">폰 브라우저로 이 페이지를 열고 <b>최신 판 받기</b>에서 <code>HanjiDeck-1.11.0.apk</code>를 받아 열어요. ‘출처를 알 수 없는 앱’을 물으면 <b>설정</b>에서 <b>이 출처 허용</b>을 켜고 돌아와 <b>설치</b>를 눌러요.</p>
+        <p lang="en">Open this page in the phone's browser, download <code>HanjiDeck-1.11.0.apk</code> from <b>Latest release</b> and open it. If it asks about unknown apps, turn on <b>Allow from this source</b> in <b>Settings</b>, go back and tap <b>Install</b>.</p>
       </div>
       <div class="shot phone" aria-hidden="true"><div class="scr">
         <div class="sb"><span>12:30</span><span>▮▮▮ 80%</span></div>
@@ -884,6 +886,48 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
 </div>
   </section>
 
+<section id="uninstall">
+  <h2><span lang="ko">지우기</span><span lang="en">Uninstall</span></h2>
+  <p class="lead" lang="ko"><b>PC에서 명령 한 줄이면 돼요.</b> 안드로이드든 아이폰이든 PC에서 하는 일은 같아요. 프로그램을 지우기 전에 폰의 화면 설정과 Claude Code 연결을 원래대로 돌려요. 쓰던 폰의 종류와 설정을 남길지는 실행하면 물어봐요.</p>
+  <p class="lead" lang="en"><b>One command on the PC does it.</b> The PC part is the same for Android and iPhone. Before the program goes, it puts back the phone's screen settings and the Claude Code connection. It asks which phone you used and whether to keep the settings.</p>
+  <div class="part" id="pcRemove" data-tabs>
+    <div class="tabs" role="tablist" aria-label="PC 종류 · Computer">
+      <button type="button" role="tab" data-tab="windows">Windows<span class="here"><span lang="ko">이 PC</span><span lang="en">this PC</span></span></button>
+      <button type="button" role="tab" data-tab="unix">Mac · Linux<span class="here"><span lang="ko">이 PC</span><span lang="en">this PC</span></span></button>
+    </div>
+    <div role="tabpanel" data-panel="windows">
+      <p lang="ko">시작 메뉴에서 <b>PowerShell</b>을 열고(관리자 권한 없이) 붙여넣은 뒤 <kbd>Enter</kbd>를 눌러요.</p>
+      <p lang="en">Open <b>PowerShell</b> from the Start menu (not as administrator), paste this and press <kbd>Enter</kbd>.</p>
+      <div class="cmd"><code>irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/scripts/uninstall.ps1 | iex</code><button type="button" data-copy><span lang="ko">복사</span><span lang="en">Copy</span></button></div>
+    </div>
+    <div role="tabpanel" data-panel="unix" hidden>
+      <p lang="ko"><b>터미널</b>을 열고 붙여넣은 뒤 <kbd>Enter</kbd>를 눌러요. <b>sudo</b>는 붙이지 않아요.</p>
+      <p lang="en">Open <b>Terminal</b>, paste this and press <kbd>Enter</kbd>. Do not add <b>sudo</b>.</p>
+      <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/scripts/uninstall.sh | bash</code><button type="button" data-copy><span lang="ko">복사</span><span lang="en">Copy</span></button></div>
+    </div>
+  </div>
+  <div class="box">
+    <h4><span lang="ko">안드로이드 폰</span><span lang="en">Android phone</span></h4>
+    <p lang="ko">명령을 실행하기 전에 폰을 <b>USB로 연결하고 화면 잠금을 풀어 두세요</b>. 화면 꺼짐 시간 같은 설정을 되돌리고, 원하면 폰의 앱도 지워 줘요.</p>
+    <p lang="en">Before you run the command, <b>connect the phone over USB and unlock it</b>. Settings such as the screen timeout are put back, and the phone's app is removed too if you want.</p>
+  </div>
+  <div class="box">
+    <h4><span lang="ko">아이폰 — 폰에서 직접 할 것 두 가지</span><span lang="en">iPhone — two things to do on the phone</span></h4>
+    <ol lang="ko">
+      <li>홈 화면의 <b>HanjiDeck</b>을 길게 누르고 <b>앱 삭제</b>를 눌러요.</li>
+      <li>설정 › 일반 › <b>VPN 및 기기 관리</b> › <b>HanjiDeck CA</b> › <b>프로필 제거</b>를 눌러요.</li>
+    </ol>
+    <ol lang="en">
+      <li>Hold <b>HanjiDeck</b> on the Home Screen and tap <b>Delete App</b>.</li>
+      <li>Settings › General › <b>VPN &amp; Device Management</b> › <b>HanjiDeck CA</b> › <b>Remove Profile</b>.</li>
+    </ol>
+    <p class="note" lang="ko">아이폰의 앱과 프로필은 PC에서 지울 수 없어요.</p>
+    <p class="note" lang="en">A PC cannot remove the icon or the profile from an iPhone.</p>
+  </div>
+  <p class="note" lang="ko">질문 없이 한 번에 지우는 옵션과 방화벽 목록에서 빼는 방법은 <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/10-uninstall.md">설명서</a>에 있어요.</p>
+  <p class="note" lang="en">The options that ask nothing, and how to take it off the firewall list, are in the <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/10-uninstall.md">manual</a> (Korean).</p>
+</section>
+
   <section>
     <h2><span lang="ko">개인정보</span><span lang="en">Privacy</span></h2>
     <p class="note" lang="ko">HanjiDeck은 계정이 없고 사용 기록을 보내지 않아요. 폰과 PC는 서로만 이야기해요. 바깥으로 나가는 연결은 업데이트 확인(GitHub)과, 날씨처럼 바깥 정보가 필요한 위젯이나 직접 연결한 서비스(Discord·Spotify 등), AI 사용 한도(Anthropic)·가사·GitHub처럼 켜 둔 기능을 쓸 때뿐이에요. 어디와 무엇을 주고받는지는 <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/11-privacy.md">설명서의 개인정보 장</a>에 모두 적었어요.</p>
@@ -891,8 +935,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
   </section>
 
   <footer>
-    <p lang="ko">HanjiDeck 1.10.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">릴리스와 바뀐 내용</a> · 라이선스와 제3자 고지는 릴리스 파일(LICENSE, THIRD-PARTY-NOTICES.txt)에 함께 있어요.</p>
-    <p lang="en">HanjiDeck 1.10.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">Releases and changes</a> · The license and third-party notices ship with every release (LICENSE, THIRD-PARTY-NOTICES.txt).</p>
+    <p lang="ko">HanjiDeck 1.11.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">릴리스와 바뀐 내용</a> · <a href="#uninstall">지우기</a> · 라이선스와 제3자 고지는 릴리스 파일(LICENSE, THIRD-PARTY-NOTICES.txt)에 함께 있어요.</p>
+    <p lang="en">HanjiDeck 1.11.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">Releases and changes</a> · <a href="#uninstall">Uninstall</a> · The license and third-party notices ship with every release (LICENSE, THIRD-PARTY-NOTICES.txt).</p>
   </footer>
 </div>
 
@@ -959,6 +1003,8 @@ const os = detectOs();
 if (os) root.dataset.os = os;
 const pcTab = os && document.querySelector(`#pc [role="tab"][data-tab="${os}"]`);
 if (pcTab) { pcTab.classList.add('mine'); selectTab(document.getElementById('pc'), os); }
+const removeTab = pcTab && document.querySelector(`#pcRemove [role="tab"][data-tab="${os === 'windows' ? 'windows' : 'unix'}"]`);
+if (removeTab) { removeTab.classList.add('mine'); selectTab(document.getElementById('pcRemove'), removeTab.dataset.tab); }
 if (os === 'ios') selectTab(document.getElementById('phone'), 'iphone');
 if (os === 'android' || os === 'ios') {
   for (const p of document.querySelectorAll('#phoneNote [data-for]')) p.hidden = p.dataset.for !== os;

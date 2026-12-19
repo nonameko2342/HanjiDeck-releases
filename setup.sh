@@ -711,7 +711,7 @@ main() {
   fi
   info "Until Wi-Fi is on, HanjiDeck only listens on this computer. Every connection it makes: https://github.com/$repo/blob/main/manual/11-privacy.md"
   info 'Updates: HanjiDeck updates itself from Settings. Run setup again any time to repair it.'
-  info "Uninstall: curl -fsSL https://raw.githubusercontent.com/$repo/main/scripts/uninstall.sh | bash -s -- [--purge] [--apk]"
+  info "Uninstall: curl -fsSL https://raw.githubusercontent.com/$repo/main/scripts/uninstall.sh | bash"
 }
 
 main "$@"

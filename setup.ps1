@@ -733,7 +733,7 @@ function Install-HanjiDeck {
             'Updates: HanjiDeck updates itself from Settings. Run setup again any time to repair it.'
             "If something goes wrong: $($Site)#faq"
         )
-        $uninstall = "& ([scriptblock]::Create((irm https://raw.githubusercontent.com/$Repo/main/scripts/uninstall.ps1))) [-Purge] [-Apk]"
+        $uninstall = "irm https://raw.githubusercontent.com/$Repo/main/scripts/uninstall.ps1 | iex"
         Write-Info (Ko '7KeA7Jqw6riwOiB7MH0=' $uninstall) "Uninstall: $uninstall"
     } finally {
         Remove-Item $temp -Recurse -Force -ErrorAction SilentlyContinue

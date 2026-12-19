@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://github.com/nonameko2342/HanjiDeck-releases/releases/latest">최신 판 · Latest release</a> ·
   <a href="manual/README.md">설명서 · Manual</a> ·
+  <a href="https://nonameko2342.github.io/HanjiDeck-releases/#uninstall">지우기 · Uninstall</a> ·
   <a href="https://github.com/nonameko2342/HanjiDeck-reports/issues/new/choose">오류·건의 · Report</a>
 </p>
 
@@ -39,6 +40,22 @@ curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/mai
 
 </details>
 
+### 지우기
+
+PC에서 명령 한 줄이에요. 안드로이드든 아이폰이든 PC에서 하는 일은 같고, 지우기 전에 폰의 화면 설정과 Claude Code 연결을 원래대로 돌려요. 안드로이드는 폰을 USB로 연결해 두면 폰의 앱도 지울 수 있고, 아이폰은 홈 화면의 앱과 프로필을 직접 지워요 — [지우기 안내](https://nonameko2342.github.io/HanjiDeck-releases/#uninstall) · [설명서 10장](manual/10-uninstall.md).
+
+Windows — PowerShell (관리자 권한 없이)
+
+```powershell
+irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/scripts/uninstall.ps1 | iex
+```
+
+Mac · Linux — 터미널
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/scripts/uninstall.sh | bash
+```
+
 **사용 조건**: 개인 용도로만 무료로 쓸 수 있어요. 회사 업무·영업에 쓰거나 복제·배포·판매·수정·역설계하려면 먼저 허락을 받아야 해요. 전문은 [`LICENSE`](LICENSE), 함께 쓰는 오픈 소스는 [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt)에 있어요.
 
 이 저장소에는 설치 파일·설치 스크립트·설명서만 있어요. 소스 코드는 없어요.
@@ -67,6 +84,22 @@ curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/mai
 Downloads install only when their signature and checksums match.
 
 </details>
+
+### Uninstall
+
+One command on the PC, the same for Android and iPhone. Before the program goes, it puts back the phone's screen settings and the Claude Code connection. Connect an Android phone over USB and its app can be removed too; on an iPhone, delete the Home Screen icon and the profile yourself — [how to uninstall](https://nonameko2342.github.io/HanjiDeck-releases/#uninstall) · [manual chapter 10](manual/10-uninstall.md) (Korean).
+
+Windows — PowerShell (not as administrator)
+
+```powershell
+irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/scripts/uninstall.ps1 | iex
+```
+
+Mac · Linux — Terminal
+
+```sh
+curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/scripts/uninstall.sh | bash
+```
 
 **Terms of use**: free for personal use only. Using it for work or business, copying, distributing, selling, modifying or reverse engineering it needs permission first. Full text: [`LICENSE`](LICENSE); open-source components: [`THIRD-PARTY-NOTICES.txt`](THIRD-PARTY-NOTICES.txt).
 
