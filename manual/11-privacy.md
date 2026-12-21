@@ -31,7 +31,7 @@ HanjiDeck은 계정이 없고, 사용 기록을 모아 보내지 않아요.
 | 마이크 **준비하기**를 눌렀을 때 | GitHub | scrcpy-server 파일 |
 
 - 날씨는 연결 기기가 직접 받거나, 기기가 인터넷에 못 나가면 PC를 거쳐 받아요.
-- Discord는 이 PC의 Discord 앱과 PC 안에서 이야기하고, 로그인할 때만 discord.com과 연결해요.
+- Discord는 이 PC의 Discord 앱과 PC 안에서 이야기하고, 로그인할 때만 discord.com과 연결해요. Discord 위젯에서 즐겨찾기나 **사람이 있는 음성 채널만 표시**를 쓰면, 그 채널에 있는 사람의 이름과 프로필 그림도 연결 기기에 보여요.
 
 ## 설치할 때
 
