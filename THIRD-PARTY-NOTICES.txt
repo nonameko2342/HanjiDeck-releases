@@ -18,6 +18,14 @@ MIT License, Copyright (c) 2013-2025 Raffael Herrmann; Copyright (c) 2024-2025 S
 
 --------------------------------------------------------------------------------
 
+Halo Battery 1.18.0 (Windows build: how the batteries of some Razer headsets and keyboards, newer
+Logitech headsets, SteelSeries, Pulsar and MCHOSE devices are read)
+https://github.com/HeyOkay/HaloBattery
+MIT License, Copyright (c) 2026 Halo Battery contributors
+(the same MIT terms as below)
+
+--------------------------------------------------------------------------------
+
 NAudio 3.3.0 (Windows build)
 https://github.com/naudio/NAudio
 MIT License
