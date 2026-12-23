@@ -52,7 +52,7 @@ HanjiDeck 폴더 밖의 일을 하기 전에는 먼저 물어봐요.
 | `-Serial <id>` | `--serial <id>` | 기기가 여러 대일 때 쓸 기기 (`adb devices`에 나오는 이름) |
 | `-NoAutostart` | `--no-autostart` | PC를 켤 때 같이 켜지 않아요 |
 | `-NoStart` | `--no-start` | 설치만 하고 켜지 않아요 |
-| `-Version <x.y.z>` | `--version <x.y.z>` | 최신 대신 이 판을 설치해요 |
+| `-Version <x.y.z>` | `--version <x.y.z>` | 최신 대신 이 판을 설치해요. 최신보다 낮으면 자동 업데이트를 꺼요 — [과거 버전 페이지](https://nonameko2342.github.io/HanjiDeck-releases/versions/)에 버전마다 명령이 있어요 |
 | `-DryRun` | `--dry-run` | 내려받고 확인만 하고, 아무것도 바꾸지 않아요 |
 | `-AcceptTerms` | `--accept-terms` | 사용 조건에 동의한 것으로 하고 묻지 않아요 (무인 설치용 — 먼저 사용 조건을 읽어 주세요) |
 | `-Yes` | `--yes` | 모든 질문에 기본 답을 써요 (무인 설치용). 폰 종류는 안드로이드가 기본이에요. 사용 조건은 `-AcceptTerms`가 따로 있어야 해요 |

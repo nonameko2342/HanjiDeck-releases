@@ -422,8 +422,29 @@ select_phone() {
   done
 }
 
+auto_update_off() {
+  [ -f "$1" ] || return 1
+  (umask 077; awk '
+    { line[NR] = $0; if ($0 ~ /"updates"[ \t]*:/) any = 1; if (!at && $0 ~ /^  "updates"[ \t]*:[ \t]*[{]/) at = NR }
+    END {
+      if (at) {
+        for (i = at; i <= NR && !done; i++) {
+          if (sub(/"auto"[ \t]*:[ \t]*(true|false)/, "\"auto\": false", line[i])) done = 1
+          else if (line[i] ~ /[}]/) break
+        }
+        if (!done) done = sub(/[{]/, "{ \"auto\": false,", line[at])
+      } else if (!any) {
+        for (i = 1; i < NR && line[i] ~ /^[ \t\r]*$/;) i++
+        if (line[i] ~ /^[ \t]*[{]/) done = sub(/[{]/, "{ \"updates\": { \"auto\": false },", line[i])
+      }
+      if (!done) exit 1
+      for (i = 1; i <= NR; i++) print line[i]
+    }' "$1" >"$tmp/config.json") || return 1
+  cat "$tmp/config.json" >"$1"
+}
+
 install_phone_app() {
-  local apk="$1" device="$2" level out
+  local apk="$1" device="$2" older="$3" level out
   level="$("$adb" -s "$device" shell getprop ro.build.version.sdk 2>/dev/null | tr -d '\r[:space:]')"
   case "$level" in ''|*[!0-9]*) level=0 ;; esac
   if [ "$level" -gt 0 ] && [ "$level" -lt 21 ]; then
@@ -432,13 +453,29 @@ install_phone_app() {
   fi
   info "Installing $(basename "$apk") on $device (the phone may ask you to confirm) ..."
   out="$("$adb" -s "$device" install -r "$apk" 2>&1)" || true
+  case "$out" in *INSTALL_FAILED_VERSION_DOWNGRADE*)
+    if [ "$older" = 1 ]; then
+      info 'The phone has a newer HanjiDeck app, and Android does not let a lower version install over it.'
+      info 'After removing it, permissions given on the phone and Wi-Fi pairing have to be set up again.'
+    fi
+    if [ "$older" = 0 ] || ! ask 'Remove it and install this version?' n; then
+      ok 'The phone already has a newer HanjiDeck app; it was kept.'
+      return 0
+    fi
+    out="$("$adb" -s "$device" uninstall "$package" 2>&1)" || true
+    case "$out" in *Success*) ;; *)
+      caution "The app on the phone could not be removed, so it was left as it is: $(printf '%s' "$out" | tr '\n' ' ')"
+      return 1 ;;
+    esac
+    out="$("$adb" -s "$device" install -r "$apk" 2>&1)" || true
+    case "$out" in *Success*) ;; *) caution 'The app was removed from the phone, but this version is not installed yet. See below, then run setup again.' ;; esac ;;
+  esac
   case "$out" in
     *INSTALL_FAILED_UPDATE_INCOMPATIBLE*)
       caution 'The phone has a HanjiDeck app signed with a different key (for example one you built yourself).'
       caution 'It was left as it is, with its data. To switch to the release app, uninstall HanjiDeck on the phone'
       caution '(this deletes its settings) and run setup again.'
       return 1 ;;
-    *INSTALL_FAILED_VERSION_DOWNGRADE*) ok 'The phone already has a newer HanjiDeck app; it was kept.'; return 0 ;;
     *INSTALL_FAILED_USER_RESTRICTED*|*INSTALL_FAILED_ABORTED*)
       caution 'The phone refused the installation. Confirm it on the phone; Xiaomi / Redmi / POCO phones also need'
       caution '"Install via USB" in Developer options. Then run setup again.'
@@ -557,7 +594,19 @@ main() {
   ver="${tag#v}"
   printf '%s' "$ver" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || die "unexpected version '$tag'."
   base="https://github.com/$repo/releases/download/v$ver"
+  local latest="$ver" older=0
+  if [ -n "$version" ]; then latest="$(latest_version)" || latest=""; latest="${latest#v}"; fi
+  printf '%s' "$latest" | grep -Eq '^[0-9]+\.[0-9]+\.[0-9]+$' || latest=""
+  if [ -n "$latest" ] && ! version_ge "$ver" "$latest"; then older=1; fi
   ok "HanjiDeck $ver ($rid)"
+  if [ "$older" = 1 ]; then
+    caution "This is an older version (the latest is $latest). It is a stopgap until the new version is fixed, so"
+    caution 'unexpected problems may remain. Automatic updates are turned off, because they would bring the latest'
+    caution 'version right back.'
+  elif [ -z "$latest" ]; then
+    caution "Could not find out the latest version. If $ver is an older one, turn off \"Install new releases"
+    caution 'automatically" under Settings > Updates and info, or it changes to the latest.'
+  fi
 
   tmp="$(mktemp -d "${TMPDIR:-/tmp}/hanjideck-setup.XXXXXX")"
   trap 'rm -rf "$tmp"' EXIT
@@ -625,6 +674,7 @@ main() {
   if [ "$dry" = 1 ]; then
     step 'Dry run finished'
     info "Would stop the running agent and install HanjiDeck $ver to $app (settings stay)."
+    [ "$older" = 0 ] || info 'Would turn automatic updates off and keep a copy of the settings.'
     [ "$autostart" = 0 ] || info 'Would ask to start HanjiDeck at login.'
     [ "$phone" = 0 ] || info 'Would offer to install the app on a phone connected over USB.'
     info 'Nothing was changed.'
@@ -643,6 +693,15 @@ main() {
   fi
   rm -rf "$app.old"
   ok "HanjiDeck $ver installed"
+
+  local config auto_off=0 copy
+  if [ "$os" = osx ]; then config="$HOME/Library/Application Support/HanjiDeck/config.json"
+  else config="${XDG_CONFIG_HOME:-$HOME/.config}/HanjiDeck/config.json"; fi
+  if [ "$older" = 1 ] && [ -f "$config" ]; then
+    copy="$(dirname "$config")/config-before-$ver-$(date +%Y%m%d-%H%M%S).json"
+    if cp -p "$config" "$copy"; then ok "A copy of your settings: $copy"; else caution 'Your settings could not be copied.'; fi
+    if auto_update_off "$config"; then auto_off=1; fi
+  fi
 
   if [ "$autostart" = 1 ]; then
     step 'Start at login'
@@ -668,7 +727,7 @@ main() {
           caution "Phone app skipped: the download failed ($base/HanjiDeck-$ver.apk)."
         elif ! check_sum "$apk" "$sums"; then
           caution 'Phone app skipped: the APK could not be verified.'
-        elif install_phone_app "$apk" "$device"; then
+        elif install_phone_app "$apk" "$device" "$older"; then
           phone_done=1
         fi
       fi
@@ -687,12 +746,21 @@ main() {
       if local_up; then up=1; break; fi
       i=$((i + 1))
     done
+    if [ "$up" = 1 ] && [ "$older" = 1 ] && [ "$auto_off" = 0 ] && auto_update_off "$config"; then auto_off=1; fi
     if [ "$up" = 1 ]; then
       ok "HanjiDeck is running: open its settings from the menu bar / tray icon, or start HanjiDeck again"
       if [ "$os" = osx ] || [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then ("$app/HanjiDeck" >/dev/null 2>&1 &) || true; fi
     else
       caution "The agent did not answer. Its log: $(dirname "$app")/agent.log"
     fi
+  fi
+
+  if [ "$older" = 1 ] && [ "$auto_off" = 1 ]; then
+    ok 'Automatic updates are off. To return to the new version, press Update at the top of the settings window,'
+    info '    then turn "Install new releases automatically" back on under Settings > Updates and info.'
+  elif [ "$older" = 1 ]; then
+    caution 'Automatic updates could not be turned off: HanjiDeck may change to the latest version soon after it starts.'
+    caution 'To stay on this version, turn off "Install new releases automatically" under Settings > Updates and info.'
   fi
 
   step 'Good to know'
@@ -710,7 +778,8 @@ main() {
     info "Connecting an iPhone, step by step (Korean): https://github.com/$repo/blob/main/manual/04-connections.md"
   fi
   info "Until Wi-Fi is on, HanjiDeck only listens on this computer. Every connection it makes: https://github.com/$repo/blob/main/manual/11-privacy.md"
-  info 'Updates: HanjiDeck updates itself from Settings. Run setup again any time to repair it.'
+  if [ "$older" = 1 ]; then info 'To repair it, run setup again with the same version. Without a version it installs the latest.'
+  else info 'Updates: HanjiDeck updates itself from Settings. Run setup again any time to repair it.'; fi
   info "Uninstall: curl -fsSL https://raw.githubusercontent.com/$repo/main/scripts/uninstall.sh | bash"
 }
 

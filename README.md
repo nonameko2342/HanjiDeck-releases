@@ -9,6 +9,7 @@
 <p align="center">
   <a href="https://github.com/nonameko2342/HanjiDeck-releases/releases/latest">최신 판 · Latest release</a> ·
   <a href="manual/README.md">설명서 · Manual</a> ·
+  <a href="https://nonameko2342.github.io/HanjiDeck-releases/versions/">과거 버전 · Older versions</a> ·
   <a href="https://nonameko2342.github.io/HanjiDeck-releases/#uninstall">지우기 · Uninstall</a> ·
   <a href="https://github.com/nonameko2342/HanjiDeck-reports/issues/new/choose">오류·건의 · Report</a>
 </p>

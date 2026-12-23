@@ -20,6 +20,7 @@ HanjiDeck은 계정이 없고, 사용 기록을 모아 보내지 않아요.
 | 언제 | 어디와 | 무엇을 |
 |---|---|---|
 | 업데이트 확인 (6시간마다) | GitHub | 새 버전이 있는지, 받을 파일 |
+| 공지만 새로 받기를 켰을 때, 과거 버전으로 돌아갈 때 | GitHub | 새 공지 글, 버전 목록과 고른 버전의 파일 |
 | 날씨·대기질 위젯이 페이지에 있을 때 | Open-Meteo | 정해 둔 지역의 날씨 |
 | 가사 위젯에서 가사 찾기를 켰을 때 | LRCLIB | 지금 나오는 곡의 가사 (곡 제목·가수·앨범·길이를 보내요). 위젯의 돋보기로 직접 찾으면 적은 말도 보내요 |
 | 게임 목록 위젯이 Steam 밖의 게임 표지를 찾을 때 | Steam 상점 | 게임 이름으로 찾은 표지 그림 |
@@ -40,7 +41,8 @@ HanjiDeck은 계정이 없고, 사용 기록을 모아 보내지 않아요.
 ## 이 PC에 남는 것
 
 - 설정: Windows는 `%APPDATA%\HanjiDeck`
-- 프로그램·로그: Windows는 `%LOCALAPPDATA%\HanjiDeck`
+- 과거 버전으로 돌아가기 전의 설정: 설정 폴더의 `config-버전.json`, 설치 명령으로 돌아갔으면 `config-before-버전-날짜.json`
+- 프로그램·로그·받아 둔 공지: Windows는 `%LOCALAPPDATA%\HanjiDeck`
 - 직접 고른 가사와 가사 시간: 설정 폴더의 `lyrics-choices.json` (가사 번호와 초만 — 가사와 곡 이름은 남기지 않아요)
 - 연결에 쓰는 키: `%USERPROFILE%\.hanjideck-keys` (아이폰 웹 앱을 켜면 도장 `webapp-ca.pfx`와 웹 앱 인증서 `webapp-cert.pfx`도 여기에)
 

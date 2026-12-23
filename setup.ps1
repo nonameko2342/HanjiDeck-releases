@@ -365,7 +365,25 @@ function Get-UsbInstallPolicy([string]$Agent, [string]$OutputPath) {
     [pscustomobject]@{ Ignored = @(); AgentBlocked = $false }
 }
 
-function Install-PhoneApp([string]$Adb, [string]$Apk, [string]$Device) {
+function Set-AutoUpdateOff([string]$Path) {
+    try {
+        $text = [IO.File]::ReadAllText($Path)
+        $found = [regex]::Match($text, '(?m)^  "updates"\s*:\s*\{[^{}]*\}')
+        if ($found.Success) {
+            $auto = [regex]'("auto"\s*:\s*)(true|false)\b'
+            $off = if ($auto.IsMatch($found.Value)) { $auto.Replace($found.Value, '${1}false', 1) } else { ([regex]'\{').Replace($found.Value, '{ "auto": false,', 1) }
+            $new = $text.Remove($found.Index, $found.Length).Insert($found.Index, $off)
+        } elseif ($text -notmatch '"updates"\s*:' -and $text -match '\A\s*\{') {
+            $new = ([regex]'\{').Replace($text, '{ "updates": { "auto": false },', 1)
+        } else { return $false }
+        for ($attempt = 1; $new -cne $text; $attempt++) {
+            try { [IO.File]::WriteAllText($Path, $new); break } catch { if ($attempt -ge 5) { throw }; Start-Sleep -Milliseconds 200 }
+        }
+        $true
+    } catch { $false }
+}
+
+function Install-PhoneApp([string]$Adb, [string]$Apk, [string]$Device, [switch]$Older) {
     $sdkLevel = 0
     [void][int]::TryParse(("$((Invoke-Native $Adb @('-s', $Device, 'shell', 'getprop', 'ro.build.version.sdk')).Output)").Trim(), [ref]$sdkLevel)
     if ($sdkLevel -gt 0 -and $sdkLevel -lt 21) {
@@ -376,6 +394,24 @@ function Install-PhoneApp([string]$Adb, [string]$Apk, [string]$Device) {
     Write-Info (Ko 'ezF97JeQIHswfSDshKTsuZjtlZjripQg7KSRIC4uLiAo7Y+w7J20IO2ZleyduOydhCDrrLzsnYQg7IiYIOyeiOyWtOyalCk=' $apkName $Device) "Installing $apkName on $Device (the phone may ask you to confirm) ..."
     $result = Invoke-Native $Adb @('-s', $Device, 'install', '-r', $Apk)
     $text = $result.Output -join ' '
+    $removed = $false
+    if ($text -match 'INSTALL_FAILED_VERSION_DOWNGRADE') {
+        if (-not $Older -or -not (Read-YesNo (Ko '7Y+w7JeQIOuNlCDsg4ggSGFuamlEZWNrIOyVseydtCDsnojslrTsmpQuIOyViOuTnOuhnOydtOuTnOuKlCDrgq7snYAg67KE7KCE7J2EIOuNruyWtCDshKTsuZjtlZjsp4Ag66q77ZWY6rKMIOunieyVhOyalC4g7KeA7Jqw6rOgIOydtCDrsoTsoITsnLzroZwg64uk7IucIOyEpOy5mO2VoOq5jOyalD8g7Y+w7JeQ7IScIOykgCDqtoztlZzqs7wgV2ktRmkg7Y6Y7Ja066eB7J2AIOuLpOyLnCDtlbTslbwg7ZW07JqULg==') 'The phone has a newer HanjiDeck app, and Android does not let a lower version install over it. Remove it and install this version? Permissions given on the phone and Wi-Fi pairing have to be set up again.' $false)) {
+            Write-Ok (Ko '7Y+w7JeQIOuNlCDsg4ggSGFuamlEZWNrIOyVseydtCDsnojslrTshJwg6re464yA66GcIOuRkOyXiOyWtOyalC4=') 'The phone already has a newer HanjiDeck app; it was kept.'
+            return $true
+        }
+        $said = (Invoke-Native $Adb @('-s', $Device, 'uninstall', $Package)).Output -join ' '
+        if ($said -notmatch 'Success') {
+            Write-Caution (Ko '7Y+w7J2YIOyVseydhCDsp4DsmrDsp4Ag66q77ZW07IScIOq3uOuMgOuhnCDrkZDsl4jslrTsmpQ6IHswfQ==' $said) "The app on the phone could not be removed, so it was left as it is: $said"
+            return $false
+        }
+        $removed = $true
+        $result = Invoke-Native $Adb @('-s', $Device, 'install', '-r', $Apk)
+        $text = $result.Output -join ' '
+    }
+    if ($removed -and ($result.Code -ne 0 -or $text -notmatch 'Success')) {
+        Write-Caution (Ko '7Y+w7J2YIEhhbmppRGVjayDslbHsnYQg7KeA7Jug7KeA66eMIOydtCDrsoTsoITsnYQg7JWE7KeBIOyEpOy5mO2VmOyngCDrqrvtlojslrTsmpQuIOyVhOuemCDslYjrgrTrpbwg67O06rOgIOyEpOy5mCDsiqTtgazrpr3tirjrpbwg64uk7IucIOyLpO2Wie2VtCDso7zshLjsmpQu') 'The app was removed from the phone, but this version is not installed yet. See below, then run setup again.'
+    }
     if ($text -match 'INSTALL_FAILED_UPDATE_INCOMPATIBLE') {
         Write-Caution @(
             (Ko '7Y+w7JeQIOuLpOuluCDtgqTroZwg7ISc66qF65CcIEhhbmppRGVjayDslbHsnbQg7J6I7Ja07JqUICjsmIg6IOyngeygkSDruYzrk5ztlZwg7JWxKS4=')
@@ -388,7 +424,6 @@ function Install-PhoneApp([string]$Adb, [string]$Apk, [string]$Device) {
         )
         return $false
     }
-    if ($text -match 'INSTALL_FAILED_VERSION_DOWNGRADE') { Write-Ok (Ko '7Y+w7JeQIOuNlCDsg4ggSGFuamlEZWNrIOyVseydtCDsnojslrTshJwg6re464yA66GcIOuRkOyXiOyWtOyalC4=') 'The phone already has a newer HanjiDeck app; it was kept.'; return $true }
     if ($text -match 'INSTALL_FAILED_USER_RESTRICTED|INSTALL_FAILED_ABORTED') {
         Write-Caution @(
             (Ko '7Y+w7J20IOyEpOy5mOulvCDqsbDrtoDtlojslrTsmpQuIO2PsOyXkOyEnCDtmZXsnbjtlbQg7KO87IS47JqULiDsg6TsmKTrr7jCt+ugiOuTnOuvuMK3UE9DT+uKlCDqsJzrsJzsnpAg7Ji17IWY7J2Y')
@@ -461,9 +496,23 @@ function Install-HanjiDeck {
     $ver = $tag.Trim().TrimStart('v')
     if ($ver -notmatch '^\d+\.\d+\.\d+$') { Stop-Setup (Ko '7JWMIOyImCDsl4bripQg7YyQIOuyiO2YuOyYiOyalDogezB9' $tag) "Unexpected version '$tag'." }
     $base = "https://github.com/$Repo/releases/download/v$ver"
+    $latest = if ($Version) { try { (Get-LatestVersion).Trim().TrimStart('v') } catch { '' } } else { $ver }
+    $older = $latest -match '^\d+\.\d+\.\d+$' -and [version]$ver -lt [version]$latest
     if ($installed -eq $ver) { Write-Ok (Ko 'SGFuamlEZWNrIHswfSAo7J2066+4IOyEpOy5mOuPvCDsnojslrTsmpQuIOuLpOyLnCDshKTsuZjtlZjqs6AsIOyEpOygleydgCDrgqjslYTsmpQp' $ver) "HanjiDeck $ver (already installed; it will be reinstalled, settings stay)" }
+    elseif ($installed -and $older) { Write-Ok (Ko 'SGFuamlEZWNrIHswfSAoezF97JeQ7IScIOqzvOqxsCDrsoTsoITsnLzroZwsIOyEpOygleydgCDrgqjslYTsmpQp' $ver $installed) "HanjiDeck $ver (going back from $installed; settings stay)" }
     elseif ($installed) { Write-Ok (Ko 'SGFuamlEZWNrIHswfSAoezF97JeQ7IScIOyXheuNsOydtO2KuCwg7ISk7KCV7J2AIOuCqOyVhOyalCk=' $ver $installed) "HanjiDeck $ver (updating from $installed; settings stay)" }
     else { Write-Ok "HanjiDeck $ver" }
+    if ($older) {
+        Write-Caution @(
+            (Ko '6rO86rGwIOuyhOyghOydtOyXkOyalCAo7LWc7IugIOuyhOyghOydgCB7MH0pLiDsg4gg67KE7KCE7J20IOqzoOyzkOyniCDrlYzquYzsp4Ag7JOw64qUIOyehOyLnCDsobDsuZjrnbzshJwsIOyYiOyDge2VmOyngCDrqrvtlZwg66y47KCc6rCAIOuCqOyVhCDsnojsnYQg7IiYIOyeiOyWtOyalC4=' $latest)
+            (Ko '7J6Q64+ZIOyXheuNsOydtO2KuOulvCDqurzsmpQuIOy8nCDrkZDrqbQg67CU66GcIOy1nOyLoCDrsoTsoITsnLzroZwg64uk7IucIOuwlOuAjOq4sCDrlYzrrLjsnbTsl5DsmpQu')
+        ) @(
+            "This is an older version (the latest is $latest). It is a stopgap until the new version is fixed, so unexpected problems may remain."
+            'Automatic updates are turned off, because they would bring the latest version right back.'
+        )
+    } elseif ($Version -and -not $latest) {
+        Write-Caution (Ko '7LWc7IugIOuyhOyghOydhCDtmZXsnbjtlZjsp4Ag66q77ZaI7Ja07JqULiB7MH3snbQg6rO86rGwIOuyhOyghOydtOuptCDshKTsoJUg7LC9IOKAuiDshLjrtoAg7ISk7KCVIOKAuiDsl4XrjbDsnbTtirgg67CPIOygleuztOyXkOyEnCDigJjsg4gg67KE7KCEIOyekOuPmSDshKTsuZjigJnrpbwg6rq8IOyjvOyEuOyalC4g7LycIOuRkOuptCDstZzsi6Ag67KE7KCE7Jy866GcIOuwlOuAjOyWtOyalC4=' $ver) "Could not find out the latest version. If $ver is an older one, turn off `"Install new releases automatically`" under Settings > Updates and info, or it changes to the latest."
+    }
 
     $temp = Join-Path ([IO.Path]::GetTempPath()) ('hanjideck-setup-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
     New-Item -ItemType Directory -Force $temp | Out-Null
@@ -536,6 +585,7 @@ function Install-HanjiDeck {
             Write-Info (Ko '7Iuc7J6RIOuplOuJtOyXkCBIYW5qaURlY2sg67CU66GcIOqwgOq4sOulvCDrhKPsnYQg6rGw7JiI7JqULg==') 'Would add a HanjiDeck shortcut to the Start Menu.'
             if (-not $NoAutostart) { Write-Info (Ko 'V2luZG93c+yZgCDtlajqu5gg7Iuc7J6R7ZWg7KeAIOusvOydhCDqsbDsmIjsmpQu') 'Would ask to start HanjiDeck with Windows.' }
             if ($android -and -not $NoPhone) { Write-Info (Ko 'VVNC66GcIOyXsOqysO2VnCDtj7Dsl5Ag7JWx7J2EIOyEpOy5mO2VoOyngCDrrLzsnYQg6rGw7JiI7JqULg==') 'Would offer to install the app on a phone connected over USB.' }
+            if ($older) { Write-Info (Ko '7J6Q64+ZIOyXheuNsOydtO2KuOulvCDrgYTqs6AsIOyngOq4iCDshKTsoJXsnYQg7ZWcIOuyjCDrs7TqtIDtlaAg6rGw7JiI7JqULg==') 'Would turn automatic updates off and keep a copy of the settings.' }
             Write-Info (Ko '7JWE66y06rKD64+EIOuwlOq+uOyngCDslYrslZjslrTsmpQu') 'Nothing was changed.'
             return
         }
@@ -560,6 +610,15 @@ function Install-HanjiDeck {
         }
         Remove-Item $old -Recurse -Force -ErrorAction SilentlyContinue
         Write-Ok (Ko 'SGFuamlEZWNrIHswfSDshKTsuZjtlaguIOyEpOygleydgCB7MX3sl5Ag7J6I7Ja07JqU' $ver "$env:APPDATA\HanjiDeck") "HanjiDeck $ver installed; settings are in $env:APPDATA\HanjiDeck"
+
+        $config = Join-Path $env:APPDATA 'HanjiDeck\config.json'
+        $autoOff = $false
+        if ($older -and (Test-Path -LiteralPath $config)) {
+            $copy = Join-Path (Split-Path $config) "config-before-$ver-$(Get-Date -Format 'yyyyMMdd-HHmmss').json"
+            try { Copy-Item -LiteralPath $config -Destination $copy -ErrorAction Stop; Write-Ok (Ko '7KeA6riIIOyEpOygleydhCDtlZwg67KMIOuztOq0gO2WiOyWtOyalDogezB9' $copy) "A copy of your settings: $copy" }
+            catch { $why = $_.Exception.Message; Write-Caution (Ko '7KeA6riIIOyEpOygleydhCDrs7TqtIDtlZjsp4Ag66q77ZaI7Ja07JqUOiB7MH0=' $why) "Your settings could not be copied: $why" }
+            $autoOff = Set-AutoUpdateOff $config
+        }
 
         $programs = [Environment]::GetFolderPath('Programs')
         if ($programs -and (Test-Path $programs)) {
@@ -627,7 +686,7 @@ function Install-HanjiDeck {
                         $apk = Join-Path $temp "HanjiDeck-$ver.apk"
                         Get-Download "$base/HanjiDeck-$ver.apk" $apk
                         Assert-Checksum $apk $sums
-                        $phoneDone = Install-PhoneApp $adb $apk $device
+                        $phoneDone = Install-PhoneApp $adb $apk $device -Older:$older
                     } catch {
                         $ko, $en = Split-Problem $_.Exception.Message
                         Write-Caution (Ko '7Y+wIOyVseydhCDqsbTrhIjrm7Dsl4jslrTsmpQ6IHswfQ==' $ko) "Phone app skipped: $en"
@@ -675,6 +734,7 @@ function Install-HanjiDeck {
                 Start-Sleep -Milliseconds 700
                 try { Invoke-RestMethod -UseBasicParsing "$SettingsUrl/api/alive" -TimeoutSec 2 | Out-Null; $up = $true } catch { }
             }
+            if ($up -and $older -and -not $autoOff) { $autoOff = Set-AutoUpdateOff $config }
             if ($up) {
                 Write-Ok (Ko 'SGFuamlEZWNr7J20IOy8nOyhjOyWtOyalC4g7ISk7KCV7J2AIOyVjOumvCDsmIHsl60g7JWE7J207L2Y7JeQ7IScIOyXtOyWtOyalA==') 'HanjiDeck is running: open its settings from the tray icon'
                 try { Start-Process $exe -WorkingDirectory $app } catch { }
@@ -693,6 +753,26 @@ function Install-HanjiDeck {
                 if ($smartAppControl -eq 1) {
                     Write-Caution (Ko '7Iqk66eI7Yq4IOyVsSDsu6jtirjroaTsnbQg66eJ7JWY7J2EIOyImCDsnojslrTsmpQuIFdpbmRvd3Mg67O07JWIIOKAuiDslbEg67CPIOu4jOudvOyasOyggCDsu6jtirjroaTqs7wg7JyEIOqyveqzoOulvCDrtJAg7KO87IS47JqULg==') 'Smart App Control may have blocked it: see Windows Security > App & browser control, and the warning above.'
                 }
+            }
+        }
+
+        if ($older) {
+            if ($autoOff) {
+                Write-Ok @(
+                    (Ko '7J6Q64+ZIOyXheuNsOydtO2KuOulvCDqu5DslrTsmpQu')
+                    (Ko '7IOIIOuyhOyghOycvOuhnCDsmKwg65WM64qUIOyEpOyglSDssL0g66eoIOychOydmCDsl4XrjbDsnbTtirgg67KE7Yq87J2EIOuIhOultOqzoCwg7IS467aAIOyEpOyglSDigLog7JeF642w7J207Yq4IOuwjyDsoJXrs7Tsl5DshJwg4oCY7IOIIOuyhOyghCDsnpDrj5kg7ISk7LmY4oCZ64+EIOuLpOyLnCDsvJwg7KO87IS47JqULg==')
+                ) @(
+                    'Automatic updates are off.'
+                    'To return to the new version, press Update at the top of the settings window, then turn "Install new releases automatically" back on under Settings > Updates and info.'
+                )
+            } else {
+                Write-Caution @(
+                    (Ko '7J6Q64+ZIOyXheuNsOydtO2KuOulvCDrgYTsp4Ag66q77ZaI7Ja07JqULiBIYW5qaURlY2vsnYQg7Lyc66m0IOqzpyDstZzsi6Ag67KE7KCE7Jy866GcIOuwlOuAlCDsiJgg7J6I7Ja07JqULg==')
+                    (Ko '7J20IOuyhOyghOydhCDqs4Tsho0g7JOw66Ck66m0IOyEpOyglSDssL0g4oC6IOyEuOu2gCDshKTsoJUg4oC6IOyXheuNsOydtO2KuCDrsI8g7KCV67O07JeQ7IScIOKAmOyDiCDrsoTsoIQg7J6Q64+ZIOyEpOy5mOKAmeulvCDqurwg7KO87IS47JqULg==')
+                ) @(
+                    'Automatic updates could not be turned off: HanjiDeck may change to the latest version soon after it starts.'
+                    'To stay on this version, turn off "Install new releases automatically" under Settings > Updates and info.'
+                )
             }
         }
 
@@ -725,12 +805,12 @@ function Install-HanjiDeck {
         Write-Info @(
             (Ko 'V2ktRmkg7Jew6rKw7J2064KYIOyVhOydtO2PsCDsm7kg7JWx7J2EIOy8nOuptCBXaW5kb3dz6rCAIOuwqe2ZlOuyvSDtl4jsmqnsnYQg66y87Ja07JqULiDqsJzsnbgg64Sk7Yq47JuM7YGs66eMIO2XiOyaqe2VtCDso7zshLjsmpQu')
             (Ko '6re4IOyghOyXkOuKlCBIYW5qaURlY2vsnbQg7J20IFBDIOyViOyXkOyEnOunjCDsl7DqsrDsnYQg67Cb7JWE7JqULiDrsJTquaXqs7wg7KO86rOg67Cb64qUIOuqqOuToCDsl7DqsrA6IHswfQ==' "https://github.com/$Repo/blob/main/manual/11-privacy.md")
-            (Ko '7JeF642w7J207Yq4OiBIYW5qaURlY2vsnYAg7ISk7KCV7JeQ7IScIOyKpOyKpOuhnCDsl4XrjbDsnbTtirjtlbTsmpQuIOyEpOy5mOulvCDqs6DsuZjroKTrqbQg7Ja47KCc65OgIOyEpOy5mCDsiqTtgazrpr3tirjrpbwg64uk7IucIOyLpO2Wie2VtOyalC4=')
+            $(if ($older) { (Ko '7ISk7LmY66W8IOqzoOy5mOugpOuptCDqsJnsnYAg67KE7KCE7J2EIOu2meyXrCDshKTsuZgg7Iqk7YGs66a97Yq466W8IOuLpOyLnCDsi6TtlontlbTsmpQuIOuyhOyghOydhCDrtpnsnbTsp4Ag7JWK7Jy866m0IOy1nOyLoCDrsoTsoITsnbQg7ISk7LmY64+87JqULg==') } else { (Ko '7JeF642w7J207Yq4OiBIYW5qaURlY2vsnYAg7ISk7KCV7JeQ7IScIOyKpOyKpOuhnCDsl4XrjbDsnbTtirjtlbTsmpQuIOyEpOy5mOulvCDqs6DsuZjroKTrqbQg7Ja47KCc65OgIOyEpOy5mCDsiqTtgazrpr3tirjrpbwg64uk7IucIOyLpO2Wie2VtOyalC4=') })
             (Ko '66y47KCc6rCAIOyDneq4sOuptDogezB9' "$($Site)#faq")
         ) @(
             'When you turn Wi-Fi or the iPhone web app on, Windows asks to let HanjiDeck through the firewall: allow Private networks only.'
             "Until then HanjiDeck only listens on this computer. Every connection it makes: https://github.com/$Repo/blob/main/manual/11-privacy.md"
-            'Updates: HanjiDeck updates itself from Settings. Run setup again any time to repair it.'
+            $(if ($older) { 'To repair it, run setup again with the same version. Without a version it installs the latest.' } else { 'Updates: HanjiDeck updates itself from Settings. Run setup again any time to repair it.' })
             "If something goes wrong: $($Site)#faq"
         )
         $uninstall = "irm https://raw.githubusercontent.com/$Repo/main/scripts/uninstall.ps1 | iex"

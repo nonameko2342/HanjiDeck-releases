@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HanjiDeck — 과거 버전 · Older versions</title>
+<meta name="description" content="HanjiDeck의 과거 버전을 골라 설치해요. Pick an older version of HanjiDeck and install it.">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../fonts/gowun-batang/fonts.css">
+<style>
+:root {
+  --bg: #efece6; --panel: #f8f6f1; --panel-2: #e8e3da; --line: #d6cfc2; --text: #1f1c18; --muted: #696157;
+  --accent: #a3302a; --accent-ink: #fff8f0;
+  --font-display: 'Gowun Batang', 'Batang', '바탕', serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 32px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #17150f; --panel: #1f1c16; --panel-2: #29241d; --line: #3a342a; --text: #ede7dc; --muted: #a69d8f;
+    --accent: #e0675a; --accent-ink: #17150f; color-scheme: dark; }
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 15px/1.65 "Segoe UI", "Malgun Gothic", system-ui, -apple-system, sans-serif; min-height: 100vh; }
+a { color: var(--accent); }
+.wrap { max-width: 980px; margin: 0 auto; padding: var(--space-5) var(--space-3) var(--space-5); }
+header { display: flex; align-items: center; gap: var(--space-3); }
+header img { width: 40px; height: 40px; border-radius: 9px; }
+header h1 { font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+.ver { color: var(--muted); font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 1px var(--space-2); }
+.langs { margin-left: auto; display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.langs button { font: inherit; font-size: 13px; color: var(--muted); background: var(--panel); border: 0; padding: var(--space-2) var(--space-3); cursor: pointer; }
+.langs button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); }
+html[data-lang="ko"] [lang="en"], html[data-lang="en"] [lang="ko"] { display: none !important; }
+
+.hero { margin: var(--space-5) 0 var(--space-5); }
+.hero h2 { font-family: var(--font-display); font-size: clamp(26px, 4.4vw, 38px); line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
+.hero h2 em { font-style: normal; color: var(--accent); }
+.hero p { color: var(--muted); font-size: 16px; max-width: 640px; margin-top: var(--space-3); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.btn { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 11px; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); color: var(--text); background: var(--panel); }
+.btn.primary { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
+.btn:hover { border-color: var(--accent); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-3); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: var(--space-3) var(--space-3); }
+.card h3 { font-size: 16px; margin-bottom: var(--space-1); }
+.card p { color: var(--muted); font-size: 14px; }
+section { margin-top: var(--space-5); }
+section > h2 { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin-bottom: var(--space-3); }
+.cmd { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-2) 0 var(--space-2); background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); }
+.cmd code { flex: 1; min-width: 0; overflow-wrap: anywhere; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+.cmd.prompt { align-items: flex-start; }
+.cmd.prompt code { white-space: pre-wrap; font-size: 12.5px; }
+.cmd button { flex: none; font: inherit; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: var(--space-1) var(--space-2); cursor: pointer; }
+.note { color: var(--muted); font-size: 14px; }
+.terms, .notice { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; padding: var(--space-3) var(--space-3); margin-bottom: var(--space-3); }
+.terms p, .notice p { font-size: 14px; margin: 0; color: var(--text); }
+.notice { margin: var(--space-4) 0 0; max-width: 640px; }
+.agree { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); font-weight: 600; cursor: pointer; }
+.agree input { width: 18px; height: 18px; accent-color: var(--accent); }
+.terms.flash { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+footer { margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+footer p + p { margin-top: var(--space-2); }
+
+.lead { font-size: 15px; margin: var(--space-1) 0 var(--space-2); }
+.lead b { color: var(--accent); }
+.part { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+#uninstall .part { margin-top: var(--space-3); padding-top: 0; border-top: 0; }
+#uninstall .box ol { margin: var(--space-2) 0; padding-left: var(--space-4); font-size: 14.5px; }
+.part > h3 { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+.num { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 14px/1 "Segoe UI", system-ui, sans-serif; }
+.part > p { margin-top: var(--space-2); color: var(--muted); font-size: 14.5px; }
+.tabs { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: var(--space-3) 0 var(--space-1); }
+.tabs button { font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); background: var(--panel); border: 0; padding: var(--space-2) var(--space-3); cursor: pointer; }
+.tabs button + button { border-left: 1px solid var(--line); }
+.tabs button[aria-selected="true"] { color: var(--accent-ink); background: var(--accent); }
+.here { margin-left: var(--space-2); font-size: 11.5px; font-weight: 600; border: 1px solid currentColor; border-radius: 999px; padding: 0 var(--space-2); }
+.tabs button:not(.mine) .here { display: none; }
+.step { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-3) var(--space-5); align-items: center; padding: var(--space-3) 0; }
+.step + .step { border-top: 1px dashed var(--line); }
+.step.solo { grid-template-columns: 1fr; }
+.step h4 { font-size: 16.5px; margin-bottom: var(--space-2); }
+.step h4 .n { color: var(--accent); margin-right: var(--space-2); }
+.step p, .step li { font-size: 14.5px; }
+.step p + p, .step p + ul, .step ul + p, .step p + ol, .step ol + p, .step ol + ol { margin-top: var(--space-2); }
+.step ul { padding-left: var(--space-3); }
+.step ol { padding-left: var(--space-4); }
+.step li + li { margin-top: var(--space-1); }
+.step .shot { justify-self: center; }
+.warn { color: var(--accent); font-weight: 600; }
+kbd { font: 600 12px/1.4 ui-monospace, Consolas, monospace; background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 var(--space-1); white-space: nowrap; }
+.film { display: flex; gap: var(--space-3); overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-3) 2px var(--space-2); }
+.film figure { flex: none; width: 196px; scroll-snap-align: start; }
+.film figcaption { font-size: 13.5px; margin-top: var(--space-2); }
+.film figcaption span > b:first-child { color: var(--accent); margin-right: 2px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: var(--space-3) var(--space-3); margin-top: var(--space-3); }
+.box h4 { font-size: 16px; margin-bottom: var(--space-1); }
+.box > p { font-size: 14.5px; }
+details.more { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; margin-top: var(--space-3); }
+details.more > summary { cursor: pointer; padding: var(--space-3) var(--space-3); font-weight: 700; font-size: 15.5px; }
+details.more[open] > summary { border-bottom: 1px dashed var(--line); }
+details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
+@media (max-width: 760px) {
+  .step { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) { .wrap { padding-top: var(--space-4); } header h1 { font-size: 22px; } .ver { display: none; } }
+#afterAgree > p.note { margin-top: var(--space-3); }
+</style>
+<style>
+header a { color: inherit; text-decoration: none; }
+header a:has(img) { line-height: 0; }
+.box + .terms { margin-top: var(--space-3); }
+.cmd code span { white-space: nowrap; }
+.box ul { padding-left: var(--space-3); font-size: 14.5px; }
+.box li + li { margin-top: var(--space-2); }
+#pcOlder { margin-bottom: var(--space-4); }
+#pcOlder > h2 { font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+.ver-row > summary { display: flex; align-items: baseline; gap: var(--space-3); }
+.ver-row > summary::before { content: '▸'; color: var(--muted); }
+.ver-row[open] > summary::before { content: '▾'; }
+.ver-row > summary::-webkit-details-marker { display: none; }
+.ver-row b, .ver-row time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ver-row .what { flex: 1; min-width: 0; font-weight: 400; font-size: 14.5px; }
+.ver-row time { color: var(--muted); font-weight: 400; font-size: 13px; }
+.ver-row h4 { font-size: 15px; margin-top: var(--space-3); }
+details.ver-row > .inner { padding-bottom: var(--space-3); }
+.ver-row .actions { margin-top: var(--space-2); }
+@media (max-width: 560px) { .ver-row > summary { flex-wrap: wrap; row-gap: 0; } .ver-row .what { order: 1; flex-basis: 100%; padding-left: var(--space-4); } .ver-row time { margin-left: auto; } }
+</style>
+<noscript><style>#needAgree, .agree, .langs, .cmd button { display: none; } #afterAgree[hidden], [role="tabpanel"][hidden] { display: block !important; } .tabs { display: none; }</style></noscript>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../"><img src="../logo.svg" alt="HanjiDeck"></a>
+    <h1><a href="../">HanjiDeck</a></h1>
+    <div class="langs" role="group" aria-label="언어 · Language">
+      <button type="button" data-set-lang="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <section>
+    <h2><span lang="ko">과거 버전</span><span lang="en">Older versions</span></h2>
+    <p class="lead" lang="ko">새 버전에서 문제가 생겼을 때, 전에 쓰던 버전을 골라 설치하는 곳이에요. 처음 설치한다면 <a href="../#install">최신 버전(1.17.0)</a>을 설치해 주세요.</p>
+    <p class="lead" lang="en">If a new version gives you trouble, pick one you used before and install it here. Installing for the first time? Get the <a href="../#install">latest version (1.17.0)</a>.</p>
+    <div class="terms">
+      <p lang="ko">새 버전이 고쳐질 때까지 쓰는 <b>임시 조치</b>라서, 예상하지 못한 문제가 남아 있을 수 있어요. 고친 버전이 나오면 다시 올라와 주세요.</p>
+      <p lang="en">This is a <b>stopgap</b> until the new version is fixed, so unexpected problems may remain. Please come back up once a fixed version is out.</p>
+    </div>
+    <div class="box">
+      <h4><span lang="ko">HanjiDeck이 켜진다면 설정 창이 더 쉬워요</span><span lang="en">If HanjiDeck still starts, its settings window is easier</span></h4>
+      <p lang="ko">세부 설정 › 업데이트 및 정보 › <b>과거 버전으로 돌아가기</b>에서 버전을 골라 누르면 돼요. 그 메뉴가 없거나 HanjiDeck이 켜지지 않으면 아래에서 설치해요.</p>
+      <p lang="en">Pick a version under All settings › Updates and info › <b>Go back to an older version</b>. If that is not there, or HanjiDeck does not start, install it from here.</p>
+    </div>
+    <div class="terms" id="terms">
+      <p lang="ko"><b>사용 조건</b> — HanjiDeck은 <b>개인 용도로만</b> 무료로 쓸 수 있어요. <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/LICENSE">사용 조건 전문</a></p>
+      <p lang="en"><b>Terms of use</b> — HanjiDeck is free for <b>personal use only</b>. <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/LICENSE">Full terms</a></p>
+      <label class="agree"><input type="checkbox" id="agree"> <span lang="ko">사용 조건에 동의합니다</span><span lang="en">I accept the terms of use</span></label>
+    </div>
+    <p class="note" id="needAgree"><span lang="ko">동의하면 버전 목록이 보여요. 설치할 때도 한 번 더 물어요.</span><span lang="en">Accept the terms to see the versions. Setup asks once more.</span></p>
+  </section>
+
+  <section id="afterAgree" hidden>
+    <div id="pcOlder" data-tabs>
+      <h2><span lang="ko">버전 고르기</span><span lang="en">Pick a version</span></h2>
+      <div class="tabs" role="tablist" aria-label="PC 종류 · Computer">
+        <button type="button" role="tab" data-tab="windows">Windows<span class="here"><span lang="ko">이 PC</span><span lang="en">this PC</span></span></button>
+        <button type="button" role="tab" data-tab="unix">Mac · Linux<span class="here"><span lang="ko">이 PC</span><span lang="en">this PC</span></span></button>
+      </div>
+      <details class="more ver-row" id="v1.16.0" open>
+        <summary><b>v1.16.0</b><span class="what"><span lang="ko">연결 점검·새 위젯 설정</span><span lang="en">Connection check, new widget settings</span></span><time datetime="2026-12-23">2026-12-23</time></summary>
+        <div class="inner">
+          <h4><span lang="ko">PC 프로그램</span><span lang="en">PC program</span></h4>
+          <div role="tabpanel" data-panel="windows">
+            <p class="note" lang="ko">시작 메뉴에서 <b>PowerShell</b>을 열고(관리자 권한 없이) 붙여넣은 뒤 <kbd>Enter</kbd>를 눌러요.</p>
+            <p class="note" lang="en">Open <b>PowerShell</b> from the Start menu (not as administrator), paste this and press <kbd>Enter</kbd>.</p>
+            <div class="cmd"><code>&amp; ([scriptblock]::Create((irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.ps1))) <span>-Version 1.16.0</span></code><button type="button" data-copy><span lang="ko">복사</span><span lang="en">Copy</span></button></div>
+          </div>
+          <div role="tabpanel" data-panel="unix" hidden>
+            <p class="note" lang="ko"><b>터미널</b>을 열고 붙여넣은 뒤 <kbd>Enter</kbd>를 눌러요. <b>sudo</b>는 붙이지 않아요.</p>
+            <p class="note" lang="en">Open <b>Terminal</b>, paste this and press <kbd>Enter</kbd>. Do not add <b>sudo</b>.</p>
+            <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.sh | bash -s -- <span>--version 1.16.0</span></code><button type="button" data-copy><span lang="ko">복사</span><span lang="en">Copy</span></button></div>
+          </div>
+          <h4><span lang="ko">안드로이드 폰 앱</span><span lang="en">Android app</span></h4>
+          <p class="note" lang="ko">USB로 꽂아 두면 위 명령이 함께 깔아요. Wi-Fi로만 쓰는 폰은 앱을 먼저 지우고 이 파일을 받아 설치해요.</p>
+          <p class="note" lang="en">The command above installs it when the phone is plugged in over USB. On a Wi-Fi-only phone, remove the app first, then download and install this file.</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/nonameko2342/HanjiDeck-releases/releases/download/v1.16.0/HanjiDeck-1.16.0.apk"><span lang="ko">APK 받기</span><span lang="en">Download the APK</span></a>
+            <a class="btn" href="https://github.com/nonameko2342/HanjiDeck-releases/releases/tag/v1.16.0"><span lang="ko">바뀐 내용과 모든 파일 ↗</span><span lang="en">Changes and all files ↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="more ver-row" id="v1.15.0">
+        <summary><b>v1.15.0</b><span class="what"><span lang="ko">새 규칙 탭·가사 찾기·배터리 더 많이</span><span lang="en">A new Rules tab, finding lyrics, more batteries</span></span><time datetime="2026-12-22">2026-12-22</time></summary>
+        <div class="inner">
+          <h4><span lang="ko">PC 프로그램</span><span lang="en">PC program</span></h4>
+          <div role="tabpanel" data-panel="windows">
+            <p class="note" lang="ko">시작 메뉴에서 <b>PowerShell</b>을 열고(관리자 권한 없이) 붙여넣은 뒤 <kbd>Enter</kbd>를 눌러요.</p>
+            <p class="note" lang="en">Open <b>PowerShell</b> from the Start menu (not as administrator), paste this and press <kbd>Enter</kbd>.</p>
+            <div class="cmd"><code>&amp; ([scriptblock]::Create((irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.ps1))) <span>-Version 1.15.0</span></code><button type="button" data-copy><span lang="ko">복사</span><span lang="en">Copy</span></button></div>
+          </div>
+          <div role="tabpanel" data-panel="unix" hidden>
+            <p class="note" lang="ko"><b>터미널</b>을 열고 붙여넣은 뒤 <kbd>Enter</kbd>를 눌러요. <b>sudo</b>는 붙이지 않아요.</p>
+            <p class="note" lang="en">Open <b>Terminal</b>, paste this and press <kbd>Enter</kbd>. Do not add <b>sudo</b>.</p>
+            <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.sh | bash -s -- <span>--version 1.15.0</span></code><button type="button" data-copy><span lang="ko">복사</span><span lang="en">Copy</span></button></div>
+          </div>
+          <h4><span lang="ko">안드로이드 폰 앱</span><span lang="en">Android app</span></h4>
+          <p class="note" lang="ko">USB로 꽂아 두면 위 명령이 함께 깔아요. Wi-Fi로만 쓰는 폰은 앱을 먼저 지우고 이 파일을 받아 설치해요.</p>
+          <p class="note" lang="en">The command above installs it when the phone is plugged in over USB. On a Wi-Fi-only phone, remove the app first, then download and install this file.</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/nonameko2342/HanjiDeck-releases/releases/download/v1.15.0/HanjiDeck-1.15.0.apk"><span lang="ko">APK 받기</span><span lang="en">Download the APK</span></a>
+            <a class="btn" href="https://github.com/nonameko2342/HanjiDeck-releases/releases/tag/v1.15.0"><span lang="ko">바뀐 내용과 모든 파일 ↗</span><span lang="en">Changes and all files ↗</span></a>
+          </div>
+        </div>
+      </details>
+    </div>
+    <div class="box">
+      <h4><span lang="ko">설치하면 이렇게 돼요</span><span lang="en">What happens</span></h4>
+      <ul lang="ko">
+        <li><b>자동 업데이트를 꺼요.</b> 켜 두면 바로 최신 버전으로 다시 바뀌기 때문이에요. 새 버전으로 올 때는 설정 창 맨 위의 업데이트 버튼을 누르고, 세부 설정 › 업데이트 및 정보에서 ‘새 버전 자동 설치’도 다시 켜 주세요.</li>
+        <li><b>페이지와 설정은 그대로</b> 써요. 고른 버전에 없던 기능의 설정은 사라질 수 있어서, 지금 설정을 파일로 한 벌 보관해 둬요.</li>
+        <li><b>안드로이드 폰 앱</b>은 USB로 꽂아 두면 PC 명령이 함께 깔아요. 안드로이드는 낮은 버전을 덮어 설치하지 못하게 막아서, 앱을 지우고 다시 설치할지 물어요. 지우면 폰에서 준 권한과 Wi-Fi 페어링은 다시 해야 해요.</li>
+        <li><b>APK를 직접 받을 때</b>는 폰의 HanjiDeck 앱을 먼저 지운 뒤 설치해요.</li>
+        <li><b>아이폰</b>은 화면을 PC에서 받으니 PC만 바꾸면 돼요.</li>
+      </ul>
+      <ul lang="en">
+        <li><b>Automatic updates are turned off</b>, because they would bring the latest version right back. To return to the new version, press Update at the top of the settings window, then turn “Install new releases automatically” back on under All settings › Updates and info.</li>
+        <li><b>Your pages and settings stay.</b> Settings of features the chosen version does not have may be lost, so a copy of the settings is kept as a file.</li>
+        <li><b>The Android app</b> is installed by the PC command when the phone is plugged in over USB. Android does not let a lower version install over a higher one, so setup asks before it removes the app and installs it again. Permissions given on the phone and Wi-Fi pairing then have to be set up again.</li>
+        <li><b>If you download the APK yourself</b>, remove the HanjiDeck app from the phone first.</li>
+        <li><b>An iPhone</b> gets its screen from the PC, so only the PC changes.</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p lang="ko"><a href="../">첫 페이지</a> · <a href="../#install">최신 버전 설치</a> · <a href="../#uninstall">지우기</a></p>
+    <p lang="en"><a href="../">Home</a> · <a href="../#install">Install the latest version</a> · <a href="../#uninstall">Uninstall</a></p>
+  </footer>
+</div>
+
+<script>
+const root = document.documentElement;
+function setLang(lang) {
+  root.dataset.lang = lang;
+  root.lang = lang;
+  for (const b of document.querySelectorAll('[data-set-lang]')) b.setAttribute('aria-pressed', String(b.dataset.setLang === lang));
+}
+let saved = null;
+try { saved = localStorage.getItem('hanjideck-site-lang'); } catch (_) {}
+setLang(saved === 'ko' || saved === 'en' ? saved : (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en');
+for (const b of document.querySelectorAll('[data-set-lang]')) {
+  b.addEventListener('click', () => { setLang(b.dataset.setLang); try { localStorage.setItem('hanjideck-site-lang', b.dataset.setLang); } catch (_) {} });
+}
+
+const agree = document.getElementById('agree');
+function showInstall() { document.getElementById('afterAgree').hidden = !agree.checked; document.getElementById('needAgree').hidden = agree.checked; }
+agree.addEventListener('change', showInstall);
+showInstall();
+for (const a of document.querySelectorAll('[data-terms]')) {
+  a.addEventListener('click', (e) => {
+    if (agree.checked) return;
+    e.preventDefault();
+    const box = document.getElementById('terms');
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    box.classList.add('flash'); setTimeout(() => box.classList.remove('flash'), 1600);
+    agree.focus({ preventScroll: true });
+  });
+}
+
+function selectTab(group, name) {
+  for (const b of group.querySelectorAll('[role="tab"]')) {
+    const on = b.dataset.tab === name;
+    b.setAttribute('aria-selected', String(on));
+    b.tabIndex = on ? 0 : -1;
+  }
+  for (const p of group.querySelectorAll('[role="tabpanel"]')) p.hidden = p.dataset.panel !== name;
+}
+for (const group of document.querySelectorAll('[data-tabs]')) {
+  const tabs = [...group.querySelectorAll('[role="tab"]')];
+  group.addEventListener('click', (e) => { const b = e.target.closest('[role="tab"]'); if (b && tabs.includes(b)) selectTab(group, b.dataset.tab); });
+  group.addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    selectTab(group, next.dataset.tab); next.focus(); e.preventDefault();
+  });
+  selectTab(group, tabs[0].dataset.tab);
+}
+
+function detectOs() {
+  const ua = navigator.userAgent || '';
+  if (/Android/i.test(ua)) return 'android';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/Windows/.test(ua)) return 'windows';
+  if (/Macintosh|Mac OS X/.test(ua)) return 'mac';
+  if (/CrOS/.test(ua)) return '';
+  if (/Linux|X11/.test(ua)) return 'linux';
+  return '';
+}
+const os = detectOs();
+if (os) root.dataset.os = os;
+const pcTab = os && document.querySelector(`#pc [role="tab"][data-tab="${os}"]`);
+if (pcTab) { pcTab.classList.add('mine'); selectTab(document.getElementById('pc'), os); }
+for (const group of ['windows', 'mac', 'linux'].includes(os) ? document.querySelectorAll('#pcRemove, #pcOlder') : []) {
+  const tab = group.querySelector(`[role="tab"][data-tab="${os === 'windows' ? 'windows' : 'unix'}"]`);
+  tab.classList.add('mine'); selectTab(group, tab.dataset.tab);
+}
+if (os === 'ios' && document.getElementById('phone')) selectTab(document.getElementById('phone'), 'iphone');
+if ((os === 'android' || os === 'ios') && document.getElementById('phoneNote')) {
+  for (const p of document.querySelectorAll('#phoneNote [data-for]')) p.hidden = p.dataset.for !== os;
+  document.getElementById('phoneNote').hidden = false;
+}
+
+function openFaq() {
+  const el = location.hash.startsWith('#faq-') && document.getElementById(location.hash.slice(1));
+  if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+}
+addEventListener('hashchange', openFaq);
+openFaq();
+
+for (const b of document.querySelectorAll('[data-copy]')) {
+  b.addEventListener('click', async () => {
+    const text = b.parentElement.querySelector('code').textContent;
+    try { await navigator.clipboard.writeText(text); } catch (_) { getSelection().selectAllChildren(b.parentElement.querySelector('code')); return; }
+    const was = b.innerHTML;
+    b.textContent = root.dataset.lang === 'ko' ? '복사됨' : 'Copied';
+    setTimeout(() => { b.innerHTML = was; }, 1400);
+  });
+}
+</script>
+</body>
+</html>
