@@ -43,7 +43,7 @@ HanjiDeck은 계정이 없고, 사용 기록을 모아 보내지 않아요.
 - 설정: Windows는 `%APPDATA%\HanjiDeck`
 - 과거 버전으로 돌아가기 전의 설정: 설정 폴더의 `config-버전.json`, 설치 명령으로 돌아갔으면 `config-before-버전-날짜.json`
 - 프로그램·로그·받아 둔 공지: Windows는 `%LOCALAPPDATA%\HanjiDeck`
-- 직접 고른 가사와 가사 시간: 설정 폴더의 `lyrics-choices.json` (가사 번호와 초만 — 가사와 곡 이름은 남기지 않아요)
+- 직접 고른 가사와 가사 시간: 설정 폴더의 `lyrics-choices.json` (가사 번호와 초, 알아볼 수 없게 바꾼 곡 이름). 고른 가사의 글과 제목·가수: 설정 폴더의 `lyrics` 폴더 (인터넷 없이도 보여 주려고 이 PC에만 두고, 고른 것을 없애면 함께 지워요. 저절로 찾은 가사는 남기지 않아요)
 - 연결에 쓰는 키: `%USERPROFILE%\.hanjideck-keys` (아이폰 웹 앱을 켜면 도장 `webapp-ca.pfx`와 웹 앱 인증서 `webapp-cert.pfx`도 여기에)
 
 연결에 쓰는 키는 설정 파일이 아니라 키 폴더에 따로 있어요. 설정 파일에도 단축키 명령, 캘린더 주소, Discord 앱의 비밀 값처럼 남이 보면 안 되는 것이 들어 있어요. 키 폴더와 설정 파일 모두 다른 사람에게 보이지 않게 보관해 주세요.

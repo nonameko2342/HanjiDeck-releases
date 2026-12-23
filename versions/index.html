@@ -142,8 +142,8 @@ details.ver-row > .inner { padding-bottom: var(--space-3); }
 
   <section>
     <h2><span lang="ko">과거 버전</span><span lang="en">Older versions</span></h2>
-    <p class="lead" lang="ko">새 버전에서 문제가 생겼을 때, 전에 쓰던 버전을 골라 설치하는 곳이에요. 처음 설치한다면 <a href="../#install">최신 버전(1.17.0)</a>을 설치해 주세요.</p>
-    <p class="lead" lang="en">If a new version gives you trouble, pick one you used before and install it here. Installing for the first time? Get the <a href="../#install">latest version (1.17.0)</a>.</p>
+    <p class="lead" lang="ko">새 버전에서 문제가 생겼을 때, 전에 쓰던 버전을 골라 설치하는 곳이에요. 처음 설치한다면 <a href="../#install">최신 버전(1.18.0)</a>을 설치해 주세요.</p>
+    <p class="lead" lang="en">If a new version gives you trouble, pick one you used before and install it here. Installing for the first time? Get the <a href="../#install">latest version (1.18.0)</a>.</p>
     <div class="terms">
       <p lang="ko">새 버전이 고쳐질 때까지 쓰는 <b>임시 조치</b>라서, 예상하지 못한 문제가 남아 있을 수 있어요. 고친 버전이 나오면 다시 올라와 주세요.</p>
       <p lang="en">This is a <b>stopgap</b> until the new version is fixed, so unexpected problems may remain. Please come back up once a fixed version is out.</p>
@@ -168,7 +168,30 @@ details.ver-row > .inner { padding-bottom: var(--space-3); }
         <button type="button" role="tab" data-tab="windows">Windows<span class="here"><span lang="ko">이 PC</span><span lang="en">this PC</span></span></button>
         <button type="button" role="tab" data-tab="unix">Mac · Linux<span class="here"><span lang="ko">이 PC</span><span lang="en">this PC</span></span></button>
       </div>
-      <details class="more ver-row" id="v1.16.0" open>
+      <details class="more ver-row" id="v1.17.0" open>
+        <summary><b>v1.17.0</b><span class="what"><span lang="ko">과거 버전으로 돌아가기·공지만 새로 받기</span><span lang="en">Going back to an older version, notices without updating</span></span><time datetime="2026-12-23">2026-12-23</time></summary>
+        <div class="inner">
+          <h4><span lang="ko">PC 프로그램</span><span lang="en">PC program</span></h4>
+          <div role="tabpanel" data-panel="windows">
+            <p class="note" lang="ko">시작 메뉴에서 <b>PowerShell</b>을 열고(관리자 권한 없이) 붙여넣은 뒤 <kbd>Enter</kbd>를 눌러요.</p>
+            <p class="note" lang="en">Open <b>PowerShell</b> from the Start menu (not as administrator), paste this and press <kbd>Enter</kbd>.</p>
+            <div class="cmd"><code>&amp; ([scriptblock]::Create((irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.ps1))) <span>-Version 1.17.0</span></code><button type="button" data-copy><span lang="ko">복사</span><span lang="en">Copy</span></button></div>
+          </div>
+          <div role="tabpanel" data-panel="unix" hidden>
+            <p class="note" lang="ko"><b>터미널</b>을 열고 붙여넣은 뒤 <kbd>Enter</kbd>를 눌러요. <b>sudo</b>는 붙이지 않아요.</p>
+            <p class="note" lang="en">Open <b>Terminal</b>, paste this and press <kbd>Enter</kbd>. Do not add <b>sudo</b>.</p>
+            <div class="cmd"><code>curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.sh | bash -s -- <span>--version 1.17.0</span></code><button type="button" data-copy><span lang="ko">복사</span><span lang="en">Copy</span></button></div>
+          </div>
+          <h4><span lang="ko">안드로이드 폰 앱</span><span lang="en">Android app</span></h4>
+          <p class="note" lang="ko">USB로 꽂아 두면 위 명령이 함께 깔아요. Wi-Fi로만 쓰는 폰은 앱을 먼저 지우고 이 파일을 받아 설치해요.</p>
+          <p class="note" lang="en">The command above installs it when the phone is plugged in over USB. On a Wi-Fi-only phone, remove the app first, then download and install this file.</p>
+          <div class="actions">
+            <a class="btn" href="https://github.com/nonameko2342/HanjiDeck-releases/releases/download/v1.17.0/HanjiDeck-1.17.0.apk"><span lang="ko">APK 받기</span><span lang="en">Download the APK</span></a>
+            <a class="btn" href="https://github.com/nonameko2342/HanjiDeck-releases/releases/tag/v1.17.0"><span lang="ko">바뀐 내용과 모든 파일 ↗</span><span lang="en">Changes and all files ↗</span></a>
+          </div>
+        </div>
+      </details>
+      <details class="more ver-row" id="v1.16.0">
         <summary><b>v1.16.0</b><span class="what"><span lang="ko">연결 점검·새 위젯 설정</span><span lang="en">Connection check, new widget settings</span></span><time datetime="2026-12-23">2026-12-23</time></summary>
         <div class="inner">
           <h4><span lang="ko">PC 프로그램</span><span lang="en">PC program</span></h4>
