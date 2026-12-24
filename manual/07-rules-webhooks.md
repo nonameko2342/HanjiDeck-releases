@@ -53,32 +53,32 @@
 - 값은 주소 끝의 이름(예: `/api/push/temperature` → `temperature`)별로 저장되어 위젯과 규칙이 읽어요. HanjiDeck을 다시 켜도 남아요.
 - 알림은 연결 기기 화면에 잠깐 떠요.
 
-이 PC에서 보낼 때는 키가 필요 없어요.
+보낼 때마다 **웹훅 키**가 필요해요. 같은 화면에서 예시를 복사하면 키까지 들어가니, 그대로 붙여 넣어 실행하세요. 직접 적을 때는 `<키>` 자리에 **키 복사**로 복사한 키를 넣어요.
 
 ```sh
-curl -X POST http://127.0.0.1:8775/api/push/temperature -d 21.5
-curl -X POST "http://127.0.0.1:8775/api/push/door?ttl=600" -d open
-curl -X POST http://127.0.0.1:8775/api/notify -H "Content-Type: application/json" -d "{\"title\":\"Deploy\",\"text\":\"Production is live\",\"level\":\"ok\"}"
-curl -X POST http://127.0.0.1:8775/api/goto/next
-curl -X POST http://127.0.0.1:8775/api/refresh
+curl.exe -X POST http://127.0.0.1:8775/api/push/temperature -H "Authorization: Bearer <키>" -d 21.5
+curl.exe -X POST "http://127.0.0.1:8775/api/push/door?ttl=600" -H "Authorization: Bearer <키>" -d open
+curl.exe -X POST http://127.0.0.1:8775/api/notify -H "Authorization: Bearer <키>" -d "배포 끝났어요"
+curl.exe -X POST http://127.0.0.1:8775/api/goto/next -H "Authorization: Bearer <키>"
+curl.exe -X POST http://127.0.0.1:8775/api/refresh -H "Authorization: Bearer <키>"
 ```
 
-PowerShell에서는 이렇게 보내요.
+위 명령은 Windows의 명령 프롬프트와 PowerShell에서 모두 돼요. Mac·Linux에서는 `curl.exe` 대신 `curl`이에요. PowerShell 명령으로는 이렇게 보내요(한글은 `curl.exe`로 보내세요).
 
 ```powershell
-Invoke-RestMethod -Method Post http://127.0.0.1:8775/api/push/cpu-fan -Body 1450
+Invoke-RestMethod -Method Post http://127.0.0.1:8775/api/push/cpu-fan -Headers @{ Authorization = "Bearer <키>" } -Body 1450
 ```
 
+- 머리글을 정할 수 없는 프로그램은 주소 끝에 `?token=<키>`를 붙여도 돼요.
+- 이 키로는 웹훅 주소만 열리고, 설정이나 연결 기기용 기능은 열리지 않아요. 새어 나가면 웹훅 화면에서 **새 키**로 바꾸세요.
 - JSON으로 보내면 `value`, `title`, `sub`, `unit`, `icon`, `color`, `level` (ok / warn / error), `progress` (0–1 또는 0–100), `items` (목록), `ttl` (초)을 넣을 수 있어요. 글자나 숫자만 보내도 돼요.
 - 알림에는 `title`, `text`, `level`, `vibrate`, `seconds`, `wake` (밤 화면 켜기), `page` (그 페이지로 이동)를 넣을 수 있어요.
 
 ### 다른 PC·서버에서 보내기
 
-세부 설정 › 기기 연결의 **케이블 없이 연결**을 켜면, 같은 집 안 네트워크에 있는 다른 PC·서버에서도 **웹훅 키**로 보낼 수 있어요. 인터넷에서 바로 보내는 것은 받지 않아요.
+세부 설정 › 기기 연결의 **케이블 없이 연결**을 켜면, 같은 집 안 네트워크에 있는 다른 PC·서버에서도 같은 키로 보낼 수 있어요. 인터넷에서 바로 보내는 것은 받지 않아요.
 
 - HTTPS로 받아요. 이 PC의 자체 서명 인증서라서 `curl`에는 `-k`가 필요해요.
-- 키는 `Authorization: Bearer <키>` 머리글로 보내요. 머리글을 정할 수 없는 프로그램은 `?token=<키>`를 붙여도 돼요.
-- 이 키로는 웹훅 주소만 열리고, 연결 기기용 기능은 열리지 않아요. 키가 새어 나가면 웹훅 화면에서 새 키로 바꾸세요.
 
 ---
 
