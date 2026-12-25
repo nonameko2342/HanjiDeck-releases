@@ -60,7 +60,7 @@ show_undo() {
   while IFS=$'\t' read -r what id state; do
     case "$what:$id:$state" in
       claude:ok:*) ok 'No HanjiDeck connection is left in Claude Code' ;;
-      claude:failed:*) caution "The Claude Code connection was not removed: $state"; info 'In ~/.claude/settings.json, delete the entries with 127.0.0.1:8775.' ;;
+      claude:failed:*) caution "The Claude Code connection was not removed: $state"; info 'In ~/.claude/settings.json, delete the entries with 127.0.0.1:8775 or 127.0.0.1:8778.' ;;
       phone:*:restored) ok "The phone's screen settings are as they were ($id)" ;;
       phone:*:failed) again=0; tell=1; caution "The phone's screen settings could not be put back ($id)" ;;
       app:*:removed) app=1; ok "The HanjiDeck app was removed from the phone ($id)" ;;
@@ -131,7 +131,7 @@ main() {
     if ! undo; then
       if [ -x "$base/app/HanjiDeck" ]; then
         caution 'The installed version cannot put back the phone settings and the Claude Code connection by itself.'
-        info 'If you connected Claude Code: in ~/.claude/settings.json, delete the entries with 127.0.0.1:8775.'
+        info 'If you connected Claude Code: in ~/.claude/settings.json, delete the entries with 127.0.0.1:8775 or 127.0.0.1:8778.'
         if [ "$kind" != iphone ]; then timeout_step; fi
       fi
       if [ "$apk" = 1 ]; then remove_phone_app >"$work/lines"; show_undo || true; fi
@@ -144,7 +144,7 @@ main() {
   rm -rf "$base/app" "$base/updates"
   if [ "$purge" = 1 ]; then
     rm -rf "$base" "$conf"
-    rm -f "$HOME/.hanjideck-keys/local-key" "$HOME/.hanjideck-keys/hook-key" "$HOME/.hanjideck-keys/wifi-key" "$HOME/.hanjideck-keys/webhook-key" \
+    rm -f "$HOME/.hanjideck-keys/settings-key" "$HOME/.hanjideck-keys/local-key" "$HOME/.hanjideck-keys/hook-key" "$HOME/.hanjideck-keys/wifi-key" "$HOME/.hanjideck-keys/webhook-key" \
       "$HOME/.hanjideck-keys/webapp-ca.pfx" "$HOME/.hanjideck-keys/webapp-cert.pfx"
     rmdir "$HOME/.hanjideck-keys" 2>/dev/null || true
     ok 'HanjiDeck removed, with its settings and keys.'

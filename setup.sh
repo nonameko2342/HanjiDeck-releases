@@ -6,6 +6,7 @@ reports_repo="nonameko2342/HanjiDeck-reports"
 package="com.hanjideck.panel"
 settings_url="http://127.0.0.1:8775"
 
+terms_date="2026-12-12"
 yes=0; terms=0; kind=""; phone=1; serial=""; autostart=1; start=1; extras=1; version=""; dry=0
 tmp=""
 
@@ -697,6 +698,7 @@ main() {
   local config auto_off=0 copy
   if [ "$os" = osx ]; then config="$HOME/Library/Application Support/HanjiDeck/config.json"
   else config="${XDG_CONFIG_HOME:-$HOME/.config}/HanjiDeck/config.json"; fi
+  { mkdir -p "$(dirname "$config")" && printf '%s\n' "$terms_date" >"$(dirname "$config")/terms-accepted"; } 2>/dev/null || true
   if [ "$older" = 1 ] && [ -f "$config" ]; then
     copy="$(dirname "$config")/config-before-$ver-$(date +%Y%m%d-%H%M%S).json"
     if cp -p "$config" "$copy"; then ok "A copy of your settings: $copy"; else caution 'Your settings could not be copied.'; fi
@@ -772,8 +774,8 @@ main() {
     if [ "$os" = linux ]; then info 'With a firewall (ufw, firewalld), Wi-Fi also needs TCP port 8776 open on your local network.'; fi
   fi
   if [ "$kind" != android ]; then
-    info 'iPhone: in the settings window open Settings > Device > iPhone web app, turn on "Use it in Safari on an iPhone", save and restart.'
-    info 'Then click "Connect an iPhone" and scan the QR code with the iPhone camera. The computer and the iPhone must be on the same router.'
+    info 'iPhone: in the settings window open Settings > Device > iPhone web app and click "Connect an iPhone".'
+    info 'HanjiDeck restarts for a moment, then shows a QR code: scan it with the iPhone camera. The computer and the iPhone must be on the same router.'
     if [ "$os" = linux ]; then info 'With a firewall (ufw, firewalld), the iPhone also needs TCP port 8777 open on your local network.'; fi
     info "Connecting an iPhone, step by step (Korean): https://github.com/$repo/blob/main/manual/04-connections.md"
   fi

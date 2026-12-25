@@ -109,8 +109,8 @@ function Show-Undo([string[]]$Lines, [bool]$RemoveApp) {
             'claude failed' {
                 Write-Caution @(
                     (Ko 'Q2xhdWRlIENvZGUg7Jew6rKw7J2EIOyngOyasOyngCDrqrvtlojslrTsmpQ6IHswfQ==' $state)
-                    (Ko '7IKs7Jqp7J6QIO2PtOuNlOydmCAuY2xhdWRlXHNldHRpbmdzLmpzb27sl5DshJwgMTI3LjAuMC4xOjg3NzXqsIAg65Ok7Ja0IOyeiOuKlCDtla3rqqnsnYQg7KeA7JuMIOyjvOyEuOyalC4=')
-                ) @("The Claude Code connection was not removed: $state", 'In .claude\settings.json of your user folder, delete the entries with 127.0.0.1:8775.')
+                    (Ko '7IKs7Jqp7J6QIO2PtOuNlOydmCAuY2xhdWRlXHNldHRpbmdzLmpzb27sl5DshJwgMTI3LjAuMC4xOjg3NzXrgpggMTI3LjAuMC4xOjg3NzjsnbQg65Ok7Ja0IOyeiOuKlCDtla3rqqnsnYQg7KeA7JuMIOyjvOyEuOyalC4=')
+                ) @("The Claude Code connection was not removed: $state", 'In .claude\settings.json of your user folder, delete the entries with 127.0.0.1:8775 or 127.0.0.1:8778.')
             }
             'phone restored' { Write-Ok (Ko '7Y+w7J2YIO2ZlOuptCDshKTsoJXsnYQg7JuQ656Y64yA66GcIOuQmOuPjOuguOyWtOyalCAoezB9KQ==' $id) "The phone's screen settings are as they were ($id)" }
             'phone failed' { $again = $tell = $true; Write-Caution (Ko '7Y+w7J2YIO2ZlOuptCDshKTsoJXsnYQg65CY64+M66as7KeAIOuqu+2WiOyWtOyalCAoezB9KQ==' $id) "The phone's screen settings could not be put back ($id)" }
@@ -161,7 +161,7 @@ function Invoke-Uninstall {
         if (-not $lines.Count) {
             if (Test-Path -LiteralPath $exe) {
                 Write-Caution (Ko '7ISk7LmY65CcIOuyhOyghOydgCDtj7Ag7ISk7KCV6rO8IENsYXVkZSBDb2RlIOyXsOqysOydhCDsiqTsiqTroZwg65CY64+M66as7KeAIOuqu+2VtOyalC4=') 'The installed version cannot put back the phone settings and the Claude Code connection by itself.'
-                Write-Info (Ko 'Q2xhdWRlIENvZGXsmYAg7Jew6rKw7ZaI64uk66m0IOyCrOyaqeyekCDtj7TrjZTsnZggLmNsYXVkZVxzZXR0aW5ncy5qc29u7JeQ7IScIDEyNy4wLjAuMTo4Nzc16rCAIOuTpOyWtCDsnojripQg7ZWt66qp7J2EIOyngOybjCDso7zshLjsmpQu') 'If you connected Claude Code: in .claude\settings.json of your user folder, delete the entries with 127.0.0.1:8775.'
+                Write-Info (Ko 'Q2xhdWRlIENvZGXsmYAg7Jew6rKw7ZaI64uk66m0IOyCrOyaqeyekCDtj7TrjZTsnZggLmNsYXVkZVxzZXR0aW5ncy5qc29u7JeQ7IScIDEyNy4wLjAuMTo4Nzc164KYIDEyNy4wLjAuMTo4Nzc47J20IOuTpOyWtCDsnojripQg7ZWt66qp7J2EIOyngOybjCDso7zshLjsmpQu') 'If you connected Claude Code: in .claude\settings.json of your user folder, delete the entries with 127.0.0.1:8775 or 127.0.0.1:8778.'
                 if ($kind -ne 'iphone') { Show-TimeoutStep }
             }
             if ($removeApp) { [void](Show-Undo @(Remove-PhoneApp) $true) }
@@ -176,7 +176,7 @@ function Invoke-Uninstall {
     $left = @(@($places.Links) + $places.Program | Where-Object { -not (Remove-Place $_) })
     if ($removeSettings) {
         if (-not (Remove-Place $places.Settings)) { $left += $places.Settings }
-        foreach ($name in 'local-key', 'hook-key', 'wifi-key', 'webhook-key', 'webapp-ca.pfx', 'webapp-cert.pfx') {
+        foreach ($name in 'settings-key', 'local-key', 'hook-key', 'wifi-key', 'webhook-key', 'webapp-ca.pfx', 'webapp-cert.pfx') {
             $key = Join-Path $places.Keys $name
             if (-not (Remove-Place $key)) { $left += $key }
         }

@@ -32,7 +32,11 @@ header h1 { font-family: var(--font-display); font-size: 26px; font-weight: 700;
 .langs button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); }
 html[data-lang="ko"] [lang="en"], html[data-lang="en"] [lang="ko"] { display: none !important; }
 
-.hero { margin: var(--space-5) 0 var(--space-5); }
+.hero { margin: var(--space-5) 0 var(--space-5); display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: var(--space-3) var(--space-5); align-items: center; }
+.hero > .notice { grid-column: 1 / -1; margin: 0; }
+.home-shot { background: #15120e; border-radius: 26px; padding: 9px; box-shadow: 0 18px 40px -18px rgba(40, 28, 10, .5); }
+.home-shot img { display: block; width: 100%; height: auto; border-radius: 18px; }
+@media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); } .home-shot { max-width: 560px; } }
 .hero h2 { font-family: var(--font-display); font-size: clamp(26px, 4.4vw, 38px); line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
 .hero h2 em { font-style: normal; color: var(--accent); }
 .hero p { color: var(--muted); font-size: 16px; max-width: 640px; margin-top: var(--space-3); }
@@ -221,7 +225,7 @@ details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
   <header>
     <img src="logo.svg" alt="">
     <h1>HanjiDeck</h1>
-    <span class="ver">1.19.0</span>
+    <span class="ver">1.20.0</span>
     <div class="langs" role="group" aria-label="언어 · Language">
       <button type="button" data-set-lang="ko" aria-pressed="true">한국어</button>
       <button type="button" data-set-lang="en" aria-pressed="false">English</button>
@@ -229,6 +233,7 @@ details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
   </header>
 
   <div class="hero">
+    <div class="copy">
     <h2 lang="ko">남는 폰을<br><em>PC 옆 책상 패널</em>로</h2>
     <h2 lang="en">Turn a spare phone into<br>a <em>desk panel</em> for your PC</h2>
     <p lang="ko">시계·날씨·음악·시스템 게이지·AI 코딩 세션을 한눈에 보고, 폰을 눌러 PC의 소리·미디어·단축키를 다뤄요. 한지처럼 차분한 화면으로, <b>안드로이드</b>는 USB 케이블 하나로, <b>아이폰</b>은 앱 없이 사파리로 써요.</p>
@@ -237,6 +242,11 @@ details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
       <a class="btn primary" href="#install"><span lang="ko">설치하기</span><span lang="en">Install</span></a>
       <a class="btn" data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases/latest"><span lang="ko">최신 판 받기 ↗</span><span lang="en">Latest release ↗</span></a>
       <a class="btn" href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/README.md"><span lang="ko">설명서 ↗</span><span lang="en">Manual (Korean) ↗</span></a>
+    </div>
+    </div>
+    <div class="home-shot">
+      <img lang="ko" src="home-ko.jpg" width="914" height="411" loading="lazy" alt="폰에 뜬 HanjiDeck 홈: 시계, 기기 배터리, 볼륨, CPU·GPU·메모리 게이지">
+      <img lang="en" src="home-en.jpg" width="914" height="411" loading="lazy" alt="HanjiDeck's home page on a phone: clock, device batteries, volume, CPU, GPU and memory gauges">
     </div>
     <div class="notice" id="phoneNote" hidden>
       <p lang="ko" data-for="android"><b>지금 폰으로 보고 있어요.</b> HanjiDeck은 PC에 먼저 설치해요. PC에서 이 페이지(nonameko2342.github.io/HanjiDeck-releases)를 열고 설치 명령을 실행하면, USB로 꽂은 폰에 앱도 함께 깔려요. USB 없이 Wi-Fi로만 쓸 폰은 PC에 설치한 뒤 이 폰에서 APK를 받아요 — <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/02-install.md#파일을-직접-받을-때">받을 파일</a></p>
@@ -368,15 +378,15 @@ details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
         <p lang="ko">아이폰은 이 단계가 없어요. 아래 <b>2</b>대로 PC에 설치한 뒤(USB 케이블은 필요 없어요. 폰 종류를 물으면 <b>2</b>를 골라요), PC의 설정 창에서 아이폰을 연결해요. PC와 아이폰이 <b>같은 공유기</b>에 연결돼 있어야 해요(PC는 랜선이어도 돼요).</p>
         <p lang="en">There is no step here for an iPhone. Install on the PC as in <b>2</b> below (no USB cable needed; answer <b>2</b> when it asks which phone), then connect the iPhone from the settings window on the PC. The PC and the iPhone must be on <b>the same router</b> (the PC may use a cable).</p>
         <ol lang="ko">
-          <li>PC 설정 창의 <b>세부 설정 › 기기 › 아이폰 웹 앱</b>에서 켜고 저장한 뒤, <b>다시 시작해서 적용</b>을 눌러요.</li>
-          <li><b>아이폰 연결</b>을 누르고 아이폰 카메라로 QR을 찍어 사파리로 열어요.</li>
+          <li>PC 설정 창의 <b>세부 설정 › 기기 › 아이폰 웹 앱</b>에서 <b>아이폰 연결</b>을 눌러요. HanjiDeck이 잠깐 다시 시작한 뒤 QR 코드가 나와요.</li>
+          <li>아이폰 카메라로 QR을 찍어 사파리로 열어요.</li>
           <li>아이폰 화면의 순서대로 이 PC의 <b>도장(인증서)</b>을 받아 설치하고, <b>인증서 신뢰 설정</b>에서 켜요.</li>
           <li>공유 버튼 › <b>홈 화면에 추가</b>를 누르고, 홈 화면의 HanjiDeck에 설정 창의 <b>번호 8자리</b>를 넣어요.</li>
           <li>PC 설정 창과 아이폰에 나온 <b>확인 숫자 네 자리</b>가 같으면 <b>허용</b>을 눌러요. 패널이 바로 열려요. 숫자가 다르면 허용하지 마세요.</li>
         </ol>
         <ol lang="en">
-          <li>In the PC's settings window, turn it on under <b>Settings › Device › iPhone web app</b>, save, then click <b>Restart to apply</b>.</li>
-          <li>Click <b>Connect an iPhone</b> and scan the QR with the iPhone camera to open it in Safari.</li>
+          <li>In the PC's settings window, open <b>Settings › Device › iPhone web app</b> and click <b>Connect an iPhone</b>. HanjiDeck restarts for a moment, then shows a QR code.</li>
+          <li>Scan the QR with the iPhone camera to open it in Safari.</li>
           <li>Follow the steps on the iPhone: get this PC's <b>stamp (certificate)</b>, install it, and turn it on in <b>Certificate Trust Settings</b>.</li>
           <li>Tap Share › <b>Add to Home Screen</b>, open HanjiDeck from the Home Screen and enter the <b>8-digit number</b> from the settings window.</li>
           <li>If the PC's settings window and the iPhone show the same <b>four-digit number</b>, click <b>Allow</b> and the panel opens. If the numbers differ, don't allow it.</li>
@@ -492,8 +502,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
     [2] 아이폰 (앱 없이 사파리로 써요)  iPhone …
     [3] 둘 다  Both
     Type the number (Enter alone is 1): <span class="u">↵</span>
-<span class="c">==&gt; HanjiDeck 1.19.0 받기</span>
-<span class="m">    Downloading HanjiDeck 1.19.0</span>
+<span class="c">==&gt; HanjiDeck 1.20.0 받기</span>
+<span class="m">    Downloading HanjiDeck 1.20.0</span>
 <span class="g">    OK  릴리스 체크섬과 같아요: …</span>
 <span class="c">==&gt; adb 확인 (폰과 USB로 연결할 때 필요해요)</span>
     adb를 지금 설치할까요?
@@ -564,7 +574,7 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
 <span class="g">    OK  Terms accepted / 사용 조건에 동의함</span>
 <span class="c">==&gt; Which phone will you use? / 어떤 폰을 쓰세요?</span>
     [1] Android … [2] iPhone … [3] Both <span class="u">↵</span>
-<span class="c">==&gt; Downloading HanjiDeck 1.19.0</span>
+<span class="c">==&gt; Downloading HanjiDeck 1.20.0</span>
 <span class="g">    OK  … matches the release checksum</span>
 <span class="c">==&gt; Checking adb</span>
     Install adb now? [Y/n] <span class="u">↵</span>
@@ -656,8 +666,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
   <div class="step">
     <div>
       <h4><span class="n">②</span><span lang="ko">PC: 설정 창이 열려요</span><span lang="en">PC: the settings window opens</span></h4>
-      <p lang="ko">설치가 끝나면 HanjiDeck이 켜지고 설정 창이 열려요. 처음에는 <b>사용 조건</b>을 한 번 더 보여 주니, 읽고 <b>동의하고 시작</b>을 눌러요.</p>
-      <p lang="en">When setup finishes, HanjiDeck starts and opens its settings window. The first time it shows the <b>terms of use</b> once more: read them and click <b>Agree and start</b>.</p>
+      <p lang="ko">설치가 끝나면 HanjiDeck이 켜지고 설정 창이 열려요. 맨 위에 <b>기기 연결됨</b>이 보이면 다 된 거예요. 아이폰은 여기서 연결을 시작해요.</p>
+      <p lang="en">When setup finishes, HanjiDeck starts and opens its settings window. When the top says <b>Phone connected</b>, you are done. For an iPhone, start connecting it from here.</p>
       <p class="note" lang="ko">나중에 다시 열려면: Windows는 작업 표시줄 알림 영역의 HanjiDeck 아이콘 › <b>설정…</b>, 또는 시작 메뉴에서 HanjiDeck을 다시 실행해요.</p>
       <p class="note" lang="en">To open it again later: on Windows, the HanjiDeck icon in the notification area › <b>Settings…</b>, or start HanjiDeck again from the Start menu.</p>
     </div>
@@ -666,9 +676,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
       <div class="page">
         <div class="hd"><i></i>HanjiDeck</div>
         <div class="modal">
-          <div class="t"><span lang="ko">사용 조건</span><span lang="en">Terms of use</span></div>
-          <div><span lang="ko">HanjiDeck은 개인 용도로만 무료로 쓸 수 있어요. …</span><span lang="en">HanjiDeck is free for personal use only. …</span></div>
-          <span class="go hl"><span lang="ko">동의하고 시작</span><span lang="en">Agree and start</span></span>
+          <div class="t"><span lang="ko">책상 위의 PC를 손바닥 한 장에</span><span lang="en">Your PC, in the palm of your hand</span></div>
+          <span class="go hl"><span lang="ko">● 기기 연결됨 · USB</span><span lang="en">● Phone connected · USB</span></span>
         </div>
       </div>
     </div>
@@ -738,8 +747,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
     <div class="step">
       <div>
         <h4><span class="n">②</span><span lang="ko">폰에 앱 깔기</span><span lang="en">Install the app on the phone</span></h4>
-        <p lang="ko">폰 브라우저로 이 페이지를 열고 <b>최신 판 받기</b>에서 <code>HanjiDeck-1.19.0.apk</code>를 받아 열어요. ‘출처를 알 수 없는 앱’을 물으면 <b>설정</b>에서 <b>이 출처 허용</b>을 켜고 돌아와 <b>설치</b>를 눌러요.</p>
-        <p lang="en">Open this page in the phone's browser, download <code>HanjiDeck-1.19.0.apk</code> from <b>Latest release</b> and open it. If it asks about unknown apps, turn on <b>Allow from this source</b> in <b>Settings</b>, go back and tap <b>Install</b>.</p>
+        <p lang="ko">폰 브라우저로 이 페이지를 열고 <b>최신 판 받기</b>에서 <code>HanjiDeck-1.20.0.apk</code>를 받아 열어요. ‘출처를 알 수 없는 앱’을 물으면 <b>설정</b>에서 <b>이 출처 허용</b>을 켜고 돌아와 <b>설치</b>를 눌러요.</p>
+        <p lang="en">Open this page in the phone's browser, download <code>HanjiDeck-1.20.0.apk</code> from <b>Latest release</b> and open it. If it asks about unknown apps, turn on <b>Allow from this source</b> in <b>Settings</b>, go back and tap <b>Install</b>.</p>
       </div>
       <div class="shot phone" aria-hidden="true"><div class="scr">
         <div class="sb"><span>12:30</span><span>▮▮▮ 80%</span></div>
@@ -937,8 +946,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
   </section>
 
   <footer>
-    <p lang="ko">HanjiDeck 1.19.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">릴리스와 바뀐 내용</a> · <a href="versions/">과거 버전</a> · <a href="#uninstall">지우기</a> · 라이선스와 제3자 고지는 릴리스 파일(LICENSE, THIRD-PARTY-NOTICES.txt)에 함께 있어요.</p>
-    <p lang="en">HanjiDeck 1.19.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">Releases and changes</a> · <a href="versions/">Older versions</a> · <a href="#uninstall">Uninstall</a> · The license and third-party notices ship with every release (LICENSE, THIRD-PARTY-NOTICES.txt).</p>
+    <p lang="ko">HanjiDeck 1.20.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">릴리스와 바뀐 내용</a> · <a href="versions/">과거 버전</a> · <a href="#uninstall">지우기</a> · 라이선스와 제3자 고지는 릴리스 파일(LICENSE, THIRD-PARTY-NOTICES.txt)에 함께 있어요.</p>
+    <p lang="en">HanjiDeck 1.20.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">Releases and changes</a> · <a href="versions/">Older versions</a> · <a href="#uninstall">Uninstall</a> · The license and third-party notices ship with every release (LICENSE, THIRD-PARTY-NOTICES.txt).</p>
   </footer>
 </div>
 

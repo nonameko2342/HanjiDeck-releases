@@ -26,6 +26,15 @@ MIT License, Copyright (c) 2026 Halo Battery contributors
 
 --------------------------------------------------------------------------------
 
+BatteryTray and BatteryBar (Windows build: the ids of newer Razer mice and keyboards, how long they
+take to answer, and which mouse is on a Razer Mouse Dock)
+https://github.com/qu1ncky/BatteryTray
+https://github.com/RonRealiza/BatteryBar
+MIT License, Copyright (c) 2026 qu1ncky; Copyright (c) 2026 RonRealiza
+(the same MIT terms as below)
+
+--------------------------------------------------------------------------------
+
 NAudio 3.3.0 (Windows build)
 https://github.com/naudio/NAudio
 MIT License

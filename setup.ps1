@@ -60,6 +60,7 @@ function Read-YesNo([string]$Korean, [string]$English, [bool]$Default = $true) {
     }
 }
 
+$TermsDate = '2026-12-12'
 function Confirm-Terms {
     Write-Step (Ko '7IKs7JqpIOyhsOqxtA==') 'Terms of use'
     Write-Info @(
@@ -610,6 +611,10 @@ function Install-HanjiDeck {
         }
         Remove-Item $old -Recurse -Force -ErrorAction SilentlyContinue
         Write-Ok (Ko 'SGFuamlEZWNrIHswfSDshKTsuZjtlaguIOyEpOygleydgCB7MX3sl5Ag7J6I7Ja07JqU' $ver "$env:APPDATA\HanjiDeck") "HanjiDeck $ver installed; settings are in $env:APPDATA\HanjiDeck"
+        try {
+            $null = New-Item -ItemType Directory -Force (Join-Path $env:APPDATA 'HanjiDeck')
+            Set-Content -LiteralPath (Join-Path $env:APPDATA 'HanjiDeck\terms-accepted') -Value $TermsDate -Encoding ASCII
+        } catch { }
 
         $config = Join-Path $env:APPDATA 'HanjiDeck\config.json'
         $autoOff = $false
@@ -793,12 +798,12 @@ function Install-HanjiDeck {
         }
         if ($kind -ne 'android') {
             Write-Info @(
-                (Ko '7JWE7J207Y+wOiDshKTsoJUg7LC9IOKAuiDshLjrtoAg7ISk7KCVIOKAuiDquLDquLAg4oC6IOyVhOydtO2PsCDsm7kg7JWx7JeQ7IScICfslYTsnbTtj7Dsl5DshJwg7IKs7YyM66as66GcIOyTsOq4sCfrpbwg7Lyc6rOgIOyggOyepe2VnCDrkqQg64uk7IucIOyLnOyeke2VtOyalC4=')
-                (Ko '6re464uk7J2MICfslYTsnbTtj7Ag7Jew6rKwJ+ydhCDriITrpbTqs6Ag7JWE7J207Y+wIOy5tOuplOudvOuhnCBRUiDsvZTrk5zrpbwg7LCN7Ja07JqULiBQQ+yZgCDslYTsnbTtj7DsnYAg6rCZ7J2AIOqzteycoOq4sOyXkCDsl7DqsrDrj7wg7J6I7Ja07JW8IO2VtOyalC4=')
+                (Ko '7JWE7J207Y+wOiDshKTsoJUg7LC9IOKAuiDshLjrtoAg7ISk7KCVIOKAuiDquLDquLAg4oC6IOyVhOydtO2PsCDsm7kg7JWx7JeQ7IScICfslYTsnbTtj7Ag7Jew6rKwJ+ydhCDriIzrn6zsmpQu')
+                (Ko 'SGFuamlEZWNr7J20IOyeoOq5kCDri6Tsi5wg7Iuc7J6R7ZWcIOuSpCBRUiDsvZTrk5zqsIAg64KY7Jik66m0IOyVhOydtO2PsCDsubTrqZTrnbzroZwg7LCN7Ja07JqULiBQQ+yZgCDslYTsnbTtj7DsnYAg6rCZ7J2AIOqzteycoOq4sOyXkCDsl7DqsrDrj7wg7J6I7Ja07JW8IO2VtOyalC4=')
                 (Ko '7JWE7J207Y+wIOyXsOqysCDsiJzshJw6IHswfQ==' "https://github.com/$Repo/blob/main/manual/04-connections.md")
             ) @(
-                'iPhone: in the settings window open Settings > Device > iPhone web app, turn on "Use it in Safari on an iPhone", save and restart.'
-                'Then click "Connect an iPhone" and scan the QR code with the iPhone camera. The PC and the iPhone must be on the same router.'
+                'iPhone: in the settings window open Settings > Device > iPhone web app and click "Connect an iPhone".'
+                'HanjiDeck restarts for a moment, then shows a QR code: scan it with the iPhone camera. The PC and the iPhone must be on the same router.'
                 "Connecting an iPhone, step by step (Korean): https://github.com/$Repo/blob/main/manual/04-connections.md"
             )
         }
