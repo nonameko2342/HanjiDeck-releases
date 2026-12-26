@@ -118,15 +118,17 @@ function Confirm-SmartAppControl([int]$State) {
         Write-Caution @(
             (Ko '7Iqk66eI7Yq4IOyVsSDsu6jtirjroaTsnbQg7Lyc7KC4IOyeiOyWtOyalC4g7ISc66qF7J20IOyXhuqxsOuCmCBNaWNyb3NvZnTqsIAg66qo66W064qUIO2UhOuhnOq3uOueqOydgCDsi6TtlonsnYQg66eJ7JWE7JqULg==')
             (Ko 'SGFuamlEZWNrIOyXkOydtOyghO2KuOyXkOuKlCDsvZTrk5wg7ISc66qF7J20IOyXhuyWtOyEnCwg7J20IFBD7JeQ7ISc64qUIFdpbmRvd3PqsIAg7Iuk7ZaJ7J2EIOunieyVhOyalC4=')
-            (Ko '7Iqk66eI7Yq4IOyVsSDsu6jtirjroaTsnYAg64GE7KeAIOunkOyVhCDso7zshLjsmpQuIFdpbmRvd3Mg7YyQ7JeQIOuUsOudvCDri6Tsi5wg7Lyc66Ck66m0IFBDIOy0iOq4sO2ZlOqwgCDtlYTsmpTtlaAg7IiYIOyeiOyWtOyalC4=')
-            (Ko '7J6Q7IS47Z6IOiB7MH0=' "$($Site)#faq-sac")
+            (Ko '7JOw66Ck66m0IOyKpOuniO2KuCDslbEg7Luo7Yq466Gk7J2EIOq6vOyVvCDtlbTsmpQuIOuBhOuptCDrqqjrpbTripQg7ZSE66Gc6re4656o7J2EIOunieyVhCDso7zripQg67O07Zi464+EIO2VqOq7mCDqurzsoLjsmpQu')
+            (Ko '64GE6riwIOyghOyXkCDqvK0gV2luZG93c+u2gO2EsCDsl4XrjbDsnbTtirjtlbQg7KO87IS47JqULiDsmIjsoIQg7YyQ7JeQ7IScIOuBhOuptCBQQ+ulvCDstIjquLDtmZTtlbTslbzrp4wg64uk7IucIOy8pCDsiJgg7J6I7Ja07JqULg==')
+            (Ko 'V2luZG93cyDsobDqsbTqs7wg64GE64qUIOuwqeuylTogezB9' "$($Site)#faq-sac")
         ) @(
             'Smart App Control is on. It blocks programs that are neither signed nor known to Microsoft, and'
             'the HanjiDeck agent is not code-signed, so Windows will refuse to start it on this PC.'
-            'Please keep Smart App Control on: on some Windows versions it cannot be turned back on without resetting the PC.'
-            "More: $($Site)#faq-sac"
+            'To use HanjiDeck, Smart App Control has to be off, which also ends its protection from unknown programs.'
+            'Update Windows before you turn it off: on an older version only resetting the PC can turn it back on.'
+            "Which Windows you need, and how: $($Site)#faq-sac"
         )
-        if (-not (Read-YesNo (Ko '6re4656Y64+EIOyEpOy5mO2VoOq5jOyalD8g7Y+wIOyVseydgCDquZTrpqzsp4Drp4wsIOyXkOydtOyghO2KuOuKlCDsnbQgUEPsl5DshJwg7Iuk7ZaJ65CY7KeAIOyViuyVhOyalC4=') 'Install anyway? The phone app installs, but the agent will not run on this PC.' $false)) {
+        if (-not (Read-YesNo (Ko '6re4656Y64+EIOyEpOy5mO2VoOq5jOyalD8g7Y+wIOyVseydgCDquZTrpqzsp4Drp4wsIOyXkOydtOyghO2KuOuKlCDsiqTrp4jtirgg7JWxIOy7qO2KuOuhpOydhCDqurzslbwg7Iuk7ZaJ64+87JqULg==') 'Install anyway? The phone app installs, but the agent runs only with Smart App Control off.' $false)) {
             Write-Info (Ko '7JWE66y06rKD64+EIOuwm+yngCDslYrqs6Ag64Gd64OI7Ja07JqULg==') 'Nothing was downloaded or changed.'
             return $false
         }
@@ -719,10 +721,12 @@ function Install-HanjiDeck {
                 if ($appControl -and $smartAppControl -eq 1) {
                     Write-Caution @(
                         (Ko 'SGFuamlEZWNr7J2AIOyEpOy5mO2WiOyngOunjCwg7L2U65OcIOyEnOuqheydtCDsl4bslrTshJwg7Iqk66eI7Yq4IOyVsSDsu6jtirjroaTsnbQg7Iuk7ZaJ7J2EIOunieyVhOyalC4=')
-                        (Ko '7Iqk66eI7Yq4IOyVsSDsu6jtirjroaTsnYAg64GE7KeAIOunkOyVhCDso7zshLjsmpQuIOyekOyEuO2eiDogezB9' "$($Site)#faq-sac")
+                        (Ko '7JOw66Ck66m0IOyKpOuniO2KuCDslbEg7Luo7Yq466Gk7J2EIOq6vOyVvCDtlbTsmpQuIFdpbmRvd3Mg7KGw6rG06rO8IOuBhOuKlCDrsKnrspU6IHswfQ==' "$($Site)#faq-sac")
+                        (Ko '64GE6riwIOyghOyXkCDqvK0gV2luZG93c+u2gO2EsCDsl4XrjbDsnbTtirjtlbQg7KO87IS47JqULiDsmIjsoIQg7YyQ7JeQ7IScIOuBhOuptCBQQ+ulvCDstIjquLDtmZTtlbTslbzrp4wg64uk7IucIOy8pCDsiJgg7J6I7Ja07JqULg==')
                     ) @(
                         'HanjiDeck is installed, but Smart App Control will not run it because the agent is not code-signed.'
-                        "Please keep Smart App Control on. More: $($Site)#faq-sac"
+                        "To use it, Smart App Control has to be off. Which Windows you need, and how: $($Site)#faq-sac"
+                        'Update Windows before you turn it off: on an older version only resetting the PC can turn it back on.'
                     )
                 } else {
                     Write-Caution @(
