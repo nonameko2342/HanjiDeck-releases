@@ -156,6 +156,11 @@ footer a { color: inherit; }
 #toc button[aria-current]::before { border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
 #toc small { color: var(--muted); font-size: 13px; font-weight: 400; white-space: nowrap; }
 .way { text-wrap: pretty; margin-bottom: var(--space-3); padding: 0 var(--space-2); color: var(--muted); font-size: 14.5px; }
+.way .pick { display: grid; grid-template-columns: 1fr 1fr; max-width: 340px; margin: var(--space-2) calc(var(--space-2) * -1) 0; }
+.pick button { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-1); min-height: 44px; padding-inline: var(--space-1); color: var(--text); white-space: nowrap; }
+.pick button:hover { background: var(--panel); }
+.pick button[aria-selected="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: none; }
+.pick svg { flex: none; width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .stage { display: flex; flex-direction: column; min-height: 592px; padding: var(--space-4) var(--space-5) 0; }
 .step h3 { font-size: 24px; line-height: 1.35; outline: none; }
 .at { color: var(--accent); font-size: 15px; font-weight: 700; }
@@ -215,7 +220,7 @@ footer a { color: inherit; }
   #toc { display: flex; } #toc li { flex: 1 1 0; min-width: 0; max-width: 88px; } #toc li + li::before { left: calc(-50% + 18px); top: 23px; width: calc(100% - 36px); height: 2px; }
   #toc button { display: grid; grid-template-columns: 28px; justify-content: center; padding: var(--space-2) 0; } #toc button > * { display: none; } #toc button[aria-current] { background: none; }
   .walk.on .way { display: none; }
-  .way { margin-bottom: var(--space-1); padding: 0; } .stage { min-height: 0; padding: var(--space-3) var(--space-4) 0; } .pager { margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-4); border-radius: 0 0 14px 14px; } }
+  .way { margin-bottom: var(--space-1); padding: 0; } .way .pick { margin-inline: 0; } .stage { min-height: 0; padding: var(--space-3) var(--space-4) 0; } .pager { margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-4); border-radius: 0 0 14px 14px; } }
 @media (max-width: 760px) {
   .hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
   .hero .btn { margin-top: var(--space-3); }
@@ -272,6 +277,7 @@ footer a { color: inherit; }
 .cam { position: absolute; inset: 0; background: #2b2b2d; }
 .cam .qr { position: absolute; left: 50%; top: 42px; width: 104px; margin-left: -52px; outline: 3px solid #ffd24d; outline-offset: 7px; }
 .cam > b { position: absolute !important; left: 50%; top: 170px; padding: 6px 14px; border-radius: 99px !important; background: #fff; white-space: nowrap; transform: translateX(-50%); }
+.url { margin: 34px 12px 0; padding: 6px 12px; border-radius: 99px; background: #e2e2e7; font-size: 14px; text-align: center; } .url + h5 { padding-top: 12px; }
 .start { position: absolute; left: 50%; width: min(100% - 28px, 320px); transform: translateX(-50%); top: 22px; padding: 12px; border-radius: 12px; background: #f6f6f6; box-shadow: 0 8px 20px -8px rgb(0 0 0 / .35); }
 .find { padding: 8px 14px; border: 1px solid #c9c9c9; border-bottom: 3px solid #0067c0; border-radius: 99px; background: #fff; font-size: 15px; }
 .best { display: flex; align-items: center; gap: 10px; margin-top: 12px; padding: 8px 10px; border-radius: 8px; background: #e7e7e7; }
@@ -330,7 +336,7 @@ footer a { color: inherit; }
 </head>
 <body>
 <header id="top">
-  <a class="brand" href="#install"><span class="mark"><svg viewBox="20 20 216 216" aria-hidden="true" focusable="false"><path fill="var(--logo-ink)" fill-rule="evenodd" d="M68 20H188A48 48 0 0 1 236 68V188A48 48 0 0 1 188 236H68A48 48 0 0 1 20 188V68A48 48 0 0 1 68 20ZM68 44H120V120H44V68A24 24 0 0 1 68 44ZM136 44H188A24 24 0 0 1 212 68V120H136ZM44 136H120V212H68A24 24 0 0 1 44 188ZM136 136H212V188A24 24 0 0 1 188 212H136Z"/><path fill="var(--logo-seal)" d="M136 44H188A24 24 0 0 1 212 68V120H136Z"/></svg></span>HanjiDeck<span class="ver">v2.1.0</span></a>
+  <a class="brand" href="#install"><span class="mark"><svg viewBox="20 20 216 216" aria-hidden="true" focusable="false"><path fill="var(--logo-ink)" fill-rule="evenodd" d="M68 20H188A48 48 0 0 1 236 68V188A48 48 0 0 1 188 236H68A48 48 0 0 1 20 188V68A48 48 0 0 1 68 20ZM68 44H120V120H44V68A24 24 0 0 1 68 44ZM136 44H188A24 24 0 0 1 212 68V120H136ZM44 136H120V212H68A24 24 0 0 1 44 188ZM136 136H212V188A24 24 0 0 1 188 212H136Z"/><path fill="var(--logo-seal)" d="M136 44H188A24 24 0 0 1 212 68V120H136Z"/></svg></span>HanjiDeck<span class="ver">v2.1.1</span></a>
   <nav class="views" aria-label="메뉴 · Menu">
     <a href="#install"><span lang="ko">설치</span><span lang="en">Install</span></a>
     <a href="#faq"><span lang="ko">자주 묻는 질문(FAQ)</span><span lang="en">FAQ</span></a>
@@ -387,8 +393,13 @@ footer a { color: inherit; }
         </div>
         <div class="walk" data-terms-need hidden>
           <div class="side">
-            <p class="way" data-phone="usb"><span lang="ko">USB 케이블로 연결해요.</span><span lang="en">With a USB cable.</span> <button type="button" class="link" data-to="wifi"><span lang="ko">케이블 없이 하기</span><span lang="en">Without a cable</span></button></p>
-            <p class="way" data-phone="wifi"><span lang="ko">케이블 없이 Wi-Fi로 연결해요.</span><span lang="en">Over Wi-Fi, without a cable.</span> <button type="button" class="link" data-to="usb"><span lang="ko">USB로 하기</span><span lang="en">With USB</span></button></p>
+            <div class="way" data-phone="usb wifi">
+              <p id="wayName"><span lang="ko">연결 방법</span><span lang="en">How to connect</span></p>
+              <div class="tabs pick" role="tablist" aria-labelledby="wayName" data-way-tabs>
+                <button type="button" role="tab" data-to="usb"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22v-5M9 8V2M15 8V2M18 8v5a4 4 0 0 1-4 4h-4a4 4 0 0 1-4-4V8Z"/></svg><span lang="ko">USB 케이블</span><span lang="en">USB cable</span></button>
+                <button type="button" role="tab" data-to="wifi"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h.01M2 8.820a15 15 0 0 1 20 0M5 12.859a10 10 0 0 1 14 0M8.500 16.429a5 5 0 0 1 7 0"/></svg><span lang="ko">케이블 없이</span><span lang="en">Wireless</span></button>
+              </div>
+            </div>
             <p class="way" data-phone="iphone"><span lang="ko">앱스토어 없이 사파리로 써요.</span><span lang="en">In Safari, without the App Store.</span></p>
             <ol id="toc"></ol>
           </div>
@@ -853,11 +864,11 @@ footer a { color: inherit; }
   <section class="step" data-phone="iphone">
     <p class="at" data-short='<span lang="ko">아이폰</span><span lang="en">iPhone</span>'><span lang="ko">아이폰에서</span><span lang="en">On the iPhone</span></p>
     <h3 tabindex="-1"><span lang="ko">홈 화면에서 연결하기</span><span lang="en">Connect from the Home Screen</span></h3>
-    <p class="say"><span lang="ko">번호는 3분 동안만 쓸 수 있어요. 지났으면 설정 창에서 <b>새 번호</b>를 눌러요.</span><span lang="en">The number works for 3 minutes. After that, click <b>New number</b> in the settings window.</span></p>
+    <p class="say"><span lang="ko"><b>번호는 사파리에 넣지 말고, 홈 화면의 HanjiDeck에 넣어요.</b> 3분이 지났으면 설정 창에서 <b>새 번호</b>를 눌러요.</span><span lang="en"><b>Enter the number on the Home Screen, not in Safari.</b> After 3 minutes, click <b>New number</b>.</span></p>
     <div class="pics n3">
       <figure>
-        <figcaption><span lang="ko">사파리로 돌아가 <b>공유&nbsp;› <span class="nb">홈 화면에 추가</span></b>를 눌러요</span><span lang="en">Go back to Safari and tap <b>Share&nbsp;› <span class="nb">Add to Home Screen</span></b></span></figcaption>
-        <div class="tile" aria-hidden="true"><div class="ph ios"><h5><svg class="share" viewBox="0 0 24 24"><path d="M12 15V3M8 6.500l4-3.500 4 3.500M7 10H5v11h14V10h-2"/></svg><span lang="ko">공유</span><span lang="en">Share</span></h5><div class="grp"><div class="row"><span lang="ko">복사</span><span lang="en">Copy</span></div><div class="row"><span lang="ko">책갈피 추가</span><span lang="en">Add Bookmark</span></div><div class="row hl"><span lang="ko">홈 화면에 추가</span><span lang="en">Add to Home Screen</span><i class="go">＋</i></div></div></div></div>
+        <figcaption><span lang="ko">QR 코드를 다시 찍어요. 주소창에 <b><span class="nb">‘보안 안 됨’</span>이 없으면</b> <b>공유&nbsp;› <span class="nb">홈 화면에 추가</span></b>를 눌러요</span><span lang="en">Scan the QR code again. If <b><span class="nb">“Not Secure”</span> is gone</b>, tap <b>Share&nbsp;› <span class="nb">Add to Home Screen</span></b></span></figcaption>
+        <div class="tile" aria-hidden="true"><div class="ph ios"><p class="url"><span lang="ko">PC 주소</span><span lang="en">PC address</span></p><h5><svg class="share" viewBox="0 0 24 24"><path d="M12 15V3M8 6.500l4-3.500 4 3.500M7 10H5v11h14V10h-2"/></svg><span lang="ko">공유</span><span lang="en">Share</span></h5><div class="grp"><div class="row"><span lang="ko">책갈피 추가</span><span lang="en">Add Bookmark</span></div><div class="row hl"><span lang="ko">홈 화면에 추가</span><span lang="en">Add to Home Screen</span><i class="go">＋</i></div></div></div></div>
       </figure>
       <figure>
         <figcaption><span lang="ko">홈 화면에 생긴 <b>HanjiDeck</b>을 열어요</span><span lang="en">Open <b>HanjiDeck</b> on the Home Screen</span></figcaption>
@@ -875,7 +886,7 @@ footer a { color: inherit; }
 </div></div>
       </figure>
     </div>
-    <p class="help"><b><span lang="ko">잘 안 되나요?</span><span lang="en">Stuck?</span></b> <a href="#faq-code"><span lang="ko">번호가 안 맞아요</span><span lang="en">The number is not accepted</span></a></p>
+    <p class="help"><b><span lang="ko">잘 안 되나요?</span><span lang="en">Stuck?</span></b> <a href="#faq-code"><span lang="ko">번호가 안 맞아요</span><span lang="en">The number is not accepted</span></a> <a href="#faq-safari"><span lang="ko">‘보안 안 됨’이 안 없어져요</span><span lang="en">“Not Secure” does not go away</span></a> <a href="#faq-safari"><span lang="ko">사파리에서 이미 연결했어요</span><span lang="en">I already connected in Safari</span></a></p>
   </section>
   <section class="step" data-phone="iphone">
     <p class="at" data-short='PC'><span lang="ko">PC에서</span><span lang="en">On the computer</span></p>
@@ -1283,6 +1294,29 @@ footer a { color: inherit; }
     </div>
   </div>
 </details>
+<details id="faq-safari">
+  <summary><span lang="ko">아이폰에 주소창이나 ‘보안 안 됨’이 보이면 어떻게 하나요?</span><span lang="en">What if the iPhone shows an address bar or “Not Secure”?</span></summary>
+  <div class="answer">
+    <div lang="ko">
+  <p>홈 화면의 HanjiDeck이 아니라 <b>사파리로 열면</b> 주소창이 보여요. ‘보안 안 됨’은 인증서를 설치하지 않았거나 <b>인증서 신뢰 설정</b>을 켜지 않았을 때 나와요.</p>
+      <p>사파리에서 이미 연결했다면 이렇게 바꿔요.</p>
+      <ol>
+        <li>설정 창의 세부 설정&nbsp;› 기기 연결에서, <b>Wi-Fi 키를 가진 폰</b> 목록의 그 아이폰 옆 <b>해제</b>를 눌러요</li>
+        <li>사파리 탭을 닫고, 설치 안내의 <b>아이폰 연결 누르기</b>부터 다시 해요</li>
+        <li>번호는 사파리가 아니라 <b>홈 화면의 HanjiDeck</b>에 넣어요</li>
+      </ol>
+    </div>
+    <div lang="en">
+  <p>The address bar is there when you open it <b>in Safari</b> and not from the Home Screen. “Not Secure” means the certificate is not installed, or not turned on in <b>Certificate Trust Settings</b>.</p>
+      <p>Already connected in Safari? Change it like this.</p>
+      <ol>
+        <li>In the settings window open All settings&nbsp;› Phone connection and click <b>Remove</b> next to that iPhone under <b>Phones with a Wi-Fi key</b></li>
+        <li>Close the Safari tab and do the guide again from <b>Click Connect an iPhone</b></li>
+        <li>Enter the number in <b>HanjiDeck on the Home Screen</b>, not in Safari</li>
+      </ol>
+    </div>
+  </div>
+</details>
 <details id="faq-code">
   <summary><span lang="ko">연결 번호가 맞지 않으면 어떻게 하나요?</span><span lang="en">What if the connection number is not accepted?</span></summary>
   <div class="answer">
@@ -1518,6 +1552,7 @@ function draw() {
   for (const el of document.querySelectorAll('[data-phone], [data-pc]')) el.hidden = !fits(el.dataset.phone, state.phone) || !fits(el.dataset.pc, state.pc);
   for (const list of document.querySelectorAll('[data-phone-tabs]')) markTabs(list, (b) => (b.dataset.to === 'iphone') === (state.phone === 'iphone'));
   for (const list of document.querySelectorAll('[data-os-tabs]')) markTabs(list, (b) => b.dataset.os === state.pc);
+  markTabs(document.querySelector('[data-way-tabs]'), (b) => b.dataset.to === state.phone);
   const list = mine();
   state.at = Math.min(Math.max(state.at, 0), list.length - 1);
   for (const s of steps) s.hidden = s !== list[state.at];
@@ -1552,7 +1587,7 @@ byId('prev').addEventListener('click', () => go(state.at - 1));
 function choosePhone(phone) { if (phone !== state.phone) { state.phone = phone; state.at = 0; } draw(); }
 for (const list of document.querySelectorAll('[data-phone-tabs]')) wireTabs(list, (b) => { if (b.dataset.to === 'iphone' || state.phone === 'iphone') choosePhone(b.dataset.to); });
 for (const list of document.querySelectorAll('[data-os-tabs]')) wireTabs(list, (b) => { state.pc = b.dataset.os; draw(); });
-for (const b of document.querySelectorAll('.way [data-to]')) b.addEventListener('click', () => choosePhone(b.dataset.to));
+wireTabs(document.querySelector('[data-way-tabs]'), (b) => choosePhone(b.dataset.to));
 
 const topics = document.querySelector('[data-faq-tabs]');
 function showTopic(name) { markTabs(topics, (b) => b.dataset.topic === name); for (const g of document.querySelectorAll('.faq-group')) g.hidden = g.dataset.group !== name; }
