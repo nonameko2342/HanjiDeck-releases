@@ -78,7 +78,7 @@ Windows 11의 **스마트 앱 컨트롤**은 코드 서명이 없거나 Microsof
 - 회사·학교 PC에서 ‘정책이 막았다’고 나오면, 관리자에게 HanjiDeck.exe를 허용해 달라고 해 주세요.
 - Microsoft의 설명: [스마트 앱 컨트롤 FAQ](https://support.microsoft.com/ko-kr/windows/smart-app-control-faq-285ea03d-fa88-4d56-882e-6698afdb7003)
 
-설치 안내 페이지의 [문제가 생기면](https://nonameko2342.github.io/HanjiDeck-releases/#faq)에도 같은 안내가 있어요.
+첫 페이지의 [자주 묻는 질문](https://nonameko2342.github.io/HanjiDeck-releases/#faq)에도 같은 안내가 있어요.
 
 ## 시작 메뉴에 HanjiDeck이 안 보여요
 

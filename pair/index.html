@@ -1,74 +1,192 @@
 <!doctype html>
-<html lang="en">
+<html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta name="robots" content="noindex">
-<title>Pair HanjiDeck</title>
+<title>HanjiDeck — 폰 연결 · Pair a phone</title>
 <link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../fonts/gowun-batang/fonts.css">
+<script>
+(() => {
+  const root = document.documentElement;
+  let lang = null, theme = null;
+  try { lang = localStorage.getItem('hanjideck-site-lang'); theme = localStorage.getItem('hanjideck-site-theme'); } catch (_) {}
+  root.lang = root.dataset.lang = lang === 'ko' || lang === 'en' ? lang : (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
+  if (theme === 'light' || theme === 'dark') root.dataset.theme = theme;
+})();
+</script>
 <style>
-:root { --bg: #07090d; --panel: #10141b; --line: #232a35; --text: #eef2f6; --muted: #8a94a3; --accent: #2dd4bf; --warn: #f59e0b; color-scheme: dark; }
-* { box-sizing: border-box; margin: 0; }
-body { background: var(--bg); color: var(--text); font: 16px/1.5 "Segoe UI", system-ui, -apple-system, sans-serif; min-height: 100vh; }
-.wrap { max-width: 520px; margin: 0 auto; padding: 32px 16px; }
-header { display: flex; align-items: center; gap: 10px; margin-bottom: 20px; }
-header img { width: 32px; height: 32px; }
-h1 { font-size: 20px; }
-.card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 18px; margin-bottom: 14px; }
-.card h2 { font-size: 17px; margin-bottom: 6px; }
-.muted { color: var(--muted); font-size: 14px; }
-.btn { display: block; text-align: center; text-decoration: none; font-weight: 600; border-radius: 12px; padding: 14px; margin-top: 14px; }
-.primary { background: var(--accent); color: #062b26; }
-.secondary { border: 1px solid var(--line); color: var(--text); }
-.warn { color: var(--warn); }
-code { font-size: 13px; }
+:root {
+  color-scheme: light;
+  --bg: #efece6; --panel: #f8f6f1; --panel-2: #e8e3da; --line: #d6cfc2; --text: #1f1c18; --muted: #696157;
+  --accent: #a3302a; --accent-ink: #fff8f0; --logo-ink: #2b2620; --logo-seal: #b23a2f; --frame: #1a1815;
+  --font-display: 'Gowun Batang', 'Batang', '바탕', serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 32px;
+}
+:root[data-theme='dark'] { color-scheme: dark;
+  --bg: #17150f; --panel: #1f1c16; --panel-2: #29241d; --line: #3a342a; --text: #ede7dc; --muted: #a69d8f;
+  --accent: #e0675a; --accent-ink: #17150f; --logo-ink: #ede7dc; --logo-seal: #e0675a; --frame: #5d564a; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) { color-scheme: dark;
+  --bg: #17150f; --panel: #1f1c16; --panel-2: #29241d; --line: #3a342a; --text: #ede7dc; --muted: #a69d8f;
+  --accent: #e0675a; --accent-ink: #17150f; --logo-ink: #ede7dc; --logo-seal: #e0675a; --frame: #5d564a; } }
+
+*, ::before, ::after { box-sizing: border-box; }
+* { margin: 0; }
+[hidden] { display: none !important; }
+html { scrollbar-gutter: stable; -webkit-text-size-adjust: 100%; -webkit-tap-highlight-color: transparent; }
+body { display: flex; flex-direction: column; min-height: 100vh; background: var(--bg); color: var(--text); font: 16px/1.6 "Segoe UI", "Malgun Gothic", system-ui, -apple-system, sans-serif; word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+html[data-lang="ko"] [lang="en"], html[data-lang="en"] [lang="ko"] { display: none !important; }
+main { flex: 1 0 auto; width: 100%; max-width: 1200px; margin: 0 auto; padding: var(--space-5) var(--space-4); }
+h1, h2 { font-family: var(--font-display); font-weight: 700; letter-spacing: -.01em; line-height: 1.35; text-wrap: balance; }
+h2 { font-size: 26px; }
+a { color: var(--accent); }
+button { font: inherit; color: inherit; }
+button, a, summary { touch-action: manipulation; }
+:focus-visible { outline: 3px solid color-mix(in srgb, var(--accent) 55%, transparent); outline-offset: 2px; }
+.lead, .muted { color: var(--muted); }
+.lead { margin-top: var(--space-1); }
+.note { color: var(--muted); font-size: 14.5px; }
+.link { padding: 0; border: 0; background: none; color: var(--accent); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+header { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--space-2) var(--space-5); padding: 0 max(var(--space-4), calc((100% - 1200px) / 2 + var(--space-4)));
+  border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 92%, transparent); backdrop-filter: blur(8px); }
+.brand { display: inline-flex; align-items: baseline; gap: var(--space-2); color: var(--text); font-family: var(--font-display); font-size: 19px; font-weight: 700; letter-spacing: -.01em; text-decoration: none; white-space: nowrap; }
+.brand .mark { align-self: center; display: flex; margin-right: 2px; }
+.brand .mark svg { display: block; width: auto; height: 1.3em; }
+.brand .ver { color: var(--muted); font: 400 12px/1 "Segoe UI", system-ui, sans-serif; }
+.views { display: flex; gap: var(--space-2); }
+.views a { display: flex; align-items: center; justify-content: center; min-width: 48px; min-height: 64px; padding: 0 var(--space-2); border-bottom: 3px solid transparent; border-top: 3px solid transparent; color: var(--muted); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.views a:hover { color: var(--text); }
+.views a[aria-current] { border-bottom-color: var(--accent); color: var(--text); }
+.tools { display: flex; align-items: center; gap: var(--space-2); margin-left: auto; }
+.hbtn { flex: none; display: inline-grid; place-items: center; width: 34px; height: 32px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: var(--text); cursor: pointer; }
+.lang { position: relative; }
+.lang-trigger { display: inline-flex; align-items: center; gap: var(--space-2); min-height: 32px; padding: var(--space-1) var(--space-2); border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); font-size: 12.5px; white-space: nowrap; cursor: pointer; }
+.hbtn svg, .lang svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hbtn svg { width: 17px; height: 17px; }
+.lang svg { flex: none; width: 16px; height: 16px; }
+.lang .chev { width: 14px; height: 14px; transition: transform .15s; }
+.lang.open .chev { transform: rotate(180deg); }
+.lang-pop { position: absolute; right: 0; top: calc(100% + 6px); z-index: 30; min-width: 220px; padding: var(--space-2); border-radius: 12px; background: var(--panel); box-shadow: 0 0 0 1px var(--line), 0 6px 20px rgb(0 0 0 / .15); font-size: 14px;
+  transform-origin: top right; transition: opacity 150ms var(--ease-out), scale 150ms var(--ease-out); }
+@starting-style { .lang-pop { opacity: 0; scale: .97; } }
+.lang-pop button { display: block; width: 100%; padding: var(--space-2); border: 0; border-radius: 6px; background: transparent; text-align: start; cursor: pointer; }
+.lang-pop button:is(:hover, :focus-visible) { background: var(--panel-2); }
+.lang-pop ul { margin-top: var(--space-2); padding: 0; list-style: none; }
+.lang-pop .sub, .lang-cur { color: var(--muted); font-size: 13px; }
+.lang-cur { padding: var(--space-2); border-bottom: 1px solid var(--line); }
+.lang-cur strong { color: var(--text); }
+@media (pointer: coarse) { .hbtn { width: 44px; height: 44px; } .lang-trigger { justify-content: center; min-width: 44px; min-height: 44px; } .lang-pop button { min-height: 44px; } }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: var(--space-2); min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); font-weight: 600; text-decoration: none; cursor: pointer; }
+.btn:hover { background: var(--panel-2); border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+.btn.primary { border-color: transparent; background: var(--accent); color: var(--accent-ink); }
+.btn.primary:hover { background: color-mix(in srgb, var(--accent) 88%, var(--text)); }
+.cmd { display: flex; align-items: center; gap: var(--space-2); padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
+.cmd code { flex: 1; min-width: 0; overflow-wrap: anywhere; font: 14px/1.55 ui-monospace, Consolas, Menlo, monospace; }
+.cmd.prompt { align-items: flex-start; }
+.cmd.prompt code { white-space: pre-wrap; font: 15px/1.6 "Segoe UI", "Malgun Gothic", system-ui, sans-serif; }
+.cmd .btn { flex: none; min-width: 72px; }
+.nb { white-space: nowrap; }
+.win { display: inline-block; width: 13px; height: 13px; margin-right: var(--space-1); vertical-align: -1px; background: linear-gradient(currentColor 0 0) 0 0 / 6px 6px no-repeat, linear-gradient(currentColor 0 0) 100% 0 / 6px 6px no-repeat, linear-gradient(currentColor 0 0) 0 100% / 6px 6px no-repeat, linear-gradient(currentColor 0 0) 100% 100% / 6px 6px no-repeat; }
+kbd { display: inline-block; min-width: 28px; padding: 0 var(--space-2); border: 1px solid var(--line); border-bottom-width: 3px; border-radius: 6px; background: var(--panel); font: 600 14px/1.6 "Segoe UI", system-ui, sans-serif; text-align: center; white-space: nowrap; }
+.tabs { display: inline-flex; gap: var(--space-1); padding: var(--space-1); border: 1px solid var(--line); border-radius: 11px; background: var(--panel-2); }
+.tabs button { min-height: 36px; padding: var(--space-1) var(--space-3); border: 0; border-radius: 8px; background: none; color: var(--muted); font-size: 15px; font-weight: 600; cursor: pointer; }
+.tabs button:hover { color: var(--text); }
+.tabs button[aria-selected="true"] { background: var(--panel); color: var(--text); box-shadow: 0 0 0 1px var(--line), 0 1px 3px rgb(0 0 0 / .12); }
+@media (pointer: coarse) { .tabs button { min-height: 44px; } }
+
+.hm-terms { width: min(560px, calc(100% - 32px)); margin: auto; border: 1px solid var(--line); border-radius: 14px; padding: var(--space-4) var(--space-4) var(--space-3); background: var(--panel); color: var(--text); box-shadow: 0 24px 60px -20px rgb(0 0 0 / .45); }
+.hm-terms::backdrop { background: rgb(20 16 10 / .5); }
+.hm-terms-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-2); }
+.hm-terms h2 { font-size: 22px; outline: none; }
+.hm-terms ul { margin: var(--space-3) 0; padding-left: var(--space-4); }
+.hm-terms li { margin: var(--space-2) 0; text-wrap: pretty; }
+.hm-terms-btns { display: flex; justify-content: flex-end; gap: var(--space-2); margin-top: var(--space-4); }
+.gate { padding: var(--space-5) var(--space-4); text-align: center; }
+.gate .btn { margin-top: var(--space-3); }
+
+footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+footer p { display: flex; flex-wrap: wrap; gap: var(--space-1) var(--space-4); max-width: 1200px; margin: 0 auto; padding: var(--space-3) var(--space-4); }
+footer a { color: inherit; }
+@media (max-width: 760px) {
+  main { padding: var(--space-4) var(--space-3); }
+  header { position: static; flex-wrap: wrap; padding: var(--space-2) var(--space-3) 0; }
+  .views { order: 3; width: 100%; margin: 0 calc(var(--space-2) * -1); }
+  .views a { min-height: 48px; }
+  .lang-trigger .label { display: none; }
+  footer p { padding: var(--space-3); }
+  footer a { padding: var(--space-1) 0; }
+}
+@media (max-width: 420px) { .hm-terms-btns .btn { flex: 1; } }
+@media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: .001ms !important; } }
 </style>
+<style>
+main { max-width: 560px; padding: var(--space-4) var(--space-3) var(--space-5); }
+.card { margin-top: var(--space-3); padding: var(--space-4) var(--space-3); border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+.card h2 { font-size: 22px; }
+.card > * + *, .plain > * + * { margin-top: var(--space-3); }
+.code { padding: var(--space-3); border-radius: 10px; background: var(--panel-2); text-align: center; }
+.code b { display: block; font: 700 30px/1.3 ui-monospace, Consolas, Menlo, monospace; letter-spacing: 2px; }
+.from { font-size: 15px; overflow-wrap: anywhere; }
+.card .btn { width: 100%; min-height: 52px; font-size: 17px; }
+#plain { display: inline-block; }
+.card ul { padding-left: var(--space-4); }
+.card li + li { margin-top: var(--space-2); }
+.plain { margin-top: var(--space-4); padding: 0 var(--space-3); }
+</style>
+<noscript><style>#noJs [lang="en"] { display: block !important; }</style></noscript>
 </head>
 <body>
-<div class="wrap">
-  <header><img src="../favicon.ico" alt=""><h1>Pair HanjiDeck</h1></header>
+<main>
+  <p class="brand"><span class="mark"><svg viewBox="20 20 216 216" aria-hidden="true" focusable="false"><path fill="var(--logo-ink)" fill-rule="evenodd" d="M68 20H188A48 48 0 0 1 236 68V188A48 48 0 0 1 188 236H68A48 48 0 0 1 20 188V68A48 48 0 0 1 68 20ZM68 44H120V120H44V68A24 24 0 0 1 68 44ZM136 44H188A24 24 0 0 1 212 68V120H136ZM44 136H120V212H68A24 24 0 0 1 44 188ZM136 136H212V188A24 24 0 0 1 188 212H136Z"/><path fill="var(--logo-seal)" d="M136 44H188A24 24 0 0 1 212 68V120H136Z"/></svg></span>HanjiDeck<span class="ver">v2.1.0</span></p>
+  <noscript><div class="card" id="noJs">
+    <p lang="ko">자바스크립트를 켜야 폰을 연결할 수 있어요.</p>
+    <p lang="en">Turn on JavaScript to pair this phone.</p>
+  </div></noscript>
 
-  <div class="card" id="ok" hidden>
-    <h2>Pair this phone with a computer?</h2>
-    <p class="muted">“<span id="pc"></span>” at <span id="hosts"></span>. Check that the computer's pairing window shows the code
-      <b id="check"></b>, and continue only if you started pairing there.</p>
-    <a class="btn primary" id="open" href="#">Open in HanjiDeck</a>
-    <p class="muted" id="plainWrap" hidden style="margin-top:10px">Did a store open instead? Some browsers send app links there;
-      <a id="plain" href="#" style="color:var(--accent)">open the pairing link directly</a>. If Android then asks which app to
-      open it with, choose HanjiDeck: another app that accepts these links would get the pairing code.</p>
-    <p class="muted" style="margin-top:10px">The pairing code works once, for 5 minutes. If it expired, start pairing again on the computer.</p>
-  </div>
+  <section class="card" id="ok" hidden>
+    <h2><span lang="ko">이 PC와 연결할까요?</span><span lang="en">Pair with this computer?</span></h2>
+    <p class="from"><b id="pc"></b><span id="hosts" hidden></span></p>
+    <div class="code"><span class="muted"><span lang="ko">확인할 코드</span><span lang="en">Code to check</span></span><b id="check"></b></div>
+    <p><span lang="ko"><b>PC 설정 창의 코드와 같을 때만</b> 눌러 주세요. PC에서 직접 시작한 연결이 아니면 이 페이지를 닫아요.</span><span lang="en">Continue <b>only if the settings window on the computer shows the same code</b>. If you did not start pairing there yourself, close this page.</span></p>
+    <a class="btn primary" id="open" href="#"><span lang="ko">HanjiDeck 앱에서 열기</span><span lang="en">Open in HanjiDeck</span></a>
+    <p class="note"><span lang="ko">코드는 5분 동안 한 번만 쓸 수 있어요. 지났으면 PC에서 <b>Wi-Fi로 기기 페어링</b>을 다시 눌러요.</span><span lang="en">The code works once, for 5 minutes. After that, click <b>Pair a phone over Wi-Fi</b> on the computer again.</span></p>
+    <p class="note" id="plainWrap" hidden><span lang="ko">앱 대신 스토어가 열렸나요?</span><span lang="en">Did a store open instead?</span>
+      <a id="plain" href="#"><span lang="ko">연결 링크 바로 열기</span><span lang="en">Open the pairing link directly</span></a><br>
+      <span lang="ko">어떤 앱으로 열지 물으면 <b>꼭 HanjiDeck</b>을 골라요. 다른 앱을 고르면 그 앱이 연결 코드를 받아요.</span><span lang="en">If Android asks which app to use, <b>choose HanjiDeck</b>: another app would get the pairing code.</span></p>
+  </section>
 
-  <div class="card" id="bad" hidden>
-    <h2 class="warn">This pairing link is incomplete</h2>
-    <p class="muted">Scan the QR code again from HanjiDeck on the computer: Settings › Phone connection › Connect without a cable › Pair a phone over Wi-Fi.</p>
-  </div>
+  <section class="card" id="bad" hidden>
+    <h2><span lang="ko">연결 링크가 온전하지 않아요</span><span lang="en">This pairing link is incomplete</span></h2>
+    <p><span lang="ko">QR 코드를 다시 찍어 주세요. PC 설정 창의 <b>세부 설정&nbsp;› 기기 연결&nbsp;› Wi-Fi로 기기 페어링</b>에 있어요.</span><span lang="en">Scan the QR code again. It is in the settings window on the computer: <b>All settings&nbsp;› Phone connection&nbsp;› Pair a phone over Wi-Fi</b>.</span></p>
+  </section>
 
-  <div class="card" id="cannotOpen" hidden>
-    <h2 class="warn">The HanjiDeck app didn't open</h2>
-    <p class="muted">If HanjiDeck isn't installed yet, use the download button below, then scan the QR code again.
-      If it's already installed, try one of these options:</p>
-    <ul class="muted" style="margin:8px 0 0 18px;padding:0">
-      <li>scan the code with the phone's camera, or open the pairing page in Chrome, which hands app links to the app
-        reliably;</li>
-      <li>or use the direct pairing link the pairing page shows under <b>Open in HanjiDeck</b>;</li>
-      <li>or skip Wi-Fi pairing: plug the phone in once over USB and the agent pairs it there.</li>
+  <section class="card" id="cannotOpen" hidden>
+    <h2><span lang="ko">HanjiDeck 앱이 열리지 않았어요</span><span lang="en">The HanjiDeck app didn't open</span></h2>
+    <p><span lang="ko"><b>앱이 없으면</b> 아래에서 받아 설치한 뒤, QR 코드를 다시 찍어요.</span><span lang="en"><b>If HanjiDeck isn't installed yet</b>, download it below, then scan the QR code again.</span></p>
+    <p><span lang="ko"><b>앱이 있으면</b> 이렇게 해 봐요.</span><span lang="en"><b>If it is installed</b>, try one of these.</span></p>
+    <ul>
+      <li><span lang="ko">폰 카메라로 QR 코드를 다시 찍고, 페이지를 <b>Chrome</b>으로 열어요</span><span lang="en">Scan the code with the phone's camera again and open the page in <b>Chrome</b></span></li>
+      <li><span lang="ko">다시 열린 페이지에서 단추 아래의 <b>연결 링크 바로 열기</b>를 눌러요</span><span lang="en">On that page, use <b>Open the pairing link directly</b> under the button</span></li>
+      <li><span lang="ko">폰을 PC에 <b>USB로 한 번</b> 꽂아요. PC가 알아서 연결해요</span><span lang="en">Plug the phone into the computer <b>once over USB</b>; it is paired there</span></li>
     </ul>
-    <p class="muted" style="margin-top:10px">The pairing code works once, for 5 minutes; start pairing again if it
-      expired.</p>
-  </div>
+    <p class="note"><span lang="ko">코드는 5분 동안 한 번만 쓸 수 있어요. 지났으면 PC에서 <b>Wi-Fi로 기기 페어링</b>을 다시 눌러요.</span><span lang="en">The code works once, for 5 minutes. After that, click <b>Pair a phone over Wi-Fi</b> on the computer again.</span></p>
+  </section>
 
-  <div class="card">
-    <h2>No HanjiDeck app yet?</h2>
-    <p class="muted">Install it first (Android 5.0 or later), then scan the QR code again.</p>
-    <a class="btn secondary" href="https://github.com/nonameko2342/HanjiDeck-releases/releases/latest">Download the app</a>
-  </div>
+  <section class="card">
+    <h2><span lang="ko">앱이 아직 없나요?</span><span lang="en">No HanjiDeck app yet?</span></h2>
+    <p><span lang="ko"><b>HanjiDeck-2.1.0.apk</b>를 받아 설치한 뒤 QR 코드를 다시 찍어요. 안드로이드 5.0 이상이면 돼요.</span><span lang="en">Download and install <b>HanjiDeck-2.1.0.apk</b> (Android 5.0 or later), then scan the QR code again.</span></p>
+    <a class="btn" href="https://github.com/nonameko2342/HanjiDeck-releases/releases/latest"><span lang="ko">앱 받기</span><span lang="en">Download the app</span></a>
+  </section>
 
-  <p class="muted">This page runs only in your browser. The pairing details are in the part of the link after <code>#</code>,
-    which browsers never send to a server, and the page removes them from your history.
-    <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/11-privacy.md" style="color:var(--accent)">Privacy policy</a></p>
-</div>
+  <div class="plain">
+    <p class="note"><span lang="ko">이 페이지는 이 폰의 브라우저 안에서만 움직여요. 연결 정보는 주소의 <code>#</code> 뒤에 있어서 인터넷으로 보내지 않고, 방문 기록에서도 지워요.</span><span lang="en">This page runs only in your browser. The pairing details are in the part of the link after <code>#</code>, which browsers never send to a server, and the page removes them from your history.</span> <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/11-privacy.md"><span lang="ko">개인정보</span><span lang="en">Privacy (Korean)</span></a></p>
+  </div>
+</main>
 <script>
 (() => {
   const raw = location.hash.slice(1);

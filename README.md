@@ -18,7 +18,7 @@
 
 ## 한국어
 
-**[설치 안내 페이지](https://nonameko2342.github.io/HanjiDeck-releases/#install)에서 그림을 따라 하면 돼요.** **안드로이드**는 폰에서 USB 디버깅 켜기 → PC에서 명령 한 줄 → 폰에서 허용, 세 단계예요. 설치 명령이 PC 프로그램과 폰 앱을 함께 깔아 줘서 파일을 따로 받을 필요는 없어요.
+**[설치 안내 페이지](https://nonameko2342.github.io/HanjiDeck-releases/#install)에서 그림을 따라 하면 돼요.** 폰을 고르면 한 단계씩 보여 줘요. **안드로이드**는 폰에서 USB 디버깅 켜기 → PC에서 명령 한 줄 → 폰에서 허용 순서예요. 설치 명령이 PC 프로그램과 폰 앱을 함께 깔아 줘서 파일을 따로 받을 필요는 없어요.
 
 **아이폰**은 앱 없이 사파리로 써요. PC에서 같은 명령을 실행하고 폰 종류를 물으면 아이폰(2)을 골라요. 설치한 뒤 설정 창의 세부 설정 › 기기 › 아이폰 웹 앱에서 연결해요 — [설명서 4장](manual/04-connections.md#아이폰-사파리-웹-앱).
 
@@ -65,7 +65,7 @@ curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/mai
 
 ## English
 
-**Follow the pictures on the [install page](https://nonameko2342.github.io/HanjiDeck-releases/#install).** **Android** takes three steps: turn on USB debugging on the phone → run one command on the PC → allow it on the phone. The command installs both the PC program and the phone app, so there is nothing else to download.
+**Follow the pictures on the [install page](https://nonameko2342.github.io/HanjiDeck-releases/#install).** Pick your phone there and it shows one step at a time. **Android**: turn on USB debugging on the phone → run one command on the PC → allow it on the phone. The command installs both the PC program and the phone app, so there is nothing else to download.
 
 An **iPhone** uses Safari, with no app: run the same command on the PC and answer iPhone (2) when it asks which phone, then connect it under Settings › Device › iPhone web app in the settings window — [manual chapter 4](manual/04-connections.md#아이폰-사파리-웹-앱) (Korean).
 
