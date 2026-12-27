@@ -2,7 +2,7 @@
 set -euo pipefail
 
 repo="nonameko2342/HanjiDeck-releases"
-reports_repo="nonameko2342/HanjiDeck-reports"
+reports_page="https://nonameko2342.github.io/HanjiDeck-releases/report/"
 package="com.hanjideck.panel"
 settings_url="http://127.0.0.1:8775"
 
@@ -18,7 +18,7 @@ ok() { printf '    %sOK  %s%s\n' "$c_ok" "$1" "$c_off"; }
 caution() { printf '    %s!   %s%s\n' "$c_warn" "$1" "$c_off"; }
 die() {
   printf '\n%sSetup stopped: %s%s\n' "$c_err" "$1" "$c_off" >&2
-  printf '%sHelp: https://github.com/%s/blob/main/manual/09-troubleshooting.md  -  issues: https://github.com/%s/issues%s\n' "$c_err" "$repo" "$reports_repo" "$c_off" >&2
+  printf '%sHelp: https://github.com/%s/blob/main/manual/09-troubleshooting.md  -  issues: %s%s\n' "$c_err" "$repo" "$reports_page" "$c_off" >&2
   exit 1
 }
 have() { command -v "$1" >/dev/null 2>&1; }
@@ -738,7 +738,7 @@ main() {
 
   if [ "$start" = 0 ]; then
     step 'Done (not started)'
-    info "Start it with $app/HanjiDeck"
+    info "Start it with \"$app/HanjiDeck\""
   else
     step 'Starting HanjiDeck'
     start_agent
@@ -750,8 +750,12 @@ main() {
     done
     if [ "$up" = 1 ] && [ "$older" = 1 ] && [ "$auto_off" = 0 ] && auto_update_off "$config"; then auto_off=1; fi
     if [ "$up" = 1 ]; then
-      ok "HanjiDeck is running: open its settings from the menu bar / tray icon, or start HanjiDeck again"
-      if [ "$os" = osx ] || [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then ("$app/HanjiDeck" >/dev/null 2>&1 &) || true; fi
+      if [ "$os" = osx ] || [ -n "${DISPLAY:-}${WAYLAND_DISPLAY:-}" ]; then
+        ok 'HanjiDeck is running, and its settings open in your browser'
+        ("$app/HanjiDeck" >/dev/null 2>&1 &) || true
+      else ok 'HanjiDeck is running'; fi
+      info 'To open the settings again later, run this in a terminal / 나중에 설정 창을 다시 열려면 터미널에서:'
+      info "  \"$app/HanjiDeck\""
     else
       caution "The agent did not answer. Its log: $(dirname "$app")/agent.log"
     fi

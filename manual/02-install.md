@@ -24,6 +24,40 @@ irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup
 curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.sh | bash
 ```
 
+### Linux에서 다른 점
+
+**화면과 브라우저가 있는 데스크톱 Linux**에서 써요. 실제 Linux PC에서는 아직 확인하지 못했어요. 안 되면 [제보](https://nonameko2342.github.io/HanjiDeck-releases/report/)로 알려 주세요.
+
+| | |
+|---|---|
+| 지원하는 곳 | x64·ARM64 데스크톱 배포판, glibc 2.27 이상 (우분투 18.04부터) |
+| 지원하지 않는 곳 | 시놀로지·QNAP 같은 **NAS**, 화면 없는 **서버** |
+| 설치되지 않는 곳 | Alpine처럼 glibc가 아닌 배포판 |
+
+NAS와 서버를 지원하지 않는 까닭은 설정 창이 그 컴퓨터의 브라우저로만 열리기 때문이에요.
+
+- **못 하는 것**: 화면 꾸미기, Wi-Fi 연결, 아이폰 연결. 모두 설정 창에서 해요.
+- **될 수도 있는 것**: 안드로이드를 USB로 꽂으면 설정 창 없이 연결되어 기본 화면은 나올 수 있어요. 다만 NAS에서 USB 기기를 쓸 권한이 따로 필요할 수 있고, 실제로 되는지는 확인하지 못했어요. 시놀로지는 DSM 7.2 이상이어야 켜져요.
+
+NAS의 온도나 남은 용량을 보고 싶으면 HanjiDeck은 PC에 두고 NAS가 [웹훅](07-rules-webhooks.md#다른-pc서버에서-보내기)으로 값을 보내게 해 주세요.
+
+Windows와 다른 기능도 있어요.
+
+- **Linux에서 안 되는 것**: 전원 제어(절전·다시 시작·끄기), 전원 관리 옵션, 클립보드 기록, 기기 마이크를 PC 마이크로 쓰기
+- **모니터 밝기**: KDE Plasma 6.2 이상에서만 돼요.
+- **따로 깔아야 하는 것**: 재생 중인 음악은 `playerctl`, 볼륨은 `wpctl`이나 `pactl`이 있어야 해요. 없으면 설치 스크립트가 깔지 물어요. 단축키로 키를 누르려면 X11은 `xdotool`, Wayland는 `ydotool`(또는 `wtype`)을 직접 깔아요.
+
+### 설정 창 다시 열기 (Linux · macOS)
+
+Linux와 macOS에는 트레이 아이콘이 없어요. HanjiDeck이 켜져 있을 때 터미널에서 한 번 더 실행하면 설정 창이 열려요.
+
+| | |
+|---|---|
+| macOS | `"$HOME/Library/Application Support/HanjiDeck/app/HanjiDeck"` |
+| Linux | `~/.local/share/HanjiDeck/app/HanjiDeck` |
+
+한 번 열면 그 브라우저에서는 `http://127.0.0.1:8775` 로도 열리니 즐겨찾기에 넣어 두세요. 30일 넘게 열지 않으면 다시 잠겨서 위의 명령으로 한 번 열어야 해요.
+
 ## 설치 스크립트가 하는 일
 
 HanjiDeck 폴더 밖의 일을 하기 전에는 먼저 물어봐요.

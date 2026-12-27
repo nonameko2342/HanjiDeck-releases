@@ -11,7 +11,7 @@
   <a href="manual/README.md">설명서 · Manual</a> ·
   <a href="https://nonameko2342.github.io/HanjiDeck-releases/versions/">과거 버전 · Older versions</a> ·
   <a href="https://nonameko2342.github.io/HanjiDeck-releases/#uninstall">지우기 · Uninstall</a> ·
-  <a href="https://github.com/nonameko2342/HanjiDeck-reports/issues/new/choose">오류·건의 · Report</a>
+  <a href="https://nonameko2342.github.io/HanjiDeck-releases/report/">제보·질문 · Report</a>
 </p>
 
 ---
@@ -21,6 +21,8 @@
 **[설치 안내 페이지](https://nonameko2342.github.io/HanjiDeck-releases/#install)에서 그림을 따라 하면 돼요.** **안드로이드**는 폰에서 USB 디버깅 켜기 → PC에서 명령 한 줄 → 폰에서 허용, 세 단계예요. 설치 명령이 PC 프로그램과 폰 앱을 함께 깔아 줘서 파일을 따로 받을 필요는 없어요.
 
 **아이폰**은 앱 없이 사파리로 써요. PC에서 같은 명령을 실행하고 폰 종류를 물으면 아이폰(2)을 골라요. 설치한 뒤 설정 창의 세부 설정 › 기기 › 아이폰 웹 앱에서 연결해요 — [설명서 4장](manual/04-connections.md#아이폰-사파리-웹-앱).
+
+**PC**는 Windows 10·11, Mac, 데스크톱 Linux(우분투처럼 화면이 있는 것)예요. 시놀로지 같은 NAS와 화면 없는 서버는 지원하지 않아요 — [Linux에서 다른 점](manual/02-install.md#linux에서-다른-점).
 
 <details>
 <summary>명령만 필요하면</summary>
@@ -66,6 +68,8 @@ curl -fsSL https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/mai
 **Follow the pictures on the [install page](https://nonameko2342.github.io/HanjiDeck-releases/#install).** **Android** takes three steps: turn on USB debugging on the phone → run one command on the PC → allow it on the phone. The command installs both the PC program and the phone app, so there is nothing else to download.
 
 An **iPhone** uses Safari, with no app: run the same command on the PC and answer iPhone (2) when it asks which phone, then connect it under Settings › Device › iPhone web app in the settings window — [manual chapter 4](manual/04-connections.md#아이폰-사파리-웹-앱) (Korean).
+
+The **PC** can be Windows 10 or 11, a Mac, or desktop Linux (with a screen, such as Ubuntu). A NAS such as Synology, or a server without a screen, is not supported — [what differs on Linux](manual/02-install.md#linux에서-다른-점) (Korean).
 
 <details>
 <summary>Just the commands</summary>

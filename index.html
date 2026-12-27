@@ -41,6 +41,7 @@ html[data-lang="ko"] [lang="en"], html[data-lang="en"] [lang="ko"] { display: no
 .hero h2 em { font-style: normal; color: var(--accent); }
 .hero p { color: var(--muted); font-size: 16px; max-width: 640px; margin-top: var(--space-3); }
 .actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.hero .note { font-size: 14px; }
 .btn { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 11px; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); color: var(--text); background: var(--panel); }
 .btn.primary { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
 .btn:hover { border-color: var(--accent); }
@@ -229,7 +230,7 @@ details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
   <header>
     <img src="logo.svg" alt="">
     <h1>HanjiDeck</h1>
-    <span class="ver">2.0.0</span>
+    <span class="ver">2.1.0</span>
     <div class="langs" role="group" aria-label="언어 · Language">
       <button type="button" data-set-lang="ko" aria-pressed="true">한국어</button>
       <button type="button" data-set-lang="en" aria-pressed="false">English</button>
@@ -247,6 +248,8 @@ details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
       <a class="btn" data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases/latest"><span lang="ko">최신 판 받기 ↗</span><span lang="en">Latest release ↗</span></a>
       <a class="btn" href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/README.md"><span lang="ko">설명서 ↗</span><span lang="en">Manual (Korean) ↗</span></a>
     </div>
+    <p class="note" lang="ko">PC는 Windows 10·11, Mac, <b>데스크톱 Linux</b>(우분투처럼 화면이 있는 것)예요. 시놀로지 같은 NAS와 화면 없는 서버는 지원하지 않아요 — <a href="#faq-nas">이유 보기</a></p>
+    <p class="note" lang="en">For Windows 10 and 11, Mac and <b>desktop Linux</b> (with a screen, such as Ubuntu). A NAS such as Synology, or a server without a screen, is not supported — <a href="#faq-nas">why</a></p>
     </div>
     <div class="home-shot">
       <img lang="ko" src="home-ko.jpg" width="914" height="411" loading="lazy" alt="폰에 뜬 HanjiDeck 홈: 시계, 기기 배터리, 볼륨, CPU·GPU·메모리 게이지">
@@ -506,8 +509,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
     [2] 아이폰 (앱 없이 사파리로 써요)  iPhone …
     [3] 둘 다  Both
     Type the number (Enter alone is 1): <span class="u">↵</span>
-<span class="c">==&gt; HanjiDeck 2.0.0 받기</span>
-<span class="m">    Downloading HanjiDeck 2.0.0</span>
+<span class="c">==&gt; HanjiDeck 2.1.0 받기</span>
+<span class="m">    Downloading HanjiDeck 2.1.0</span>
 <span class="g">    OK  릴리스 체크섬과 같아요: …</span>
 <span class="c">==&gt; adb 확인 (폰과 USB로 연결할 때 필요해요)</span>
     adb를 지금 설치할까요?
@@ -578,7 +581,7 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
 <span class="g">    OK  Terms accepted / 사용 조건에 동의함</span>
 <span class="c">==&gt; Which phone will you use? / 어떤 폰을 쓰세요?</span>
     [1] Android … [2] iPhone … [3] Both <span class="u">↵</span>
-<span class="c">==&gt; Downloading HanjiDeck 2.0.0</span>
+<span class="c">==&gt; Downloading HanjiDeck 2.1.0</span>
 <span class="g">    OK  … matches the release checksum</span>
 <span class="c">==&gt; Checking adb</span>
     Install adb now? [Y/n] <span class="u">↵</span>
@@ -590,6 +593,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
   </div>
 </div>
 <div role="tabpanel" data-panel="linux">
+  <p class="note" lang="ko"><b>화면이 있는 데스크톱 Linux</b>에서 써요(우분투 18.04 이후처럼 glibc 2.27 이상). 시놀로지 같은 <b>NAS와 화면 없는 서버는 지원하지 않아요</b>(<a href="#faq-nas">이유 보기</a>). Alpine에서는 설치되지 않아요. 실제 Linux PC에서는 아직 확인하지 못했으니, 안 되면 <a href="report/">제보</a>로 알려 주세요. Windows에서만 되는 기능은 <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/02-install.md#linux에서-다른-점">설명서</a>에 있어요.</p>
+  <p class="note" lang="en">For <b>desktop Linux with a screen</b> (glibc 2.27 or later, as in Ubuntu 18.04 and newer). <b>A NAS such as Synology, or a server without a screen, is not supported</b> (<a href="#faq-nas">why</a>). It does not install on Alpine. We have not tried it on a real Linux PC yet, so please <a href="report/">report</a> anything that fails. The <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/02-install.md#linux에서-다른-점">manual</a> (Korean) lists what only works on Windows.</p>
   <div class="step">
     <div>
       <h4><span class="n">①</span><span lang="ko">터미널을 열고 명령 한 줄</span><span lang="en">Open a terminal and paste one command</span></h4>
@@ -672,8 +677,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
       <h4><span class="n">②</span><span lang="ko">PC: 설정 창이 열려요</span><span lang="en">PC: the settings window opens</span></h4>
       <p lang="ko">설치가 끝나면 HanjiDeck이 켜지고 설정 창이 열려요. 맨 위에 <b>기기 연결됨</b>이 보이면 다 된 거예요. 아이폰은 여기서 연결을 시작해요.</p>
       <p lang="en">When setup finishes, HanjiDeck starts and opens its settings window. When the top says <b>Phone connected</b>, you are done. For an iPhone, start connecting it from here.</p>
-      <p class="note" lang="ko">나중에 다시 열려면: Windows는 작업 표시줄 알림 영역의 HanjiDeck 아이콘 › <b>설정…</b>, 또는 시작 메뉴에서 HanjiDeck을 다시 실행해요.</p>
-      <p class="note" lang="en">To open it again later: on Windows, the HanjiDeck icon in the notification area › <b>Settings…</b>, or start HanjiDeck again from the Start menu.</p>
+      <p class="note" lang="ko">나중에 다시 열려면: Windows는 작업 표시줄 알림 영역의 HanjiDeck 아이콘 › <b>설정…</b>, 또는 시작 메뉴에서 HanjiDeck을 다시 실행해요. Mac·Linux는 설치 스크립트가 끝에 알려 준 명령을 터미널에서 실행해요.</p>
+      <p class="note" lang="en">To open it again later: on Windows, the HanjiDeck icon in the notification area › <b>Settings…</b>, or start HanjiDeck again from the Start menu. On a Mac or Linux, run the command setup shows at the end in a terminal.</p>
     </div>
     <div class="shot win browser" aria-hidden="true">
       <div class="bar"><span class="url">127.0.0.1:8775</span></div>
@@ -712,6 +717,7 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
 
 - 공식 배포 저장소: https://github.com/nonameko2342/HanjiDeck-releases
 - 설치 설명서: https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/02-install.md
+- 이 컴퓨터가 NAS나 화면 없는 서버면 바로 설치하지 말고, HanjiDeck이 지원하지 않는 곳이라고 먼저 알려 줘.
 - 내 운영체제에 맞는 공식 설치 스크립트만 써 줘. 다른 곳에서 받지 마.
   Windows (관리자 권한이 아닌 PowerShell):
     &amp; ([scriptblock]::Create((irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.ps1))) -AcceptTerms
@@ -726,6 +732,7 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
 
 - Official release repository: https://github.com/nonameko2342/HanjiDeck-releases
 - Install guide (Korean): https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/02-install.md
+- If this computer is a NAS or a server without a screen, do not install right away; first tell me that HanjiDeck does not support it.
 - Use only the official setup script for my operating system; do not download it from anywhere else.
   Windows (PowerShell, not as administrator):
     &amp; ([scriptblock]::Create((irm https://raw.githubusercontent.com/nonameko2342/HanjiDeck-releases/main/setup.ps1))) -AcceptTerms
@@ -751,8 +758,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
     <div class="step">
       <div>
         <h4><span class="n">②</span><span lang="ko">폰에 앱 깔기</span><span lang="en">Install the app on the phone</span></h4>
-        <p lang="ko">폰 브라우저로 이 페이지를 열고 <b>최신 판 받기</b>에서 <code>HanjiDeck-2.0.0.apk</code>를 받아 열어요. ‘출처를 알 수 없는 앱’을 물으면 <b>설정</b>에서 <b>이 출처 허용</b>을 켜고 돌아와 <b>설치</b>를 눌러요.</p>
-        <p lang="en">Open this page in the phone's browser, download <code>HanjiDeck-2.0.0.apk</code> from <b>Latest release</b> and open it. If it asks about unknown apps, turn on <b>Allow from this source</b> in <b>Settings</b>, go back and tap <b>Install</b>.</p>
+        <p lang="ko">폰 브라우저로 이 페이지를 열고 <b>최신 판 받기</b>에서 <code>HanjiDeck-2.1.0.apk</code>를 받아 열어요. ‘출처를 알 수 없는 앱’을 물으면 <b>설정</b>에서 <b>이 출처 허용</b>을 켜고 돌아와 <b>설치</b>를 눌러요.</p>
+        <p lang="en">Open this page in the phone's browser, download <code>HanjiDeck-2.1.0.apk</code> from <b>Latest release</b> and open it. If it asks about unknown apps, turn on <b>Allow from this source</b> in <b>Settings</b>, go back and tap <b>Install</b>.</p>
       </div>
       <div class="shot phone" aria-hidden="true"><div class="scr">
         <div class="sb"><span>12:30</span><span>▮▮▮ 80%</span></div>
@@ -901,6 +908,18 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
     </div>
   </details>
 
+  <details class="more" id="faq-nas">
+    <summary><span lang="ko">시놀로지 같은 NAS나 Linux 서버에서도 되나요?</span><span lang="en">Does it work on a NAS such as Synology, or on a Linux server?</span></summary>
+    <div class="inner">
+      <p lang="ko"><b>지원하지 않아요.</b> 설정 창은 <b>그 컴퓨터의 브라우저</b>로만 열리는데, NAS와 서버에는 화면이 없어요. 그래서 화면을 꾸밀 수 없고, 설정 창에서 하는 <b>Wi-Fi 연결과 아이폰 연결</b>도 할 수 없어요. 음악·볼륨·단축키처럼 지금 쓰는 PC를 다루는 기능도 할 일이 없어요.</p>
+      <p lang="ko">안드로이드를 <b>USB</b>로 꽂으면 설정 창 없이 연결되어 기본 화면은 나올 수 있어요. 다만 NAS에서 USB 기기를 쓸 권한이 따로 필요할 수 있고, 실제로 되는지는 확인하지 못했어요. 시놀로지는 DSM 7.2 이상이어야 켜져요.</p>
+      <p lang="ko">NAS의 온도나 남은 용량을 폰에서 보고 싶으면, HanjiDeck은 PC에 설치하고 NAS가 <b>웹훅</b>으로 값을 보내게 해요 — <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/07-rules-webhooks.md#다른-pc서버에서-보내기">설명서 7장</a>.</p>
+      <p lang="en"><b>It is not supported.</b> The settings open only in <b>the browser of the computer HanjiDeck runs on</b>, and a NAS or a server has no screen. So you cannot arrange the panel, or connect a phone over <b>Wi-Fi</b> or an <b>iPhone</b>, which is done from the settings. Music, volume and shortcuts, which control the PC you are using, would have nothing to do there either.</p>
+      <p lang="en">An Android phone on a <b>USB</b> cable connects without the settings, so the default page may show up. The NAS may first have to be told to allow access to the USB device, though, and we have not tried it. A Synology needs DSM 7.2 or later for HanjiDeck to start.</p>
+      <p lang="en">To see a NAS's temperature or free space on the phone, install HanjiDeck on your PC and have the NAS send the values with a <b>webhook</b> — <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/07-rules-webhooks.md#다른-pc서버에서-보내기">chapter 7 of the manual</a> (Korean).</p>
+    </div>
+  </details>
+
   <details class="more" id="faq-stopped">
     <summary><span lang="ko">설치가 중간에 멈췄어요</span><span lang="en">Setup stopped half way</span></summary>
     <div class="inner">
@@ -908,13 +927,13 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
         <li><b>설치를 멈췄어요:</b> 다음에 나오는 글이 이유예요. 아무것도 바꾸지 않았거나, 설치 중이었다면 예전 판을 되돌려 놓아요.</li>
         <li>인터넷 연결을 확인하고 다시 실행해요. 받은 파일의 체크섬이나 서명이 맞지 않으면 설치하지 않아요 — 다시 해도 같으면 알려 주세요.</li>
         <li>HanjiDeck이 켜져 있으면 알림 영역 아이콘 › <b>종료</b>로 닫고 다시 실행해요.</li>
-        <li>그래도 안 되면 <a href="https://github.com/nonameko2342/HanjiDeck-reports/issues">제보</a>로 알려 주세요. 설치 창에 나온 글을 함께 붙여 주면 좋아요(사용자 이름 같은 개인 정보는 지워 주세요).</li>
+        <li>그래도 안 되면 <a href="report/">제보</a>로 알려 주세요. 설치 창에 나온 글을 함께 붙여 주면 좋아요(사용자 이름 같은 개인 정보는 지워 주세요).</li>
       </ul>
       <ul lang="en">
         <li>The text after <b>Setup stopped:</b> is the reason. Nothing was changed, or, if it was installing, the previous version was put back.</li>
         <li>Check the internet connection and run it again. Downloads whose checksum or signature does not match are not installed; if it happens again, please tell us.</li>
         <li>If HanjiDeck is running, close it (notification-area icon › <b>Quit</b>) and run setup again.</li>
-        <li>Still stuck? <a href="https://github.com/nonameko2342/HanjiDeck-reports/issues">Report it</a>, ideally with the text from the setup window (remove personal details such as your user name).</li>
+        <li>Still stuck? <a href="report/">Report it</a>, ideally with the text from the setup window (remove personal details such as your user name).</li>
       </ul>
     </div>
   </details>
@@ -970,8 +989,8 @@ PS C:\Users\me&gt; <span class="u">irm https://raw.githubusercontent.com/nonamek
   </section>
 
   <footer>
-    <p lang="ko">HanjiDeck 2.0.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">릴리스와 바뀐 내용</a> · <a href="versions/">과거 버전</a> · <a href="#uninstall">지우기</a> · 라이선스와 제3자 고지는 릴리스 파일(LICENSE, THIRD-PARTY-NOTICES.txt)에 함께 있어요.</p>
-    <p lang="en">HanjiDeck 2.0.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">Releases and changes</a> · <a href="versions/">Older versions</a> · <a href="#uninstall">Uninstall</a> · The license and third-party notices ship with every release (LICENSE, THIRD-PARTY-NOTICES.txt).</p>
+    <p lang="ko">HanjiDeck 2.1.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">릴리스와 바뀐 내용</a> · <a href="versions/">과거 버전</a> · <a href="report/">제보·질문</a> · <a href="#uninstall">지우기</a> · 라이선스와 제3자 고지는 릴리스 파일(LICENSE, THIRD-PARTY-NOTICES.txt)에 함께 있어요.</p>
+    <p lang="en">HanjiDeck 2.1.0 · <a data-terms href="https://github.com/nonameko2342/HanjiDeck-releases/releases">Releases and changes</a> · <a href="versions/">Older versions</a> · <a href="report/">Reports and questions</a> · <a href="#uninstall">Uninstall</a> · The license and third-party notices ship with every release (LICENSE, THIRD-PARTY-NOTICES.txt).</p>
   </footer>
 </div>
 
@@ -991,8 +1010,7 @@ for (const b of document.querySelectorAll('[data-set-lang]')) {
 
 const agree = document.getElementById('agree');
 function showInstall() { document.getElementById('afterAgree').hidden = !agree.checked; document.getElementById('needAgree').hidden = agree.checked; }
-agree.addEventListener('change', showInstall);
-showInstall();
+if (agree) { agree.addEventListener('change', showInstall); showInstall(); }
 for (const a of document.querySelectorAll('[data-terms]')) {
   a.addEventListener('click', (e) => {
     if (agree.checked) return;

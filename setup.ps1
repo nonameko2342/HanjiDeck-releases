@@ -12,7 +12,6 @@ param(
 )
 
 $Repo = 'nonameko2342/HanjiDeck-releases'
-$ReportsRepo = 'nonameko2342/HanjiDeck-reports'
 $Package = 'com.hanjideck.panel'
 $SettingsUrl = 'http://127.0.0.1:8775'
 $Site = "https://$($Repo.Split('/')[0]).github.io/$($Repo.Split('/')[1])/"
@@ -834,7 +833,7 @@ try {
     $global:LASTEXITCODE = 0
 } catch {
     $ko, $en = Split-Problem $_.Exception.Message
-    $issues = "https://github.com/$ReportsRepo/issues"
+    $issues = "$($Site)report/"
     Write-Host ''
     Write-Host (Ko '7ISk7LmY66W8IOupiOy3hOyWtOyalDogezB9' $ko) -ForegroundColor Red
     Write-Host "Setup stopped: $en" -ForegroundColor Red

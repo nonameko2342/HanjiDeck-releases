@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="ko" data-lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HanjiDeck — 제보·질문 · Reports and questions</title>
+<meta name="description" content="HanjiDeck에서 안 되는 것, 바라는 것, 궁금한 것을 보내는 곳이에요. Bugs, ideas and questions about HanjiDeck.">
+<link rel="icon" href="../favicon.ico">
+<link rel="stylesheet" href="../fonts/gowun-batang/fonts.css">
+<!-- 제보 페이지 (운영자 2026-12-26 'github … 너무 어려운 절차' → 'Discord로 진행해볼까?'): 앱·설치 스크립트·설명서는 모두 이 주소만 안다. 받는 곳을 바꿔도 앱을 새로 내지 않게.
+     Discord 초대 주소는 landing/links.json 한 곳에 — 비어 있으면 build.py가 Discord 칸을 뺀다. 이 페이지는 글을 받거나 저장하지 않고, 바깥에 묻는 것도 없다 -->
+<style>
+:root {
+  --bg: #efece6; --panel: #f8f6f1; --panel-2: #e8e3da; --line: #d6cfc2; --text: #1f1c18; --muted: #696157;
+  --accent: #a3302a; --accent-ink: #fff8f0;
+  --font-display: 'Gowun Batang', 'Batang', '바탕', serif;
+  --space-1: 4px; --space-2: 8px; --space-3: 16px; --space-4: 24px; --space-5: 32px;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #17150f; --panel: #1f1c16; --panel-2: #29241d; --line: #3a342a; --text: #ede7dc; --muted: #a69d8f;
+    --accent: #e0675a; --accent-ink: #17150f; color-scheme: dark; }
+}
+* { box-sizing: border-box; margin: 0; }
+body { background: var(--bg); color: var(--text); font: 15px/1.65 "Segoe UI", "Malgun Gothic", system-ui, -apple-system, sans-serif; min-height: 100vh; }
+a { color: var(--accent); }
+.wrap { max-width: 980px; margin: 0 auto; padding: var(--space-5) var(--space-3) var(--space-5); }
+header { display: flex; align-items: center; gap: var(--space-3); }
+header img { width: 40px; height: 40px; border-radius: 9px; }
+header h1 { font-family: var(--font-display); font-size: 26px; font-weight: 700; letter-spacing: -0.01em; }
+.ver { color: var(--muted); font-size: 13px; border: 1px solid var(--line); border-radius: 999px; padding: 1px var(--space-2); }
+.langs { margin-left: auto; display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; }
+.langs button { font: inherit; font-size: 13px; color: var(--muted); background: var(--panel); border: 0; padding: var(--space-2) var(--space-3); cursor: pointer; }
+.langs button[aria-pressed="true"] { color: var(--accent-ink); background: var(--accent); }
+html[data-lang="ko"] [lang="en"], html[data-lang="en"] [lang="ko"] { display: none !important; }
+
+.hero { margin: var(--space-5) 0 var(--space-5); display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 11fr); gap: var(--space-3) var(--space-5); align-items: center; }
+.hero > .notice { grid-column: 1 / -1; margin: 0; }
+.home-shot { background: #15120e; border-radius: 26px; padding: 9px; box-shadow: 0 18px 40px -18px rgba(40, 28, 10, .5); }
+.home-shot img { display: block; width: 100%; height: auto; border-radius: 18px; }
+@media (max-width: 860px) { .hero { grid-template-columns: minmax(0, 1fr); } .home-shot { max-width: 560px; } }
+.hero h2 { font-family: var(--font-display); font-size: clamp(26px, 4.4vw, 38px); line-height: 1.3; font-weight: 700; letter-spacing: -0.015em; text-wrap: balance; }
+.hero h2 em { font-style: normal; color: var(--accent); }
+.hero p { color: var(--muted); font-size: 16px; max-width: 640px; margin-top: var(--space-3); }
+.actions { display: flex; flex-wrap: wrap; gap: var(--space-2); margin-top: var(--space-4); }
+.hero .note { font-size: 14px; }
+.btn { display: inline-flex; align-items: center; gap: var(--space-2); font-size: 15px; font-weight: 600; text-decoration: none; border-radius: 11px; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); color: var(--text); background: var(--panel); }
+.btn.primary { background: var(--accent); border-color: transparent; color: var(--accent-ink); }
+.btn:hover { border-color: var(--accent); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: var(--space-3); }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: var(--space-3) var(--space-3); }
+.card h3 { font-size: 16px; margin-bottom: var(--space-1); }
+.card p { color: var(--muted); font-size: 14px; }
+section { margin-top: var(--space-5); }
+section > h2 { font-family: var(--font-display); font-size: 22px; font-weight: 700; margin-bottom: var(--space-3); }
+.cmd { display: flex; align-items: center; gap: var(--space-2); margin: var(--space-2) 0 var(--space-2); background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: var(--space-2) var(--space-2) var(--space-2) var(--space-3); }
+.cmd code { flex: 1; min-width: 0; overflow-wrap: anywhere; font: 13px/1.5 ui-monospace, Consolas, monospace; }
+.cmd.prompt { align-items: flex-start; }
+.cmd.prompt code { white-space: pre-wrap; font-size: 12.5px; }
+.cmd button { flex: none; font: inherit; font-size: 13px; color: var(--text); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: var(--space-1) var(--space-2); cursor: pointer; }
+.note { color: var(--muted); font-size: 14px; }
+.terms, .notice { background: var(--panel); border: 1px solid var(--line); border-left: 3px solid var(--accent); border-radius: 12px; padding: var(--space-3) var(--space-3); margin-bottom: var(--space-3); }
+.terms p, .notice p { font-size: 14px; margin: 0; color: var(--text); }
+.notice { margin: var(--space-4) 0 0; max-width: 640px; }
+.agree { display: inline-flex; align-items: center; gap: var(--space-2); margin-top: var(--space-2); font-weight: 600; cursor: pointer; }
+.agree input { width: 18px; height: 18px; accent-color: var(--accent); }
+.terms.flash { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent); }
+footer { margin-top: var(--space-5); padding-top: var(--space-3); border-top: 1px solid var(--line); color: var(--muted); font-size: 13px; }
+footer p + p { margin-top: var(--space-2); }
+
+.lead { font-size: 15px; margin: var(--space-1) 0 var(--space-2); }
+.lead b { color: var(--accent); }
+.part { margin-top: var(--space-5); padding-top: var(--space-4); border-top: 1px solid var(--line); }
+#uninstall .part { margin-top: var(--space-3); padding-top: 0; border-top: 0; }
+#uninstall .box ol { margin: var(--space-2) 0; padding-left: var(--space-4); font-size: 14.5px; }
+.part > h3 { display: flex; align-items: center; gap: var(--space-2); font-family: var(--font-display); font-size: 20px; font-weight: 700; }
+.num { display: inline-grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--accent-ink); font: 700 14px/1 "Segoe UI", system-ui, sans-serif; }
+.part > p { margin-top: var(--space-2); color: var(--muted); font-size: 14.5px; }
+.tabs { display: inline-flex; flex-wrap: wrap; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; margin: var(--space-3) 0 var(--space-1); }
+.tabs button { font: inherit; font-size: 14px; font-weight: 600; color: var(--muted); background: var(--panel); border: 0; padding: var(--space-2) var(--space-3); cursor: pointer; }
+.tabs button + button { border-left: 1px solid var(--line); }
+.tabs button[aria-selected="true"] { color: var(--accent-ink); background: var(--accent); }
+.here { margin-left: var(--space-2); font-size: 11.5px; font-weight: 600; border: 1px solid currentColor; border-radius: 999px; padding: 0 var(--space-2); }
+.tabs button:not(.mine) .here { display: none; }
+.step { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: var(--space-3) var(--space-5); align-items: center; padding: var(--space-3) 0; }
+.step + .step { border-top: 1px dashed var(--line); }
+.step.solo { grid-template-columns: 1fr; }
+.step h4 { font-size: 16.5px; margin-bottom: var(--space-2); }
+.step h4 .n { color: var(--accent); margin-right: var(--space-2); }
+.step p, .step li { font-size: 14.5px; }
+.step p + p, .step p + ul, .step ul + p, .step p + ol, .step ol + p, .step ol + ol { margin-top: var(--space-2); }
+.step ul { padding-left: var(--space-3); }
+.step ol { padding-left: var(--space-4); }
+.step li + li { margin-top: var(--space-1); }
+.step .shot { justify-self: center; }
+.warn { color: var(--accent); font-weight: 600; }
+kbd { font: 600 12px/1.4 ui-monospace, Consolas, monospace; background: var(--panel); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 var(--space-1); white-space: nowrap; }
+.film { display: flex; gap: var(--space-3); overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-3) 2px var(--space-2); }
+.film figure { flex: none; width: 196px; scroll-snap-align: start; }
+.film figcaption { font-size: 13.5px; margin-top: var(--space-2); }
+.film figcaption span > b:first-child { color: var(--accent); margin-right: 2px; }
+.box { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: var(--space-3) var(--space-3); margin-top: var(--space-3); }
+.box h4 { font-size: 16px; margin-bottom: var(--space-1); }
+.box > p { font-size: 14.5px; }
+details.more { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; margin-top: var(--space-3); }
+details.more > summary { cursor: pointer; padding: var(--space-3) var(--space-3); font-weight: 700; font-size: 15.5px; }
+details.more[open] > summary { border-bottom: 1px dashed var(--line); }
+details.more > .inner { padding: var(--space-1) var(--space-3) var(--space-2); }
+#faq-sac > .inner > * + * { margin-top: var(--space-2); }
+#faq-sac .notice { max-width: none; border-width: 1px 1px 1px 5px; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+#faq-sac .notice p { font-size: inherit; }
+#faq-sac .notice p:first-child { font-size: 17px; font-weight: 700; }
+@media (max-width: 760px) {
+  .step { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) { .wrap { padding-top: var(--space-4); } header h1 { font-size: 22px; } .ver { display: none; } }
+#afterAgree > p.note { margin-top: var(--space-3); }
+</style>
+<style>
+header a { color: inherit; text-decoration: none; }
+header a:has(img) { line-height: 0; }
+.box + .terms { margin-top: var(--space-3); }
+.cmd code span { white-space: nowrap; }
+.box ul { padding-left: var(--space-3); font-size: 14.5px; }
+.box li + li { margin-top: var(--space-2); }
+#pcOlder { margin-bottom: var(--space-4); }
+#pcOlder > h2 { font-family: var(--font-display); font-size: 22px; font-weight: 700; }
+.ver-row > summary { display: flex; align-items: baseline; gap: var(--space-3); }
+.ver-row > summary::before { content: '▸'; color: var(--muted); }
+.ver-row[open] > summary::before { content: '▾'; }
+.ver-row > summary::-webkit-details-marker { display: none; }
+.ver-row b, .ver-row time { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ver-row .what { flex: 1; min-width: 0; font-weight: 400; font-size: 14.5px; }
+.ver-row time { color: var(--muted); font-weight: 400; font-size: 13px; }
+.ver-row h4 { font-size: 15px; margin-top: var(--space-3); }
+details.ver-row > .inner { padding-bottom: var(--space-3); }
+.ver-row .actions { margin-top: var(--space-2); }
+@media (max-width: 560px) { .ver-row > summary { flex-wrap: wrap; row-gap: 0; } .ver-row .what { order: 1; flex-basis: 100%; padding-left: var(--space-4); } .ver-row time { margin-left: auto; } }
+</style>
+<noscript><style>.langs, .cmd button { display: none; }</style></noscript>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a href="../"><img src="../logo.svg" alt="HanjiDeck"></a>
+    <h1><a href="../">HanjiDeck</a></h1>
+    <div class="langs" role="group" aria-label="언어 · Language">
+      <button type="button" data-set-lang="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-set-lang="en" aria-pressed="false">English</button>
+    </div>
+  </header>
+
+  <section>
+    <h2><span lang="ko">제보·질문</span><span lang="en">Reports and questions</span></h2>
+    <p class="lead" lang="ko">안 되는 것, 바라는 것, 궁금한 것을 편한 곳에 남겨 주세요. 혼자 만들고 있어서 답이 조금 늦을 수 있어요.</p>
+    <p class="lead" lang="en">Tell us what does not work, what you would like, or what you are wondering about. One person makes HanjiDeck, so an answer may take a while.</p>
+    <div class="grid">
+      <div class="card" id="discord">
+        <h3>Discord</h3>
+        <p lang="ko">대화하듯 남기면 돼요. 그림도 바로 붙일 수 있어요. Discord 계정이 필요해요.</p>
+        <p lang="en">Write as you would in a chat, and drop pictures right in. You need a Discord account.</p>
+        <div class="actions"><a class="btn primary" href="https://discord.gg/cdHxAsQbka"><span lang="ko">Discord 들어가기 ↗</span><span lang="en">Join on Discord ↗</span></a></div>
+      </div>
+      <div class="card" id="github">
+        <h3>GitHub</h3>
+        <p lang="ko">양식을 채워 남겨요. 고쳐지는 과정을 따라가기 좋아요. GitHub 계정이 필요해요.</p>
+        <p lang="en">Fill in a form and follow the fix as it happens. You need a GitHub account.</p>
+        <div class="actions"><a class="btn" href="https://github.com/nonameko2342/HanjiDeck-reports/issues/new/choose"><span lang="ko">GitHub에 남기기 ↗</span><span lang="en">Write on GitHub ↗</span></a></div>
+      </div>
+    </div>
+
+    <div class="box">
+      <h4><span lang="ko">이렇게 적어 주면 빨리 찾아요</span><span lang="en">What helps us find it</span></h4>
+      <p lang="ko">아래를 복사해서 채워 주세요. 모르는 칸은 비워도 돼요. 화면 그림이 있으면 함께 붙여 주세요.</p>
+      <p lang="en">Copy this and fill it in. Leave out what you do not know, and add a picture of the screen if you have one.</p>
+      <div class="cmd prompt" lang="ko"><code>무엇이 안 되나요:
+무엇을 했을 때 그런가요:
+HanjiDeck 버전 (설정 창 맨 아래 오른쪽):
+PC (Windows 11, Mac …):
+폰과 연결 방법 (갤럭시 S24 · USB, 아이폰 · Wi-Fi …):</code><button type="button" data-copy>복사</button></div>
+      <div class="cmd prompt" lang="en"><code>What does not work:
+What were you doing:
+HanjiDeck version (bottom right of the settings window):
+PC (Windows 11, Mac …):
+Phone and connection (Galaxy S24 · USB, iPhone · Wi-Fi …):</code><button type="button" data-copy>Copy</button></div>
+    </div>
+
+    <div class="terms">
+      <p lang="ko"><b>누구나 볼 수 있는 곳이에요.</b> 이름·메일·키·비밀번호는 지우고 올려 주세요. 기록 파일(agent.log)과 화면 그림에도 PC 사용자 이름이 보일 수 있어요. 보안 구멍을 찾았다면 내용은 적지 말고 ‘보안 제보’라고만 남겨 주세요. 따로 여쭤볼게요.</p>
+      <p lang="en"><b>Everyone can read these places.</b> Remove names, addresses, keys and passwords first. The log (agent.log) and pictures of the screen may show your user name, too. If you found a security hole, do not describe it there: write only “security report” and we will get in touch.</p>
+    </div>
+
+    <div class="box">
+      <h4><span lang="ko">먼저 보면 바로 풀릴 수 있어요</span><span lang="en">It may already be answered</span></h4>
+      <ul lang="ko">
+        <li>지금 최신 버전은 <b>2.1.0</b>이에요. 예전 버전이면 업데이트부터 해 주세요.</li>
+        <li>설치가 멈추거나 폰이 안 보이면 <a href="../#faq">문제가 생기면</a>을 봐 주세요.</li>
+        <li>그 밖의 문제는 <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/09-troubleshooting.md">설명서 9장</a>에 모아 두었어요.</li>
+      </ul>
+      <ul lang="en">
+        <li>The latest version is <b>2.1.0</b>. If yours is older, please update first.</li>
+        <li>Setup stopped, or the phone does not show up? See <a href="../#faq">If something goes wrong</a>.</li>
+        <li>For everything else there is <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/09-troubleshooting.md">chapter 9 of the manual</a> (Korean).</li>
+      </ul>
+    </div>
+  </section>
+
+  <footer>
+    <p lang="ko"><a href="../">첫 페이지</a> · <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/README.md">설명서</a></p>
+    <p lang="en"><a href="../">Home</a> · <a href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/README.md">Manual</a> (Korean)</p>
+  </footer>
+</div>
+
+<script>
+const root = document.documentElement;
+function setLang(lang) {
+  root.dataset.lang = lang;
+  root.lang = lang;
+  for (const b of document.querySelectorAll('[data-set-lang]')) b.setAttribute('aria-pressed', String(b.dataset.setLang === lang));
+}
+let saved = null;
+try { saved = localStorage.getItem('hanjideck-site-lang'); } catch (_) {}
+setLang(saved === 'ko' || saved === 'en' ? saved : (navigator.language || '').toLowerCase().startsWith('ko') ? 'ko' : 'en');
+for (const b of document.querySelectorAll('[data-set-lang]')) {
+  b.addEventListener('click', () => { setLang(b.dataset.setLang); try { localStorage.setItem('hanjideck-site-lang', b.dataset.setLang); } catch (_) {} });
+}
+
+const agree = document.getElementById('agree');
+function showInstall() { document.getElementById('afterAgree').hidden = !agree.checked; document.getElementById('needAgree').hidden = agree.checked; }
+if (agree) { agree.addEventListener('change', showInstall); showInstall(); }
+for (const a of document.querySelectorAll('[data-terms]')) {
+  a.addEventListener('click', (e) => {
+    if (agree.checked) return;
+    e.preventDefault();
+    const box = document.getElementById('terms');
+    box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    box.classList.add('flash'); setTimeout(() => box.classList.remove('flash'), 1600);
+    agree.focus({ preventScroll: true });
+  });
+}
+
+function selectTab(group, name) {
+  for (const b of group.querySelectorAll('[role="tab"]')) {
+    const on = b.dataset.tab === name;
+    b.setAttribute('aria-selected', String(on));
+    b.tabIndex = on ? 0 : -1;
+  }
+  for (const p of group.querySelectorAll('[role="tabpanel"]')) p.hidden = p.dataset.panel !== name;
+}
+for (const group of document.querySelectorAll('[data-tabs]')) {
+  const tabs = [...group.querySelectorAll('[role="tab"]')];
+  group.addEventListener('click', (e) => { const b = e.target.closest('[role="tab"]'); if (b && tabs.includes(b)) selectTab(group, b.dataset.tab); });
+  group.addEventListener('keydown', (e) => {
+    const i = tabs.indexOf(document.activeElement);
+    if (i < 0 || (e.key !== 'ArrowLeft' && e.key !== 'ArrowRight')) return;
+    const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+    selectTab(group, next.dataset.tab); next.focus(); e.preventDefault();
+  });
+  selectTab(group, tabs[0].dataset.tab);
+}
+
+function detectOs() {
+  const ua = navigator.userAgent || '';
+  if (/Android/i.test(ua)) return 'android';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/Windows/.test(ua)) return 'windows';
+  if (/Macintosh|Mac OS X/.test(ua)) return 'mac';
+  if (/CrOS/.test(ua)) return '';
+  if (/Linux|X11/.test(ua)) return 'linux';
+  return '';
+}
+const os = detectOs();
+if (os) root.dataset.os = os;
+const pcTab = os && document.querySelector(`#pc [role="tab"][data-tab="${os}"]`);
+if (pcTab) { pcTab.classList.add('mine'); selectTab(document.getElementById('pc'), os); }
+for (const group of ['windows', 'mac', 'linux'].includes(os) ? document.querySelectorAll('#pcRemove, #pcOlder') : []) {
+  const tab = group.querySelector(`[role="tab"][data-tab="${os === 'windows' ? 'windows' : 'unix'}"]`);
+  tab.classList.add('mine'); selectTab(group, tab.dataset.tab);
+}
+if (os === 'ios' && document.getElementById('phone')) selectTab(document.getElementById('phone'), 'iphone');
+if ((os === 'android' || os === 'ios') && document.getElementById('phoneNote')) {
+  for (const p of document.querySelectorAll('#phoneNote [data-for]')) p.hidden = p.dataset.for !== os;
+  document.getElementById('phoneNote').hidden = false;
+}
+
+function openFaq() {
+  const el = location.hash.startsWith('#faq-') && document.getElementById(location.hash.slice(1));
+  if (el && el.tagName === 'DETAILS') { el.open = true; el.scrollIntoView(); }
+}
+addEventListener('hashchange', openFaq);
+openFaq();
+
+for (const b of document.querySelectorAll('[data-copy]')) {
+  b.addEventListener('click', async () => {
+    const text = b.parentElement.querySelector('code').textContent;
+    try { await navigator.clipboard.writeText(text); } catch (_) { getSelection().selectAllChildren(b.parentElement.querySelector('code')); return; }
+    const was = b.innerHTML;
+    b.textContent = root.dataset.lang === 'ko' ? '복사됨' : 'Copied';
+    setTimeout(() => { b.innerHTML = was; }, 1400);
+  });
+}
+</script>
+</body>
+</html>
