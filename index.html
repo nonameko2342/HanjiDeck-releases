@@ -124,11 +124,81 @@ footer a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { *, ::before, ::after { transition-duration: .001ms !important; } }
 </style>
 <style>
-.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 480px); gap: var(--space-5); align-items: center; }
-.hero h1 { font-size: clamp(30px, 3.6vw, 40px); }
-.hero em { font-style: normal; color: var(--accent); }
-.hero .lead { margin-top: var(--space-2); font-size: 18px; }
-.hero .btn { margin-top: var(--space-3); }
+.hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 58%); gap: var(--space-5); align-items: center; }
+.hero .kicker { margin-bottom: var(--space-3); color: var(--muted); font-size: 12px; font-weight: 600; }
+.hero h1 { font-size: clamp(32px, 4vw, 50px); line-height: 1.15; }
+.hero h1[lang="en"] { font-size: clamp(28px, 3.1vw, 40px); }
+.hero .lead { margin-top: var(--space-3); font-size: 15px; text-wrap: balance; }
+.hero-acts { display: flex; align-items: center; gap: var(--space-2); margin-top: var(--space-3); }
+.motion { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--panel-2); cursor: pointer; }
+.motion:hover { border-color: color-mix(in srgb, var(--accent) 50%, var(--line)); }
+.motion svg { width: 16px; height: 16px; fill: currentColor; }
+
+.deck { position: relative; aspect-ratio: 2.1; perspective: 1800px; }
+.hd-dev { position: absolute; left: 1.2%; top: 50%; width: 97.4%; aspect-ratio: 2.2; padding: 1.4%; border-radius: 28px; background: linear-gradient(160deg, #1b1814, #0c0b09 60%);
+  box-shadow: 0 50px 70px -40px rgb(40 25 10 / .55), 0 18px 30px -18px rgb(40 25 10 / .35), inset 0 0 0 1px #2e2820, inset 0 1px 0 #3a332a;
+  transform: translateY(-50%) rotateY(-15deg) rotateX(7deg) rotateZ(1deg); }
+:root[data-theme='dark'] .hd-dev { box-shadow: 0 50px 80px -40px rgb(0 0 0 / .95), inset 0 0 0 1px #3a3229, inset 0 1px 0 #4a4136; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme='light']) .hd-dev { box-shadow: 0 50px 80px -40px rgb(0 0 0 / .95), inset 0 0 0 1px #3a3229, inset 0 1px 0 #4a4136; } }
+.hd-cam { position: absolute; left: .6%; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: #241f19; box-shadow: inset 0 0 0 1px #312a22; }
+.hd-scr { height: 100%; display: flex; flex-direction: column; border-radius: 16px; background: #000; overflow: hidden; container-type: inline-size; }
+.hd-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(13, 1fr); grid-template-rows: repeat(7, 1fr); gap: .45cqw; padding: .3cqw .3cqw 0; }
+.hd-dots { flex: none; display: flex; justify-content: center; align-items: center; gap: 1.6cqw; padding: .9cqw 0 1cqw; }
+.hd-dots i { width: .5cqw; height: .5cqw; border-radius: 50%; box-shadow: inset 0 0 0 1px #5a5a60; }
+.hd-dots i.on { width: 1.7cqw; border-radius: 1cqw; background: #8e8e93; box-shadow: none; }
+.hd-t { container-type: size; position: relative; border-radius: 1.6cqw; overflow: hidden; color: #e5e5ea; background: #000; box-shadow: inset 0 0 0 1px #2c2c30;
+  opacity: 0; transform: scale(.92); transition: opacity .5s var(--ease-out), transform .5s var(--ease-out); }
+.hd-t.bare { box-shadow: none; }
+.hd-t.in { opacity: 1; transform: none; }
+.hd-t > div { position: absolute; inset: 0; padding: 6cqh 5cqw; }
+.hd-t small { color: #a1a1a8; font-size: min(7cqh, 4.5cqw); }
+.hd-ic { width: 1em; height: 1em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.hd-ic .f { fill: currentColor; stroke: none; }
+.hd-clock { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5cqh; }
+.hd-clock b { font: 200 min(50cqh, 23cqw)/1 "Segoe UI", system-ui, sans-serif; font-variant-numeric: tabular-nums; color: #d8d8de; }
+.hd-t .hd-clock small { font-size: min(10cqh, 4.6cqw); color: #b8b8bf; letter-spacing: .03em; }
+.hd-music { display: flex; flex-direction: column; justify-content: center; gap: 3cqh; padding: 6cqh 4cqw; }
+.hd-top { display: flex; align-items: center; gap: 4cqw; min-height: 0; }
+.hd-art { flex: none; height: 40cqh; aspect-ratio: 1; border-radius: 8%; box-shadow: 0 6px 14px -6px rgb(0 0 0 / .8);
+  background: radial-gradient(circle at 60% 40%, #c8463a 0 17%, transparent 17.6%), linear-gradient(transparent 66%, #2b2620 66% 68.5%, transparent 68.5%),
+    repeating-linear-gradient(96deg, rgb(120 95 60 / .07) 0 1px, transparent 1px 4px), #efe6d4; }
+.hd-mt { display: flex; flex-direction: column; gap: 2cqh; min-width: 0; }
+.hd-mt b { font: 600 min(11cqh, 6.4cqw)/1.15 "Segoe UI", system-ui, sans-serif; color: #f4f4f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.hd-t .hd-mt small { font-size: min(8cqh, 4.6cqw); }
+.hd-prog { position: relative; display: block; height: max(2px, .9cqh); border-radius: 2px; background: #2c2c30; margin-top: 2cqh; }
+.hd-prog i, .hd-vbar i { position: relative; display: block; height: 100%; width: 33%; border-radius: inherit; background: #8e8e93; transition: width .8s linear; }
+.hd-prog i::after, .hd-vbar i::after { content: ''; position: absolute; right: -1.7cqh; top: 50%; width: 3.4cqh; height: 3.4cqh; margin-top: -1.7cqh;
+  box-sizing: border-box; border-radius: 50%; border: max(1px, .5cqh) solid #e5e5ea; background: #000; }
+.hd-times { display: flex; justify-content: space-between; margin-top: -1cqh; }
+.hd-ctl { display: flex; align-items: center; gap: 4.5cqw; padding-inline-start: 2cqw; font-size: min(9cqh, 5cqw); color: #e5e5ea; }
+.hd-pp { display: grid; place-items: center; width: 2.3em; height: 2.3em; border-radius: 50%; box-shadow: inset 0 0 0 max(1px, .5cqh) #d1d1d6; }
+.hd-pp .hd-ic { width: .85em; height: .85em; }
+.hd-vol { flex: 1; display: flex; align-items: center; gap: 2.5cqw; margin-inline-start: 2cqw; min-width: 0; font-size: .8em; color: #c7c7cc; }
+.hd-vol .hd-ic { flex: none; width: 1.5em; height: 1.5em; }
+.hd-vbar { flex: 1; height: max(2px, .8cqh); border-radius: 2px; background: #2c2c30; }
+.hd-vbar i { width: 24%; background: #636366; transition: none; }
+.hd-t .hd-vol small { font-size: 1em; color: #c7c7cc; font-variant-numeric: tabular-nums; }
+@container (max-width: 150px) { .hd-vol, .hd-times { display: none; } }
+.hd-g { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2.5cqh; padding: 7cqh 3cqw 6cqh; text-align: center; }
+.hd-dial { position: relative; flex: none; display: grid; place-items: center; width: min(52cqh, 80cqw); aspect-ratio: 1; }
+.hd-dial svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); }
+.hd-dial circle { fill: none; stroke-width: 2.2; }
+.hd-dial .bg { stroke: #2c2c30; }
+.hd-dial .fg { stroke: var(--qc, var(--q)); stroke-linecap: round; stroke-dasharray: 0 100; transition: stroke-dasharray .8s var(--ease-out), stroke .4s; }
+.hd-gv { position: relative; display: flex; align-items: baseline; font-variant-numeric: tabular-nums; }
+.hd-gv b { font: 600 min(16cqh, 21cqw)/1 "Segoe UI", system-ui, sans-serif; color: #f4f4f5; letter-spacing: -.02em; }
+.hd-t .hd-gv small { font-size: min(7cqh, 9cqw); color: #d1d1d6; margin-inline-start: .1em; }
+.hd-gl { font: 700 min(7.5cqh, 9.5cqw)/1 "Segoe UI", system-ui, sans-serif; letter-spacing: .12em; color: var(--q); white-space: nowrap; }
+.hd-t .hd-gs { font-size: min(7cqh, 8.5cqw); max-width: 100%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+@media (max-width: 1000px) { .hero { grid-template-columns: minmax(280px, 1fr) minmax(0, 1.25fr); gap: var(--space-4); } .hero h1 { font-size: 32px; } }
+@media (max-width: 760px) {
+  .hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-3); }
+  .hd-dev { border-radius: 20px; }
+  .hd-scr { border-radius: 12px; }
+}
+</style>
+<style>
 .home-shot { padding: 9px; border-radius: 26px; background: var(--frame); box-shadow: 0 18px 40px -18px rgba(40, 28, 10, .5); }
 .home-shot img { display: block; width: 100%; height: auto; border-radius: 18px; }
 .on-phone { margin-top: var(--space-4); padding: var(--space-3); border-left: 4px solid var(--accent); background: var(--panel); }
@@ -222,8 +292,6 @@ footer a { color: inherit; }
   .walk.on .way { display: none; }
   .way { margin-bottom: var(--space-1); padding: 0; } .way .pick { margin-inline: 0; } .stage { min-height: 0; padding: var(--space-3) var(--space-4) 0; } .pager { margin-inline: calc(var(--space-4) * -1); padding-inline: var(--space-4); border-radius: 0 0 14px 14px; } }
 @media (max-width: 760px) {
-  .hero { grid-template-columns: minmax(0, 1fr); gap: var(--space-4); }
-  .hero .btn { margin-top: var(--space-3); }
   #guide { margin-top: var(--space-4); }
   .phones button { flex: 1; min-width: 0; }
   .panel { border-radius: 0 0 14px 14px; }
@@ -332,7 +400,7 @@ footer a { color: inherit; }
 .out { min-height: 92px; padding: 10px 12px 12px; } .out p { margin: 0; padding-left: 1.200em; text-indent: -1.200em; } .out p.in { padding-left: 2.400em; } .out p.deep { padding-left: 4em; text-indent: -.600em; } .out .q { margin-top: 8px; color: #61d6d6; } .out .sub { color: #6cb4ea; } .out p.warn { padding-left: 4em; text-indent: -2.800em; color: #f9f1a5; } .out b { color: #f9f1a5; font-weight: 400; } .out .opt span { display: inline-block; text-indent: 0; }
 .out u { padding: 0 4px; border-radius: 3px; background: #b3261e; color: #fff; font-weight: 700; text-decoration: none; } .cur { display: inline-block; width: 8px; height: 2px; margin-left: 2px; background: #ffd9a8; }
 </style>
-<noscript><style>.tools, #guide, [data-terms-gate], [data-os-tabs], [data-phone-tabs], [data-faq-tabs], [data-copy] { display: none !important; } .faq h3 { display: block !important; } #noJs [lang="en"] { display: block !important; } .view + .view { margin-top: var(--space-5); }</style></noscript>
+<noscript><style>.tools, #guide, #heroDeck, [data-terms-gate], [data-os-tabs], [data-phone-tabs], [data-faq-tabs], [data-copy] { display: none !important; } .faq h3 { display: block !important; } #noJs [lang="en"] { display: block !important; } .view + .view { margin-top: var(--space-5); }</style></noscript>
 </head>
 <body>
 <header id="top">
@@ -361,16 +429,22 @@ footer a { color: inherit; }
   <section class="view" id="install">
     <div class="hero">
       <div>
-        <h1 lang="ko">남는 폰을<br><em>PC 옆 책상 패널</em>로</h1>
-        <h1 lang="en">Turn a spare phone into<br>a <em>desk panel</em> for your PC</h1>
-        <p class="lead" lang="ko">시계·음악·PC 상태를 한눈에 보고, 폰을 눌러 PC를 다뤄요.</p>
-        <p class="lead" lang="en">See the clock, music and your PC at a glance, and control the PC with a tap.</p>
-        <a class="btn" href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/README.md"><span lang="ko">설명서 ↗</span><span lang="en">Manual (Korean) ↗</span></a>
+        <p class="kicker" lang="ko">HanjiDeck — PC 상태를 기기 화면에</p>
+        <p class="kicker" lang="en">HanjiDeck — your PC's status on a spare screen</p>
+        <h1 lang="ko">책상 위의 PC를<br>손바닥 한 장에</h1>
+        <h1 lang="en">Your desk PC,<br>in the palm of your hand</h1>
+        <p class="lead" lang="ko">PC 상태·음악·단축키를 남는 휴대폰이나 태블릿에 띄워요</p>
+        <p class="lead" lang="en">Show your PC's status, music and shortcuts on a spare phone or tablet.</p>
+        <div class="hero-acts">
+          <a class="btn" href="https://github.com/nonameko2342/HanjiDeck-releases/blob/main/manual/README.md"><span lang="ko">설명서 ↗</span><span lang="en">Manual (Korean) ↗</span></a>
+          <button type="button" class="motion" id="heroMotion" hidden></button>
+        </div>
       </div>
-      <div class="home-shot">
+      <div class="deck" id="heroDeck" aria-hidden="true"></div>
+      <noscript><div class="home-shot">
         <img lang="ko" src="home-ko.jpg" width="914" height="411" alt="폰에 뜬 HanjiDeck 홈: 시계, 기기 배터리, 볼륨, CPU·GPU·메모리 게이지">
         <img lang="en" src="home-en.jpg" width="914" height="411" alt="HanjiDeck's home page on a phone: clock, device batteries, volume, CPU, GPU and memory gauges">
-      </div>
+      </div></noscript>
     </div>
 
     <p class="on-phone" id="phoneNote" hidden><span lang="ko">설치는 <b>PC에서</b> 해요. PC의 브라우저에서 이 주소를 열어 주세요: <b>nonameko2342.github.io/HanjiDeck-releases</b></span><span lang="en">Installing is done <b>on the computer</b>. Open this address in its browser: <b>nonameko2342.github.io/HanjiDeck-releases</b></span></p>
@@ -1538,6 +1612,91 @@ for (const b of document.querySelectorAll('[data-copy]')) {
     setTimeout(() => { b.innerHTML = b.dataset.was; delete b.dataset.was; }, 1600);
   });
 }
+</script>
+<script>
+(() => {
+  const WORDS = {
+    ko: { song: '봄날의 창가', artist: '한지 트리오', ctemp: 'CPU 온도', gtemp: 'GPU 온도', fan: '팬', stop: '움직임 멈추기', go: '움직임 켜기' },
+    en: { song: 'Spring Window', artist: 'Hanji Trio', ctemp: 'CPU TEMP', gtemp: 'GPU TEMP', fan: 'Fan', stop: 'Pause motion', go: 'Play motion' },
+  };
+  const PATHS = {
+    prev: '<path d="M18 19 8 12l10-7z" class="f"/><path d="M6 5v14"/>', next: '<path d="m6 5 10 7-10 7z" class="f"/><path d="M18 5v14"/>',
+    pause: '<rect x="7" y="5" width="3.5" height="14" rx="1" class="f"/><rect x="13.5" y="5" width="3.5" height="14" rx="1" class="f"/>', vol: '<path d="M11 5 6 9H2v6h4l5 4z" class="f"/>',
+  };
+  const STOP = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>';
+  const GO = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>';
+  const GAUGES = { cpu: ['CPU', '%', '#84cc16'], ctemp: ['', '°C', '#84cc16'], gpu: ['GPU', '%', '#14b8a6'], gtemp: ['', '°C', '#14b8a6'], ram: ['RAM', 'GB', '#a855f7'] };
+  const WARN = '#f97316', WARN_AT = 70;
+  const LAYOUTS = [
+    { clock: [1, 1, 7, 4], music: [8, 1, 6, 4], cpu: [1, 5, 3, 3], ctemp: [4, 5, 2, 3], gpu: [6, 5, 3, 3], gtemp: [9, 5, 2, 3], ram: [11, 5, 3, 3] },
+    { music: [1, 1, 6, 4], clock: [7, 1, 7, 4], ram: [1, 5, 3, 3], gtemp: [4, 5, 2, 3], gpu: [6, 5, 3, 3], ctemp: [9, 5, 2, 3], cpu: [11, 5, 3, 3] },
+    { cpu: [1, 1, 3, 3], ctemp: [4, 1, 2, 3], gpu: [6, 1, 3, 3], gtemp: [9, 1, 2, 3], ram: [11, 1, 3, 3], clock: [1, 4, 7, 4], music: [8, 4, 6, 4] },
+  ];
+  const icon = (k) => `<svg class="hd-ic" viewBox="0 0 24 24">${PATHS[k]}</svg>`;
+  const gauge = (k, w) => `<div class="hd-g" style="--q:${GAUGES[k][2]}"><span class="hd-dial"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="16" class="bg"/><circle cx="18" cy="18" r="16" class="fg" pathLength="100" data-ring/></svg>`
+    + `<span class="hd-gv"><b data-v>0</b><small>${GAUGES[k][1]}</small></span></span><span class="hd-gl">${w[k] || GAUGES[k][0]}</span><small class="hd-gs" data-s></small></div>`;
+  const tiles = (w) => ({
+    clock: '<div class="hd-clock"><b data-clock></b><small data-date></small></div>',
+    music: `<div class="hd-music"><span class="hd-top"><span class="hd-art"></span><span class="hd-mt"><b>${w.song}</b><small>${w.artist}</small></span></span><span class="hd-prog"><i data-prog></i></span>`
+      + `<span class="hd-times"><small data-at></small><small>3:40</small></span><span class="hd-ctl">${icon('prev')}<span class="hd-pp">${icon('pause')}</span>${icon('next')}<span class="hd-vol">${icon('vol')}<span class="hd-vbar"><i></i></span><small>20</small></span></span></div>`,
+    ...Object.fromEntries(Object.keys(GAUGES).map((k) => [k, gauge(k, w)])),
+  });
+
+  const deck = byId('heroDeck'), button = byId('heroMotion');
+  const value = { cpu: 43, ctemp: 57, gpu: 22, gtemp: 49, ram: 66 };
+  let words, els, layout, song = 72, ticking = 0, moving = 0, seen = true;
+  let playing = kept('hanjideck-site-motion') ? kept('hanjideck-site-motion') === 'on' : !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  function draw() {
+    words = WORDS[root.dataset.lang] || WORDS.en; els = {}; layout = 0;
+    deck.innerHTML = '<div class="hd-dev"><span class="hd-cam"></span><div class="hd-scr"><div class="hd-grid"></div><span class="hd-dots"><i class="on"></i><i></i><i></i><i></i><i></i></span></div></div>';
+    for (const [k, html] of Object.entries(tiles(words))) {
+      const tile = els[k] = document.createElement('div');
+      tile.className = 'hd-t' + (k === 'clock' ? ' bare' : ''); tile.innerHTML = html;
+      deck.querySelector('.hd-grid').append(tile);
+    }
+    place(); tick();
+    Object.values(els).forEach((tile, i) => setTimeout(() => tile.classList.add('in'), 250 + i * 110));
+  }
+  function place() { for (const [k, [x, y, w, h]] of Object.entries(LAYOUTS[layout])) els[k].style.gridArea = `${y} / ${x} / span ${h} / span ${w}`; }
+  function rearrange() {
+    const box = (e) => ({ x: e.offsetLeft, y: e.offsetTop, w: e.offsetWidth, h: e.offsetHeight }), all = Object.values(els), before = all.map(box);
+    layout = (layout + 1) % LAYOUTS.length; place();
+    all.forEach((tile, i) => {
+      const a = before[i], b = box(tile);
+      if (b.w && b.h) tile.animate([{ transform: `translate(${a.x - b.x}px, ${a.y - b.y}px) scale(${a.w / b.w}, ${a.h / b.h})`, transformOrigin: '0 0' }, { transform: 'none', transformOrigin: '0 0' }],
+        { duration: 950, delay: i * 35, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'backwards' });
+    });
+  }
+  function show(k, percent, text, sub) {
+    const q = (s) => els[k].querySelector(s);
+    q('.hd-g').style.setProperty('--qc', k !== 'ctemp' && percent >= WARN_AT ? WARN : GAUGES[k][2]);
+    q('[data-ring]').style.strokeDasharray = `${percent.toFixed(1)} 100`; q('[data-v]').textContent = text; q('[data-s]').textContent = sub;
+  }
+  function tick() {
+    const now = new Date(), lang = root.dataset.lang, walk = (k, low, high, step) => { value[k] = Math.max(low, Math.min(high, value[k] + (Math.random() - .5) * step)); return Math.round(value[k]); };
+    const cpu = walk('cpu', 12, 64, 12), ctemp = walk('ctemp', 48, 66, 2.5), gpu = walk('gpu', 8, 48, 9), gtemp = walk('gtemp', 42, 58, 2); walk('ram', 60, 76, 2.2);
+    const gb = (value.ram * .32).toFixed(1), find = (s) => deck.querySelector(s);
+    find('[data-clock]').textContent = now.toLocaleTimeString(lang, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+    find('[data-date]').textContent = now.toLocaleDateString(lang, { month: 'long', day: 'numeric', weekday: 'long' });
+    show('cpu', value.cpu, cpu, `${ctemp}°C`); show('ctemp', value.ctemp, ctemp, '3.8 GHz');
+    show('gpu', value.gpu, gpu, `${gtemp}°C · ${Math.round(30 + value.gpu * 1.2)} W`); show('gtemp', value.gtemp, gtemp, `${words.fan} ${Math.round(18 + value.gtemp / 4)}% · 1230 MHz`);
+    show('ram', value.ram, gb, `${gb} / 32 GB`);
+    song = (song + 1) % 220; find('[data-at]').textContent = `${Math.floor(song / 60)}:${String(song % 60).padStart(2, '0')}`; find('[data-prog]').style.width = `${song / 2.2}%`;
+  }
+  function run() {
+    const on = playing && seen && !document.hidden;
+    if (on && !ticking) { ticking = setInterval(tick, 1000); moving = setInterval(rearrange, 6500); }
+    if (!on) { clearInterval(ticking); clearInterval(moving); ticking = moving = 0; }
+    button.innerHTML = playing ? STOP : GO; button.title = playing ? words.stop : words.go; button.setAttribute('aria-label', button.title);
+  }
+  button.hidden = false;
+  button.addEventListener('click', () => { playing = !playing; keep('hanjideck-site-motion', playing ? 'on' : 'off'); run(); });
+  document.addEventListener('visibilitychange', run);
+  new IntersectionObserver((all) => { seen = all.at(-1).isIntersecting; run(); }).observe(deck);
+  new MutationObserver(() => { draw(); run(); }).observe(root, { attributes: true, attributeFilter: ['data-lang'] });
+  draw(); run();
+})();
 </script>
 <script>
 const views = [...document.querySelectorAll('.view')], steps = [...document.querySelectorAll('#stage > .step')];
