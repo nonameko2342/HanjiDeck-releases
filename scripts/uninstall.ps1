@@ -176,7 +176,7 @@ function Invoke-Uninstall {
     $left = @(@($places.Links) + $places.Program | Where-Object { -not (Remove-Place $_) })
     if ($removeSettings) {
         if (-not (Remove-Place $places.Settings)) { $left += $places.Settings }
-        foreach ($name in 'settings-key', 'local-key', 'hook-key', 'wifi-key', 'webhook-key', 'webapp-ca.pfx', 'webapp-cert.pfx') {
+        foreach ($name in 'settings-key', 'local-key', 'hook-key', 'wifi-key', 'webhook-key', 'webapp-ca.pfx', 'webapp-cert.pfx', 'webapp-name.pfx') {
             $key = Join-Path $places.Keys $name
             if (-not (Remove-Place $key)) { $left += $key }
         }

@@ -145,7 +145,7 @@ main() {
   if [ "$purge" = 1 ]; then
     rm -rf "$base" "$conf"
     rm -f "$HOME/.hanjideck-keys/settings-key" "$HOME/.hanjideck-keys/local-key" "$HOME/.hanjideck-keys/hook-key" "$HOME/.hanjideck-keys/wifi-key" "$HOME/.hanjideck-keys/webhook-key" \
-      "$HOME/.hanjideck-keys/webapp-ca.pfx" "$HOME/.hanjideck-keys/webapp-cert.pfx"
+      "$HOME/.hanjideck-keys/webapp-ca.pfx" "$HOME/.hanjideck-keys/webapp-cert.pfx" "$HOME/.hanjideck-keys/webapp-name.pfx"
     rmdir "$HOME/.hanjideck-keys" 2>/dev/null || true
     ok 'HanjiDeck removed, with its settings and keys.'
   else
